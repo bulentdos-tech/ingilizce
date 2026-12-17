@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for Social Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --ink:#1e2a1c; --muted:#5d6a59; --line:#d9e0d2;
+  --accent:#4d7a1e; --accent-ink:#ffffff; --mark:#ffe58a; --mark-ink:#1e2a1c;
+  --good:#2b7a4b; --good-bg:#e2f3e8; --bad:#b33d2c; --bad-bg:#fbe6e2; --soft:#eaefe4;
+  --f-display:"Manrope","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11160f; --surface:#192017; --ink:#e6ece2; --muted:#9ba897; --line:#2b3628;
+  --accent:#9ccc5c; --accent-ink:#13200a; --mark:#5b4e12; --mark-ink:#fff3c4;
+  --good:#74d79e; --good-bg:#16301f; --bad:#ff917e; --bad-bg:#3a1b16; --soft:#20291d; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.1rem}
+.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:.75rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.who{font-size:.85rem;color:var(--muted);text-align:right;min-width:0}
+.who b{color:var(--ink)}
+.sync{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:999px;background:var(--soft)}
+.sync.ok{background:var(--good-bg);color:var(--good)}.sync.fail{background:var(--bad-bg);color:var(--bad)}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:999px}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+main{padding-block:24px 72px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance}
+h1{font-size:1.9rem;margin:0 0 8px}h2{font-size:1.35rem;margin:32px 0 8px}h3{font-size:1.08rem;margin:22px 0 6px}
+p{margin:8px 0}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:3px}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--soft)}tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+ul,ol{padding-left:1.3em;margin:8px 0}li{margin:4px 0}
+.err{list-style:none;padding-left:0}
+.x{color:var(--bad);font-weight:700}.v{color:var(--good);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
+.card h3{margin-top:0}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ex-head p{margin:4px 0 0;color:var(--muted);font-size:.94rem}
+.badge{font-family:var(--f-mono);font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.badge.good{background:var(--good-bg);color:var(--good)}.badge.mid{background:var(--mark);color:var(--mark-ink)}.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.items{list-style:none;padding:0;margin:14px 0 0;counter-reset:q}
+.items>li{counter-increment:q;padding:10px 0 10px 2.2em;position:relative;border-top:1px solid var(--line);margin:0}
+.items>li::before{content:counter(q) ".";position:absolute;left:0;top:10px;font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+input[type=text]{width:9.5em;max-width:100%}
+input.wide{width:100%;margin-top:6px}select{max-width:100%}
+textarea{width:100%;min-height:160px;padding:10px;line-height:1.55;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ok{border-color:var(--good)!important;background:var(--good-bg)!important}
+.no{border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.fix{display:inline-block;font-size:.84rem;color:var(--good);margin-left:6px;font-weight:700}
+.fix.block{display:block;margin:4px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-weight:700;border-radius:10px;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.spk{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.85rem;margin-right:8px;vertical-align:middle}
+.spk svg{width:16px;height:16px;fill:currentColor}
+.note{font-size:.9rem;color:var(--muted)}
+.status{font-size:.9rem;padding:10px 14px;border-radius:10px;background:var(--soft);color:var(--muted);margin:0 0 16px}
+.status.warn{background:var(--bad-bg);color:var(--bad)}
+.dialog p{margin:6px 0}.dialog b{font-family:var(--f-display);color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .n{font-family:var(--f-display);font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.85rem;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.fb{border-left:3px solid var(--good);background:var(--good-bg);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:12px;white-space:pre-wrap}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.check input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent)}
+.pill{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.wait{background:var(--mark);color:var(--mark-ink)}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:12px 0}
+.alpha button{background:var(--surface);color:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 4px}
+.alpha b{font-family:var(--f-display);font-size:1.4rem}.alpha span{font-size:.82rem;color:var(--muted);font-weight:600}
+.cando .c{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.cando .c .t{flex:1 1 260px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--surface);color:var(--muted);padding:6px 10px;font-size:.85rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.idform{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
+.idform label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem}
+.idform input{width:100%;padding:8px 10px}
+details summary{cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand"><small>Sosyal Bilgiler Öğretmenliği · Hafta 1 · A1</small>English for Social Studies</div>
+    <div class="who" id="who"></div>
+  </div>
+  <nav id="nav" aria-label="Bölümler"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+
+<script>
+/* ======================= CONTENT: WEEK 1 (A1) ======================= */
+const WEEK = 1;
+const SECTIONS = [
+  {id:"genel",label:"Giriş"},{id:"dilbilgisi",label:"Dilbilgisi"},{id:"alistirma",label:"Dilbilgisi alıştırmaları"},
+  {id:"kelime",label:"Kelime"},{id:"okuma",label:"Okuma"},{id:"dinleme",label:"Dinleme"},
+  {id:"uretim",label:"Konuşma ve yazma"},{id:"ozdeg",label:"Öz değerlendirme"},{id:"ilerleme",label:"İlerlemem"}
+];
+const PRON = ["I","you","he","she","it","we","they"];
+const EX = {
+ gA:{sec:"alistirma",title:"A · Doğru zamiri seç",hint:"Kişi ya da şeyin yerine hangi zamir gelir?",type:"select",opts:PRON,items:[
+  {q:"Ali →",a:"he"},{q:"Ayşe →",a:"she"},{q:"Ali and I →",a:"we"},{q:"the book →",a:"it"},
+  {q:"my friends →",a:"they"},{q:"Mr Brown →",a:"he"},{q:"Gaziantep →",a:"it"},{q:"you and Can →",a:"you"}]},
+ gB:{sec:"alistirma",title:"B · am, is ya da are?",hint:"Boşluğa am, is ya da are yaz.",type:"gap",items:[
+  {q:"I {} a student.",a:[["am"]]},{q:"She {} from Nizip.",a:[["is"]]},{q:"We {} in the classroom.",a:[["are"]]},
+  {q:"It {} a map.",a:[["is"]]},{q:"They {} in Gaziantep.",a:[["are"]]},{q:"You {} my friend.",a:[["are"]]},
+  {q:"He {} Turkish.",a:[["is"]]},{q:"I {} twenty.",a:[["am"]]},{q:"Zeugma {} in Gaziantep.",a:[["is"]]},{q:"Ali and Elif {} students.",a:[["are"]]}]},
+ gC:{sec:"alistirma",title:"C · Kısa biçimleri yaz",hint:"Konuşmada kısa biçim kullanılır: I am → I'm",type:"gap",raw:true,items:[
+  {q:"I am → {}",a:[["I'm","Im"]]},{q:"you are → {}",a:[["you're","youre"]]},{q:"he is → {}",a:[["he's","hes"]]},
+  {q:"she is → {}",a:[["she's","shes"]]},{q:"it is → {}",a:[["it's"]]},{q:"we are → {}",a:[["we're"]]},{q:"they are → {}",a:[["they're","theyre"]]}]},
+ gD:{sec:"alistirma",title:"D · Hatayı düzelt",hint:"Cümlenin doğru halini yaz.",type:"rewrite",items:[
+  {q:"I student.",a:["I am a student.","I'm a student."]},
+  {q:"He are from Turkey.",a:["He is from Turkey.","He's from Turkey."]},
+  {q:"She is teacher.",a:["She is a teacher.","She's a teacher."]},
+  {q:"We is in the classroom.",a:["We are in the classroom.","We're in the classroom."]},
+  {q:"I am from Turkish.",a:["I am from Turkey.","I'm from Turkey.","I am Turkish.","I'm Turkish."]},
+  {q:"They is my friends.",a:["They are my friends.","They're my friends."]}]},
+ gE:{sec:"alistirma",title:"E · Kelimeleri sıraya koy",hint:"Doğru cümleyi yaz.",type:"rewrite",items:[
+  {q:"name / my / is / Ali",a:["My name is Ali."]},
+  {q:"from / I / am / Nizip",a:["I am from Nizip.","I'm from Nizip."]},
+  {q:"is / she / a / teacher",a:["She is a teacher."]},
+  {q:"nice / to / you / meet",a:["Nice to meet you."]},
+  {q:"are / we / students",a:["We are students."]},
+  {q:"your / what / name / is / ?",a:["What is your name?"]}]},
+ vF:{sec:"kelime",title:"F · Hangi selamlaşma?",hint:"Duruma uygun ifadeyi seç.",type:"select",
+  opts:["Good afternoon.","Good evening.","Good morning.","Good night.","Goodbye!","I'm fine, thanks.","Nice to meet you."],items:[
+  {q:"Sabah 9'da hocanı görüyorsun.",a:"Good morning."},
+  {q:"Öğleden sonra 3'te kütüphanede bir arkadaşınla karşılaşıyorsun.",a:"Good afternoon."},
+  {q:"Akşam 7'de komşunla karşılaşıyorsun.",a:"Good evening."},
+  {q:"Yeni biriyle ilk kez tanıştın.",a:"Nice to meet you."},
+  {q:"Dersten çıkıyorsun, arkadaşlarından ayrılıyorsun.",a:"Goodbye!"},
+  {q:"Biri sana “How are you?” diye sordu.",a:"I'm fine, thanks."},
+  {q:"Gece yatmadan önce ailene söylüyorsun.",a:"Good night."}]},
+ vG:{sec:"kelime",title:"G · Ülke → uyruk",hint:"Ülkenin uyruk sıfatını yaz (büyük harfle başlar).",type:"gap",items:[
+  {q:"Turkey → {}",a:[["Turkish"]]},{q:"Germany → {}",a:[["German"]]},{q:"England → {}",a:[["English"]]},
+  {q:"Spain → {}",a:[["Spanish"]]},{q:"Japan → {}",a:[["Japanese"]]},{q:"the USA → {}",a:[["American"]]},
+  {q:"France → {}",a:[["French"]]},{q:"Italy → {}",a:[["Italian"]]},{q:"Brazil → {}",a:[["Brazilian"]]},{q:"China → {}",a:[["Chinese"]]}]},
+ vH:{sec:"kelime",title:"H · Sayıları yazıyla yaz",hint:"Rakamı İngilizce kelimeyle yaz.",type:"gap",items:[
+  {q:"3 → {}",a:[["three"]]},{q:"7 → {}",a:[["seven"]]},{q:"11 → {}",a:[["eleven"]]},{q:"12 → {}",a:[["twelve"]]},
+  {q:"13 → {}",a:[["thirteen"]]},{q:"15 → {}",a:[["fifteen"]]},{q:"18 → {}",a:[["eighteen"]]},{q:"20 → {}",a:[["twenty"]]}]},
+ rI:{sec:"okuma",title:"I · True / False",hint:"Diyaloğa göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Mark is from England.",a:"True"},{q:"Elif is from Ankara.",a:"False"},{q:"Mark is a teacher.",a:"False"},
+  {q:"Elif is twenty.",a:"True"},{q:"Ahmet is Elif's friend.",a:"True"},{q:"Ahmet is from Spain.",a:"False"}]},
+ rJ:{sec:"okuma",title:"J · Bilgi kartını doldur",hint:"Diyalogdan bilgileri bul (tek kelime ya da sayı).",type:"gap",items:[
+  {q:"Mark's country: {}",a:[["England"]]},{q:"Mark's age: {}",a:[["nineteen","19"]]},
+  {q:"Elif's city: {}",a:[["Nizip"]]},{q:"Elif's age: {}",a:[["twenty","20"]]},{q:"Ahmet's city: {}",a:[["Gaziantep"]]}]},
+ lK:{sec:"dinleme",title:"K · Adı heceliyorlar",hint:"Dinle ve hecelenen adı yaz.",type:"gap",items:[
+  {au:"My name is Kerem. K, E, R, E, M.",q:"{}",a:[["Kerem"]]},
+  {au:"My name is Zeynep. Z, E, Y, N, E, P.",q:"{}",a:[["Zeynep"]]},
+  {au:"My surname is Brown. B, R, O, W, N.",q:"{}",a:[["Brown"]]},
+  {au:"My name is Yusuf. Y, U, S, U, F.",q:"{}",a:[["Yusuf"]]},
+  {au:"My surname is Smith. S, M, I, T, H.",q:"{}",a:[["Smith"]]},
+  {au:"The city is Nizip. N, I, Z, I, P.",q:"{}",a:[["Nizip"]]}]},
+ lL:{sec:"dinleme",title:"L · Sayıları dinle",hint:"Duyduğun sayıyı rakamla yaz.",type:"gap",items:[
+  {au:"seven",q:"{}",a:[["7"]]},{au:"twelve",q:"{}",a:[["12"]]},{au:"fifteen",q:"{}",a:[["15"]]},
+  {au:"nineteen",q:"{}",a:[["19"]]},{au:"eleven",q:"{}",a:[["11"]]},{au:"twenty",q:"{}",a:[["20"]]},
+  {au:"My phone number is zero, five, three, two.",q:"{}",a:[["0532"]]}]},
+ lM:{sec:"dinleme",title:"M · Kim, nereden?",hint:"Dinle ve doğru cevabı seç.",type:"select",opts:["Brazil","England","Germany","Italy","Japan","Spain","Turkey"],items:[
+  {au:"Hi, I'm Sara. I'm from Spain. I'm Spanish.",q:"Sara is from…",a:"Spain"},
+  {au:"Hello, my name is Hans. I'm German. I'm from Berlin.",q:"Hans is from…",a:"Germany"},
+  {au:"Good morning. I'm Yuki. I'm from Tokyo, in Japan.",q:"Yuki is from…",a:"Japan"},
+  {au:"Hi! I'm Lucas. I'm Brazilian.",q:"Lucas is from…",a:"Brazil"},
+  {au:"Hello, I'm Emma. I'm a student from London, in England.",q:"Emma is from…",a:"England"},
+  {au:"Merhaba! Sorry, hello! I'm Mehmet. I'm Turkish. I'm from Nizip.",q:"Mehmet is from…",a:"Turkey"}]}
+};
+const OPEN = {
+ wT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:20,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
+   list:["Ben bir öğrenciyim.","O (kız) Nizipli.","Biz sosyal bilgiler öğretmenliği öğrencileriyiz.","O (erkek) benim arkadaşım.","Onlar Gaziantep'te.","Tanıştığıma memnun oldum."]},
+ w1:{sec:"uretim",title:"Yazma 1 · Kişisel bilgi formu",min:15,prompt:"Aşağıdaki bilgileri İngilizce yaz (her satıra bir bilgi).",
+   list:["First name: …","Surname: …","Age: …","City: …","Country: …","Nationality: …","University: …","Department: Social Studies Teaching"]},
+ w2:{sec:"uretim",title:"Yazma 2 · Kendini tanıt (40–60 kelime)",min:40,max:60,prompt:"Kendini tanıtan kısa bir paragraf yaz. Örnek modeli kullanabilirsin.",
+   list:["Adın ve yaşın (My name is… I'm…)","Nerelisin (I'm from…)","Uyruğun (I'm Turkish.)","Üniversiten ve bölümün (I'm a student at… My department is…)","Bir arkadaşını tanıt (This is my friend… He/She is…)"]}
+};
+const SPEAK = [
+ {id:"s1",title:"Konuşma 1 · Kendini tanıt (30 saniye)",text:"Hello! My name is… I'm… years old. I'm from… I'm a student at Nizip Faculty of Education. Nice to meet you! Konuşmanı telefonuna kaydet ve dinle."},
+ {id:"s2",title:"Konuşma 2 · Tanışma rol oyunu (eşli)",text:"A: Hello! I'm… What's your name? B: Hi! My name is… A: Nice to meet you. Where are you from? B: I'm from… And you? Sonra roller değişir."},
+ {id:"s3",title:"Konuşma 3 · Adını hecele",text:"Arkadaşın sorar: “How do you spell your name?” Sen adını ve soyadını harf harf İngilizce söylersin. Arkadaşın kağıda yazar ve kontrol edersiniz."},
+ {id:"s4",title:"Konuşma 4 · Sayı oyunu",text:"Bir kişi 0–20 arasında bir sayı söyler, diğerleri rakamla yazar. Sonra telefon numarası dikte edin: “My number is 0 5 3 2…”"}
+];
+const CANDO = [
+ {id:"c1",t:"İngilizce alfabeyi söyleyebilir, adımı heceleyebilirim."},
+ {id:"c2",t:"Kendimi kısaca tanıtabilirim (ad, yaş, şehir, bölüm)."},
+ {id:"c3",t:"Günün farklı saatlerinde doğru selamlaşma ifadesini kullanabilirim."},
+ {id:"c4",t:"I, you, he, she, it, we, they ile am / is / are'yi doğru kullanabilirim."},
+ {id:"c5",t:"0–20 arası sayıları anlayıp söyleyebilirim."},
+ {id:"c6",t:"Basit bir kişisel bilgi formunu İngilizce doldurabilirim."}
+];
+const CANDO_LV = ["Henüz değil","Biraz","Rahatlıkla"];
+const ALPHA = [["A","ey"],["B","bi"],["C","si"],["D","di"],["E","i"],["F","ef"],["G","ci"],["H","eyç"],["I","ay"],["J","cey"],["K","key"],["L","el"],["M","em"],["N","en"],["O","ou"],["P","pi"],["Q","kyu"],["R","ar"],["S","es"],["T","ti"],["U","yu"],["V","vi"],["W","dabılyu"],["X","eks"],["Y","way"],["Z","zed"]];
+
+/* ======================= STATE (saved in this browser) ======================= */
+const LS_LAST="sbe-last-student", LS_QUEUE="sbe-queue";
+let me = blank();
+let feedback = {};          // from the teacher's sheet
+let syncState = "";         // "", "ok", "fail", "local"
+const drafts = {};
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function blank(){ return {name:"",no:"",exercises:{},done:{},cando:{},writing:{}}; }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function keyFor(no){ return "sbe-w"+WEEK+"-"+no; }
+function hasId(){ return !!(me.name && me.no); }
+function saveLocal(){ if(hasId()) lsSet(keyFor(me.no), JSON.stringify(me)); }
+function loadStudent(no){ try{ const d=JSON.parse(lsGet(keyFor(no))||"null"); if(d) return Object.assign(blank(),d); }catch(e){} return null; }
+
+/* ======================= TEACHER SHEET (Google Apps Script) ======================= */
+/* Öğretmenin Apps Script web uygulaması adresi (Dağıt > Web uygulaması linki, /exec ile biter). */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx7i9ejsd9REKPB9IxUZ575KeDC32LGqLptAM9lb87NLas25v8vtrsvUIoHgy-eZrUk-Q/exec";
+/* Page served by Apps Script itself → google.script.run; page hosted elsewhere (GitHub Pages) → fetch to SCRIPT_URL.
+   fetch sends no Google cookies, so it also works in browsers signed in to several Google accounts. */
+function gsRun(){ return (window.google && google.script && google.script.run) ? google.script.run : null; }
+function server(){
+  const run=gsRun(); if(run) return run;
+  if(!SCRIPT_URL || !/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)) return null;
+  let ok=null, fail=null;
+  const api={
+    withSuccessHandler(f){ ok=f; return api; },
+    withFailureHandler(f){ fail=f; return api; },
+    kaydet(ev){ fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(ev)})
+      .then(()=>ok&&ok({ok:true})).catch(err=>fail&&fail(err)); },
+    geriBildirim(no){ fetch(SCRIPT_URL+"?action=feedback&no="+encodeURIComponent(no))
+      .then(r=>r.json()).then(list=>ok&&ok(list)).catch(err=>fail&&fail(err)); }
+  };
+  return api;
+}
+function summaryRow(){
+  const s=summary(me), sk=skillScores(me);
+  return {genel:s.score, dilbilgisi:sk[0][1], kelime:sk[1][1], okuma:sk[2][1], dinleme:sk[3][1], cozulen:s.doneEx+"/"+ALL_AUTO.length, konusma:s.spk+"/"+SPEAK.length, yazili:s.sent+"/"+ALL_OPEN.length};
+}
+function send(ev){
+  if(!hasId()) return Promise.resolve(false);
+  ev = Object.assign({no:me.no, name:me.name, week:WEEK, at:new Date().toISOString(), summary:summaryRow()}, ev);
+  const run=server();
+  if(!run){ syncState="local"; renderWho(); return Promise.resolve(false); }
+  return new Promise(res=>{
+    run.withSuccessHandler(()=>{ syncState="ok"; renderWho(); res(true); })
+       .withFailureHandler(()=>{ queue(ev); syncState="fail"; renderWho(); res(false); })
+       .kaydet(ev);
+  });
+}
+function queue(ev){ let q=[]; try{ q=JSON.parse(lsGet(LS_QUEUE)||"[]"); }catch(e){} q.push(ev); lsSet(LS_QUEUE, JSON.stringify(q.slice(-200))); }
+function flushQueue(){
+  const run=server(); if(!run) return; let q=[]; try{ q=JSON.parse(lsGet(LS_QUEUE)||"[]"); }catch(e){}
+  if(!q.length) return; lsSet(LS_QUEUE,"[]");
+  q.forEach(ev=>run.withFailureHandler(()=>queue(ev)).kaydet(ev));
+}
+function loadFeedback(){
+  const run=server(); if(!run||!hasId()) return;
+  run.withSuccessHandler(list=>{ feedback={}; (list||[]).forEach(f=>{ if(f && f.task) feedback[f.task]=f; }); render(); }).geriBildirim(me.no);
+}
+
+/* ======================= SPEECH (English voices only) ======================= */
+let enVoice=null;
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  let vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){}
+  const en=vs.filter(v=>/^en([-_]|$)/i.test(v.lang||""));
+  const score=v=>(/en[-_]GB/i.test(v.lang)?4:/en[-_]US/i.test(v.lang)?3:1)+(/natural|online|google|neural/i.test(v.name)?2:0);
+  enVoice=en.sort((a,b)=>score(b)-score(a))[0]||null;
+}
+if("speechSynthesis" in window){ pickVoice(); try{ speechSynthesis.addEventListener("voiceschanged",()=>{ const had=!!enVoice; pickVoice(); if(had!==!!enVoice) render(); }); }catch(e){} }
+function canSpeak(){ return !!enVoice; }
+function say(text){ if(!enVoice) pickVoice(); if(!enVoice) return;
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.voice=enVoice; u.lang=enVoice.lang; u.rate=0.85; speechSynthesis.speak(u); }catch(e){} }
+function spk(text,label=""){ return canSpeak()?`<button class="spk" data-say="${esc(text)}" aria-label="Dinle">${SPK}${label?" "+esc(label):""}</button>`:""; }
+function soundNote(){ return canSpeak()?"":`<p class="status warn">Bu cihazda İngilizce ses bulunamadı. Dinleme alıştırmaları için sayfayı bilgisayarda Chrome ile açın ya da “Metni göster” ile okuyun.</p>`; }
+
+/* ======================= ANSWER CHECKING ======================= */
+function norm(s, raw){
+  s=String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘`´]/g,"'").replace(/[“”"«»]/g," ").replace(/ı/g,"i");
+  if(!raw){
+    [[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"cannot"],[/n't\b/g," not"],[/'m\b/g," am"],[/'re\b/g," are"],[/'ve\b/g," have"],[/'ll\b/g," will"],[/\b(he|she|it|that|what|where|who|there)'s\b/g,"$1 is"]].forEach(([a,b])=>{s=s.replace(a,b);});
+    s=s.replace(/'/g," ");
+  }
+  return s.replace(/[.,!?;:()\-–—]/g," ").replace(/\s+/g," ").trim();
+}
+function grade(ex, ans){
+  let right=0,total=0; const res=[];
+  ex.items.forEach((it,i)=>{ const a=ans[i];
+    if(ex.type==="gap"){ const r=[]; it.a.forEach((acc,j)=>{ total++; const v=norm(a&&a[j],ex.raw); const ok=v!==""&&acc.some(x=>norm(x,ex.raw)===v); if(ok)right++; r.push(ok); }); res.push(r); }
+    else if(ex.type==="select"){ total++; const ok=a===it.a; if(ok)right++; res.push([ok]); }
+    else if(ex.type==="rewrite"){ total++; const v=norm(a); const ok=v!==""&&it.a.some(x=>norm(x)===v); if(ok)right++; res.push([ok]); }
+  });
+  return {right,total,res};
+}
+
+/* ======================= NAV / HEADER ======================= */
+function current(){ const h=(location.hash||"").slice(1); return SECTIONS.some(s=>s.id===h)?h:"genel"; }
+function renderNav(){ const cur=current(); $("#nav").innerHTML=SECTIONS.map(s=>`<a href="#${s.id}" ${s.id===cur?'aria-current="page"':""}>${esc(s.label)}</a>`).join(""); }
+function renderWho(){
+  const el=$("#who");
+  if(!hasId()){ el.innerHTML=`<a href="#genel">Adını ve numaranı gir</a>`; return; }
+  const st = syncState==="ok"?`<span class="sync ok">Öğretmene kaydedildi</span>` : syncState==="fail"?`<span class="sync fail">Kaydedilemedi, tekrar denenecek</span>` : syncState==="local"?`<span class="sync">Sadece bu cihazda</span>` : "";
+  el.innerHTML=`<b>${esc(me.name)}</b> · ${esc(me.no)}<br>${st}`;
+}
+function idBanner(){ return hasId()?"":`<p class="status warn">Sonuçlarının öğretmenine ulaşması için önce <a href="#genel">Giriş</a> sayfasında adını ve öğrenci numaranı yaz.</p>`; }
+
+/* ======================= RENDER HELPERS ======================= */
+function pct(r,t){ return t?Math.round(100*r/t):0; }
+function badge(id){ const p=me.exercises[id]; if(!p) return `<span class="badge">Çözülmedi</span>`; const v=pct(p.right,p.total); return `<span class="badge ${v>=80?"good":v>=50?"mid":"bad"}">${p.right}/${p.total} · %${v}</span>`; }
+function exerciseHTML(id){
+  const ex=EX[id]; const saved=me.exercises[id]; const ans=drafts[id]||(saved&&saved.answers)||[];
+  const graded=drafts[id+"__graded"]||(saved&&!drafts[id]?grade(ex,saved.answers||[]):null);
+  let body=`<ol class="items">`;
+  ex.items.forEach((it,i)=>{
+    const r=graded?graded.res[i]:null;
+    const audio = it.au ? spk(it.au,"Dinle") + (canSpeak()?"":`<details><summary class="note">Metni göster</summary><span class="note">${esc(it.au)}</span></details>`) : "";
+    if(ex.type==="gap"){
+      const parts=esc(it.q).split("{}"); let html=parts[0];
+      for(let k=1,j=0;k<parts.length;k++,j++){
+        const val=(ans[i]&&ans[i][j])||""; const st=r?(r[j]?"ok":"no"):"";
+        html+=`<input type="text" id="${id}-${i}-${j}" data-ex="${id}" data-i="${i}" data-j="${j}" value="${esc(val)}" class="${st}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Soru ${i+1}">`;
+        if(r&&!r[j]) html+=`<span class="fix">${esc(it.a[j][0])}</span>`;
+        html+=parts[k];
+      }
+      body+=`<li>${audio}${html}</li>`;
+    } else if(ex.type==="select"){
+      const val=ans[i]||""; const st=r?(r[0]?"ok":"no"):"";
+      body+=`<li>${audio}${esc(it.q)} <select id="${id}-${i}" data-ex="${id}" data-i="${i}" class="${st}" aria-label="Soru ${i+1}"><option value="">— seç —</option>${ex.opts.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}</select>${r&&!r[0]?`<span class="fix">${esc(it.a)}</span>`:""}</li>`;
+    } else if(ex.type==="rewrite"){
+      const val=ans[i]||""; const st=r?(r[0]?"ok":"no"):"";
+      body+=`<li>${audio}${esc(it.q)}<input type="text" class="wide ${st}" id="${id}-${i}" data-ex="${id}" data-i="${i}" value="${esc(val)}" autocomplete="off" spellcheck="false" aria-label="Soru ${i+1}">${r&&!r[0]?`<span class="fix block">${esc(it.a[0])}</span>`:""}</li>`;
+    }
+  });
+  body+=`</ol>`;
+  const att=saved?`<span class="note">Deneme: ${saved.attempts} · En iyi: %${pct(saved.best,saved.total)}</span>`:"";
+  return `<section class="card" id="card-${id}"><div class="ex-head"><div><h3>${esc(ex.title)}</h3><p>${esc(ex.hint)}</p></div>${badge(id)}</div>${body}
+   <div class="row"><button data-check="${id}">Kontrol et</button><button class="ghost" data-reset="${id}">Temizle</button>${att}</div></section>`;
+}
+function wordCount(t){ return (String(t||"").trim().match(/\S+/g)||[]).length; }
+function fbHTML(f){ return f?`<div class="fb"><b>Öğretmen geri bildirimi${f.score!==""&&f.score!=null?` · Puan: ${esc(f.score)}`:""}</b>\n${esc(f.comment||"")}</div>`:""; }
+function openHTML(id){
+  const o=OPEN[id], sub=me.writing[id], fb=feedback[id]; const draft=drafts[id]??(sub?sub.text:""); const range=o.max?`${o.min}–${o.max} kelime`:`en az ${o.min} kelime`;
+  const stat=fb?`<span class="pill good">Değerlendirildi</span>`:sub?`<span class="pill wait">Gönderildi</span>`:`<span class="pill">Gönderilmedi</span>`;
+  return `<section class="card" id="card-${id}"><div class="ex-head"><div><h3>${esc(o.title)}</h3><p>${esc(o.prompt)}</p></div>${stat}</div>
+   ${o.list.length?`<ol>${o.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+   <label class="note" for="ta-${id}">Cevabın (${range})</label><textarea id="ta-${id}" data-open="${id}">${esc(draft)}</textarea>
+   <div class="row"><button data-submit="${id}" ${hasId()?"":"disabled"}>${sub?"Güncelle ve tekrar gönder":"Öğretmene gönder"}</button><span class="note" id="wc-${id}">${wordCount(draft)} kelime</span>
+   ${sub?`<span class="note">Son gönderim: ${new Date(sub.at).toLocaleString("tr-TR")}</span>`:""}</div>${fbHTML(fb)}</section>`;
+}
+
+/* ======================= PAGES ======================= */
+function pageGenel(){
+  return `<p class="eyebrow">1. Hafta · A1</p><h1>Hello! Tanışma</h1>
+  <p class="lead">İngilizceye sıfırdan başlıyoruz. Bu hafta sonunda kendini İngilizce tanıtabilecek, adını heceleyebilecek ve 0–20 arası sayıları kullanabileceksin.</p>
+  <section class="card"><h3>${hasId()?"Hoş geldin, "+esc(me.name)+"!":"Önce kendini tanıt"}</h3>
+   <p class="note">Sonuçların öğretmenine bu ad ve numarayla gider. Her girişte aynı numarayı yaz; böylece ilerlemen bu cihazda da saklanır.</p>
+   <div class="idform"><label>Adın ve soyadın<input type="text" id="idName" value="${esc(me.name)}" maxlength="60" autocomplete="name"></label>
+   <label>Öğrenci numaran<input type="text" id="idNo" value="${esc(me.no)}" maxlength="20" inputmode="numeric"></label>
+   <button id="idSave">${hasId()?"Güncelle":"Başla"}</button></div>
+   ${hasId()?`<p class="note">Başka bir öğrenci aynı cihazı kullanacaksa önce <button class="ghost" id="idOut" style="padding:2px 8px">çıkış yap</button>.</p>`:""}</section>
+  <h2>Bu haftanın hedefleri (CEFR A1)</h2><ol>
+   <li>İngilizce alfabeyi tanımak ve adını heceleyebilmek</li><li>Özne zamirlerini (I, you, he, she, it, we, they) öğrenmek</li>
+   <li><i>to be</i> fiilinin olumlu biçimini (am / is / are) kullanmak</li><li>Selamlaşma ve tanışma ifadelerini kullanmak</li>
+   <li>Ülke ve uyruk adlarını, 0–20 arası sayıları öğrenmek</li><li>Kısa bir kişisel bilgi formu doldurmak ve kendini tanıtmak</li></ol>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Ne zaman</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>Ders 1</td><td>Alfabe, zamirler, am / is / are</td><td class="num">1 saat</td></tr>
+   <tr><td>Ders 2</td><td>Selamlaşma, ülkeler, sayılar; okuma diyaloğu</td><td class="num">1 saat</td></tr>
+   <tr><td>Ders 3</td><td>Dinleme ve konuşma görevleri</td><td class="num">1 saat</td></tr>
+   <tr><td>Ders 4</td><td>Yazma ve öz değerlendirme</td><td class="num">1 saat</td></tr>
+   <tr><td>Bireysel çalışma</td><td>Tüm alıştırmalar, yazma ödevleri, tekrar</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <h2>Sistem nasıl çalışır?</h2><ul>
+   <li><b>Kontrol et</b>'e basınca sonucun hemen görünür ve öğretmenine gönderilir. Tekrar deneyebilirsin; en iyi puanın saklanır.</li>
+   <li>Hoparlör simgeli butonlar İngilizce sesi çalar.</li>
+   <li>Çeviri ve yazma görevlerini <b>Öğretmene gönder</b> ile gönderirsin; öğretmenin geri bildirimi aynı kartta görünür.</li>
+   <li>Hafta sonunda <b>Öz değerlendirme</b> bölümünü doldur.</li></ul>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>Alfabe, zamirler ve <i>to be</i></h1>
+  <h2>1. İngilizce alfabe</h2><p>İngilizcede 26 harf vardır. Harfe dokunarak sesini dinle. Altındaki yazı, Türkçe harflerle yaklaşık okunuştur.</p>
+  <div class="alpha">${ALPHA.map(([l,t])=>`<button data-say="${l}" aria-label="${l} harfini dinle"><b>${l}${l.toLowerCase()}</b><span>${t}</span></button>`).join("")}</div>
+  <p><mark>Dikkat:</mark> Türkçedeki ç, ğ, ı, ö, ş, ü İngilizcede yoktur. <b>Q, W, X</b> İngilizcede sık kullanılır. E harfi “i”, I harfi “ay” diye okunur; bu ikisi en sık karıştırılan harflerdir.</p>
+  <p>Adını heceletmek için: <b>How do you spell your name?</b> ${spk("How do you spell your name?")}<br>Cevap: <i>A-Y-Ş-E</i> değil, <b>A, Y, S, E</b> (ş yerine s yazılır).</p>
+  <h2>2. Özne zamirleri</h2>
+  <div class="tbl"><table><thead><tr><th>İngilizce</th><th>Türkçe</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td><b>I</b> (her zaman büyük harf)</td><td>ben</td><td>I am a student.</td></tr>
+   <tr><td><b>you</b></td><td>sen / siz</td><td>You are my friend.</td></tr>
+   <tr><td><b>he</b></td><td>o (erkek)</td><td>He is from Nizip.</td></tr>
+   <tr><td><b>she</b></td><td>o (kadın)</td><td>She is a teacher.</td></tr>
+   <tr><td><b>it</b></td><td>o (eşya, hayvan, yer)</td><td>It is a map.</td></tr>
+   <tr><td><b>we</b></td><td>biz</td><td>We are students.</td></tr>
+   <tr><td><b>they</b></td><td>onlar</td><td>They are in Gaziantep.</td></tr></tbody></table></div>
+  <p>Türkçedeki “o”nun İngilizcede üç karşılığı vardır: erkek için <b>he</b>, kadın için <b>she</b>, eşya, hayvan ve yerler için <b>it</b>.</p>
+  <h2>3. <i>to be</i> fiili: am, is, are</h2>
+  <p>Türkçede “öğrenci<b>yim</b>, Nizipli<b>sin</b>” derken kullandığımız ekler İngilizcede ayrı bir fiille söylenir: <b>am, is, are</b>.</p>
+  <div class="tbl"><table><thead><tr><th>Zamir</th><th>Tam biçim</th><th>Kısa biçim</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>I</td><td>I <b>am</b></td><td>I'm</td><td>I'm a student. (Öğrenciyim.)</td></tr>
+   <tr><td>you</td><td>you <b>are</b></td><td>you're</td><td>You're from Nizip. (Niziplisin.)</td></tr>
+   <tr><td>he / she / it</td><td>he <b>is</b></td><td>he's / she's / it's</td><td>She's Turkish. (O Türk.)</td></tr>
+   <tr><td>we / you / they</td><td>we <b>are</b></td><td>we're / they're</td><td>We're in class. (Sınıftayız.)</td></tr></tbody></table></div>
+  <p>Kısa biçimler konuşmada ve günlük yazıda, tam biçimler resmi yazıda kullanılır.</p>
+  <h3>a / an</h3><p>Meslek ya da tekil bir şey söylerken isimden önce <b>a</b> (ünsüzle başlayan kelimeler) ya da <b>an</b> (ünlüyle başlayan kelimeler) gelir: <i>a student, a teacher, an engineer, an artist</i>.</p>
+  <h2>4. Tanışma kalıpları</h2>
+  <div class="tbl"><table><thead><tr><th>Soru</th><th>Cevap</th></tr></thead><tbody>
+   <tr><td>What's your name? ${spk("What's your name?")}</td><td>My name is Elif. / I'm Elif.</td></tr>
+   <tr><td>Where are you from? ${spk("Where are you from?")}</td><td>I'm from Nizip. / I'm from Turkey.</td></tr>
+   <tr><td>How old are you? ${spk("How old are you?")}</td><td>I'm twenty. (I'm twenty years old.)</td></tr>
+   <tr><td>How are you? ${spk("How are you?")}</td><td>I'm fine, thanks. And you?</td></tr></tbody></table></div>
+  <h2>5. Türk öğrencilerin sık hataları</h2><ul class="err">
+   <li><span class="x">✗ I student.</span> → <span class="v">✓ I am a student.</span></li>
+   <li><span class="x">✗ He are from Turkey.</span> → <span class="v">✓ He is from Turkey.</span></li>
+   <li><span class="x">✗ I am from Turkish.</span> → <span class="v">✓ I am from Turkey. / I am Turkish.</span></li>
+   <li><span class="x">✗ i am Ali.</span> → <span class="v">✓ I am Ali.</span> (I her zaman büyük)</li>
+   <li><span class="x">✗ I am 20 years.</span> → <span class="v">✓ I am 20. / I am 20 years old.</span></li></ul>
+  <div class="row"><a href="#alistirma"><button class="ghost" tabindex="-1">Alıştırmalara geç →</button></a></div>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Dilbilgisi alıştırmaları</p><h1>Pratik zamanı</h1><p class="lead">Kısa biçimler (I'm) ve tam biçimler (I am) ikisi de kabul edilir (C alıştırması hariç).</p>${["gA","gB","gC","gD","gE"].map(exerciseHTML).join("")}${openHTML("wT")}`; }
+function pageVocab(){
+  const greet=[["Hello. / Hi.","Merhaba. (Hi daha samimi)"],["Good morning.","Günaydın. (öğleye kadar)"],["Good afternoon.","İyi günler. (öğleden sonra)"],["Good evening.","İyi akşamlar. (akşam karşılaşınca)"],["Good night.","İyi geceler. (ayrılırken, yatarken)"],["Goodbye. / Bye.","Hoşça kal."],["See you!","Görüşürüz!"],["Nice to meet you.","Tanıştığıma memnun oldum."],["How are you?","Nasılsın?"],["I'm fine, thanks. And you?","İyiyim, teşekkürler. Ya sen?"]];
+  const ctry=[["Turkey","Turkish"],["England","English"],["the USA","American"],["Germany","German"],["France","French"],["Spain","Spanish"],["Italy","Italian"],["Japan","Japanese"],["China","Chinese"],["Brazil","Brazilian"],["Egypt","Egyptian"],["Greece","Greek"]];
+  const nums=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Kelime</p><h1>Selamlaşma, ülkeler ve sayılar</h1>
+  <h2>1. Selamlaşma ve tanışma</h2><div class="tbl"><table><thead><tr><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${greet.map(g=>`<tr><td>${spk(g[0])}<b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join("")}</tbody></table></div>
+  <p><mark>Dikkat:</mark> <i>Good night</i> karşılaşırken değil, <b>ayrılırken</b> söylenir.</p>
+  <h2>2. Ülkeler ve uyruklar</h2><p>Ülke ve uyruk adları İngilizcede <b>her zaman büyük harfle</b> başlar.</p>
+  <div class="tbl"><table><thead><tr><th>Ülke</th><th>Uyruk / dil</th></tr></thead><tbody>${ctry.map(c=>`<tr><td>${spk(c[0])}${esc(c[0])}</td><td>${spk(c[1])}<b>${esc(c[1])}</b></td></tr>`).join("")}</tbody></table></div>
+  <p>Ülke için: <i>I'm from <b>Turkey</b>.</i> Uyruk için: <i>I'm <b>Turkish</b>.</i></p>
+  <h2>3. Sayılar (0–20)</h2><div class="tbl"><table><thead><tr><th class="num">Rakam</th><th>Yazılış</th><th class="num">Rakam</th><th>Yazılış</th></tr></thead><tbody>
+  ${Array.from({length:11},(_,i)=>`<tr><td class="num">${i}</td><td>${spk(nums[i])}${nums[i]}</td><td class="num">${i>0?i+10:""}</td><td>${i>0?spk(nums[i+10])+nums[i+10]:""}</td></tr>`).join("")}</tbody></table></div>
+  <p><mark>İpucu:</mark> 13–19 arası sayılar <b>-teen</b> ile biter. <i>Thirteen</i> (13) ile <i>thirty</i> (30) sık karışır; -teen'de vurgu sondadır: thir<b>TEEN</b>.</p>
+  ${["vF","vG","vH"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const lines=[["Elif","Hello! I'm Elif. What's your name?"],["Mark","Hi, Elif. My name is Mark. Nice to meet you."],["Elif","Nice to meet you, too. Where are you from, Mark?"],["Mark","I'm from England. I'm an Erasmus student here. And you?"],["Elif","I'm from Nizip. It's a small city in Gaziantep. I'm a student at Nizip Faculty of Education."],["Mark","Great! How old are you?"],["Elif","I'm twenty. And you?"],["Mark","I'm nineteen."],["Elif","Oh, look! This is my friend Ahmet. He's from Gaziantep. He's a student, too."],["Ahmet","Hi, Mark! Welcome to Nizip!"],["Mark","Thank you! Goodbye for now. See you in class!"]];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>First Day at University</h1>
+  <p class="lead">Erasmus öğrencisi Mark, Nizip Eğitim Fakültesi'ndeki ilk gününde Elif ve Ahmet'le tanışıyor. Diyaloğu önce oku, sonra dinleyerek tekrar oku.</p>
+  ${canSpeak()?`<div class="row">${spk(lines.map(l=>l[1]).join(" "),"Diyaloğun tamamını dinle")}</div>`:""}
+  <section class="card dialog">${lines.map(l=>`<p>${spk(l[1])}<b>${l[0]}:</b> ${esc(l[1])}</p>`).join("")}</section>
+  <p class="note">Yeni kelimeler: <b>Erasmus student</b> (değişim öğrencisi), <b>small</b> (küçük), <b>too</b> (de/da), <b>welcome to…</b> (…'e hoş geldin), <b>see you in class</b> (derste görüşürüz).</p>
+  ${["rI","rJ"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinle ve yaz</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. İstediğin kadar tekrar dinleyebilirsin.</p>
+  ${["lK","lL","lM"].map(exerciseHTML).join("")}
+  <p class="note">Ek dinleme: <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish</a>.</p>`;
+}
+function pageProduce(){
+  const model="Hello! My name is Elif Yılmaz. I'm twenty years old. I'm from Nizip, in Gaziantep. I'm Turkish. I'm a student at Nizip Faculty of Education. My department is Social Studies Teaching. This is my friend Ahmet. He's from Gaziantep. He's a student, too. Nice to meet you!";
+  return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Kendini tanıt</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("w1")}${openHTML("w2")}
+  <section class="card"><h3>Yazma 2 kontrol listesi</h3><ul><li>Her cümlede am / is / are doğru mu?</li><li>I, ülke ve uyruk adları büyük harfle mi başlıyor?</li><li>Meslek ve tekil isimlerden önce a / an kullandım mı?</li><li>40–60 kelime aralığında mıyım?</li></ul></section>`;
+}
+function pageCando(){
+  return `${idBanner()}<p class="eyebrow">Öz değerlendirme</p><h1>Bu hafta neler yapabiliyorum?</h1>
+  <p class="lead">Her ifade için kendine dürüstçe bir seviye seç. “Henüz değil” dediğin konuları tekrar çalış.</p>
+  <section class="card cando">${CANDO.map(c=>`<div class="c"><div class="t">${esc(c.t)}</div><div class="seg" role="group" aria-label="${esc(c.t)}">${CANDO_LV.map((l,k)=>`<button data-cando="${c.id}" data-lv="${k}" aria-pressed="${me.cando[c.id]===k}">${l}</button>`).join("")}</div></div>`).join("")}</section>`;
+}
+const ALL_AUTO=Object.keys(EX), ALL_OPEN=Object.keys(OPEN);
+function totalOf(id){ return EX[id].items.reduce((s,it)=>s+(EX[id].type==="gap"?it.a.length:1),0); }
+function summary(p){
+  let r=0,t=0,doneEx=0; ALL_AUTO.forEach(id=>{ const e=p.exercises&&p.exercises[id]; t+=totalOf(id); if(e){ r+=e.best; doneEx++; } });
+  return {score:pct(r,t),doneEx,sent:ALL_OPEN.filter(id=>p.writing&&p.writing[id]).length,spk:SPEAK.filter(s=>p.done&&p.done[s.id]).length};
+}
+function skillScores(p){
+  const groups={Dilbilgisi:["gA","gB","gC","gD","gE"],Kelime:["vF","vG","vH"],Okuma:["rI","rJ"],Dinleme:["lK","lL","lM"]};
+  return Object.entries(groups).map(([k,ids])=>{ let r=0,t=0; ids.forEach(id=>{ t+=totalOf(id); const e=p.exercises&&p.exercises[id]; if(e) r+=e.best; }); return [k,pct(r,t)]; });
+}
+function pageProgress(){
+  const s=summary(me);
+  return `${idBanner()}<p class="eyebrow">İlerlemem</p><h1>1. hafta durumun</h1>
+  <div class="grid2"><div class="stat"><div class="n">%${s.score}</div><div class="l">Genel başarı</div></div><div class="stat"><div class="n">${s.doneEx}/${ALL_AUTO.length}</div><div class="l">Çözülen alıştırma</div></div><div class="stat"><div class="n">${s.sent}/${ALL_OPEN.length}</div><div class="l">Gönderilen yazılı görev</div></div><div class="stat"><div class="n">${s.spk}/${SPEAK.length}</div><div class="l">Konuşma görevi</div></div></div>
+  <h2>Becerilere göre</h2><div class="tbl"><table><tbody>${skillScores(me).map(([k,v])=>`<tr><td>${k}</td><td class="num">%${v}</td><td style="width:50%"><div class="bar"><i style="width:${v}%"></i></div></td></tr>`).join("")}</tbody></table></div>
+  <h2>Alıştırmalar</h2><div class="tbl"><table><thead><tr><th>Alıştırma</th><th class="num">En iyi</th><th class="num">Deneme</th></tr></thead><tbody>
+  ${ALL_AUTO.map(id=>{ const e=me.exercises[id]; return `<tr><td><a href="#${EX[id].sec}">${esc(EX[id].title)}</a></td><td class="num">${e?`%${pct(e.best,e.total)}`:"–"}</td><td class="num">${e?e.attempts:0}</td></tr>`; }).join("")}</tbody></table></div>
+  <h2>Yazılı görevler</h2>${ALL_OPEN.map(id=>{ const sub=me.writing[id], fb=feedback[id]; return `<section class="card"><div class="ex-head"><h3>${esc(OPEN[id].title)}</h3>${fb?'<span class="pill good">Değerlendirildi</span>':sub?'<span class="pill wait">Bekliyor</span>':'<span class="pill">Gönderilmedi</span>'}</div>${fb?fbHTML(fb):`<p class="note">${sub?"Öğretmeninin değerlendirmesi bekleniyor.":`<a href="#${OPEN[id].sec}">Göreve git →</a>`}</p>`}</section>`; }).join("")}
+  ${hasId()&&server()?`<div class="row"><button class="ghost" id="fbRefresh">Geri bildirimleri yenile</button></div>`:""}`;
+}
+
+/* ======================= MAIN RENDER ======================= */
+const PAGES={genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce,ozdeg:pageCando,ilerleme:pageProgress};
+let lastPage=null;
+function render(){
+  const focusId=document.activeElement&&document.activeElement.id; const cur=current();
+  $("#main").innerHTML=(PAGES[cur]||pageGenel)();
+  if(focusId){ const el=document.getElementById(focusId); if(el){ el.focus(); try{ const n=el.value.length; el.setSelectionRange(n,n);}catch(e){} } }
+  if(lastPage!==cur){ window.scrollTo(0,0); lastPage=cur; }
+}
+function collectInput(el){
+  const id=el.dataset.ex, i=+el.dataset.i, ex=EX[id]; if(!ex) return;
+  drafts[id]=drafts[id]||JSON.parse(JSON.stringify((me.exercises[id]&&me.exercises[id].answers)||[]));
+  if(ex.type==="gap"){ drafts[id][i]=drafts[id][i]||[]; drafts[id][i][+el.dataset.j]=el.value; } else drafts[id][i]=el.value;
+}
+
+/* ======================= EVENTS ======================= */
+document.addEventListener("input",e=>{ const t=e.target;
+  if(t.dataset.ex){ collectInput(t); t.classList.remove("ok","no"); }
+  if(t.dataset.open){ drafts[t.dataset.open]=t.value; const w=document.getElementById("wc-"+t.dataset.open); if(w) w.textContent=wordCount(t.value)+" kelime"; } });
+document.addEventListener("change",e=>{ const t=e.target;
+  if(t.dataset.ex){ collectInput(t); t.classList.remove("ok","no"); }
+  if(t.dataset.done){ me.done[t.dataset.done]=t.checked; saveLocal(); send({type:"konusma", task:t.dataset.done, value:t.checked?"Yapıldı":"Yapılmadı"}); } });
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.say!==undefined){ say(b.dataset.say); return; }
+  if(b.id==="idSave"){
+    const name=($("#idName").value||"").trim().slice(0,60), no=($("#idNo").value||"").trim().replace(/\s+/g,"").slice(0,20);
+    if(!name||!no){ b.textContent="Ad ve numara gerekli"; setTimeout(render,1400); return; }
+    const old=loadStudent(no);
+    if(old) me=old;                              // returning student on this device
+    else if(hasId() && me.no!==no) me=blank();   // a different student: start clean
+    /* otherwise: first sign-in, keep what was already solved before entering the name */
+    me.name=name; me.no=no; lsSet(LS_LAST,no); saveLocal();
+    send({type:"giris"}); loadFeedback(); renderNav(); renderWho(); render(); return;
+  }
+  if(b.id==="idOut"){ me=blank(); feedback={}; lsSet(LS_LAST,""); syncState=""; renderWho(); render(); return; }
+  if(b.id==="fbRefresh"){ loadFeedback(); b.textContent="Yenilendi"; return; }
+  if(b.dataset.check){ const id=b.dataset.check, ex=EX[id];
+    document.querySelectorAll(`[data-ex="${id}"]`).forEach(collectInput);
+    const ans=drafts[id]||[]; const g=grade(ex,ans); const prev=me.exercises[id];
+    me.exercises[id]={answers:JSON.parse(JSON.stringify(ans)),right:g.right,total:g.total,best:Math.max(g.right,prev?prev.best:0),attempts:(prev?prev.attempts:0)+1,at:new Date().toISOString()};
+    drafts[id+"__graded"]=g; delete drafts[id]; saveLocal(); render();
+    send({type:"alistirma", task:id, title:ex.title, right:g.right, total:g.total, attempts:me.exercises[id].attempts});
+    const card=document.getElementById("card-"+id); if(card) card.scrollIntoView({block:"nearest"}); return; }
+  if(b.dataset.reset){ const id=b.dataset.reset; drafts[id]=[]; delete drafts[id+"__graded"]; render(); return; }
+  if(b.dataset.submit){ const id=b.dataset.submit; const ta=document.getElementById("ta-"+id); const text=(ta?ta.value:"").trim();
+    if(wordCount(text)<Math.min(5,OPEN[id].min)){ b.textContent="Önce cevabını yaz"; setTimeout(render,1500); return; }
+    me.writing[id]={text,at:new Date().toISOString()}; delete drafts[id]; saveLocal();
+    b.disabled=true; b.textContent="Gönderiliyor…";
+    send({type:"yazili", task:id, title:OPEN[id].title, text, words:wordCount(text)}).then(ok=>{ render(); });
+    return; }
+  if(b.dataset.cando){ me.cando[b.dataset.cando]=+b.dataset.lv; saveLocal(); render();
+    send({type:"ozdegerlendirme", cando:CANDO.map(c=>me.cando[c.id]!=null?CANDO_LV[me.cando[c.id]]:"")}); return; }
+});
+window.addEventListener("hashchange",()=>{ renderNav(); render(); });
+
+/* ======================= START ======================= */
+(function start(){
+  const last=lsGet(LS_LAST); if(last){ const d=loadStudent(last); if(d) me=d; }
+  renderNav(); renderWho(); render();
+  flushQueue(); loadFeedback();
+})();
+</script>
+</body>
+</html>
