@@ -114,6 +114,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .idform label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem}
 .idform input{width:100%;padding:8px 10px}
 details summary{cursor:pointer}
+#cert{margin:20px 0;border:3px double var(--accent);border-radius:14px;background:var(--surface);padding:10px}
+.cert-in{border:1px solid var(--line);border-radius:10px;padding:28px 20px;text-align:center}
+.cert-in h2{margin:6px 0 14px;font-size:1.7rem}.cert-top{font-family:var(--f-display);font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.cert-name{font-family:var(--f-display);font-size:1.6rem;font-weight:800;border-bottom:1px solid var(--line);display:inline-block;padding:0 24px 4px;margin:6px 0 14px}
+.cert-date{margin-top:18px;color:var(--muted);font-size:.9rem}
+@media print{ body *{visibility:hidden} #cert,#cert *{visibility:visible} #cert{position:absolute;left:0;top:0;width:100%;border-color:#4d7a1e;background:#fff;color:#000} header{display:none} }
 </style>
 </head>
 <body>
@@ -1858,6 +1864,574 @@ const GROUPS={Dilbilgisi:["fA","fB","fC","fD","fE","fF"],Kelime:["fG","fH","fI"]
 return {LEVEL:"A1",TITLE:"Free Time & Food",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"12–15. sorular",diag:diag6,
   pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
 };
+/* ======================= CONTENT: WEEK 7 (A1) · Şu an ve yeteneklerim ======================= */
+WEEKS[7]=()=>{
+const CAFE=["I'd like","Would you like","Yes, please.","No, thank you.","Can I have"];
+const WEATHER=["cloudy","cold","hot","rainy","snowy","sunny","windy"];
+const DOING=["cooking","sleeping","studying","swimming","watching TV","working"];
+const ORDER=["a cup of coffee","a glass of water","a piece of cake","a sandwich","soup","the bill"];
+const EX = {
+ hA:{sec:"alistirma",title:"A · can / can't",hint:"Boşluğa can ya da can't yaz.",type:"gap",items:[
+  {q:"Birds {} fly.",a:[["can"]]},{q:"Fish {} walk.",a:[["can't","cannot","can not"]]},
+  {q:"I {} swim. I love the sea.",a:[["can"]]},{q:"My grandmother {} use a computer. (−)",a:[["can't","cannot","can not"]]},
+  {q:"{} you speak English? — Yes, a little.",a:[["Can"]]},{q:"She {} drive. She's got a licence.",a:[["can"]]},
+  {q:"Babies {} read.",a:[["can't","cannot","can not"]]}]},
+ hB:{sec:"alistirma",title:"B · can ile soru",hint:"can başa geçer; fiil yalın kalır.",type:"rewrite",items:[
+  {q:"You can play the guitar.",a:["Can you play the guitar?"]},
+  {q:"She can cook.",a:["Can she cook?"]},
+  {q:"They can speak German.",a:["Can they speak German?"]},
+  {q:"He can ride a bike.",a:["Can he ride a bike?"]},
+  {q:"I / open / the window / can (izin istiyorsun)",a:["Can I open the window?"]},
+  {q:"you / help / me / can (rica ediyorsun)",a:["Can you help me?"]}]},
+ hC:{sec:"alistirma",title:"C · -ing yazımı",hint:"Fiile -ing ekle. Yazım kurallarına dikkat!",type:"gap",items:[
+  {q:"read → {}",a:[["reading"]]},{q:"write → {}",a:[["writing"]]},{q:"swim → {}",a:[["swimming"]]},{q:"run → {}",a:[["running"]]},
+  {q:"sit → {}",a:[["sitting"]]},{q:"dance → {}",a:[["dancing"]]},{q:"play → {}",a:[["playing"]]},{q:"study → {}",a:[["studying"]]}]},
+ hD:{sec:"alistirma",title:"D · Present Continuous",hint:"am / is / are + fiil-ing yaz. Kısa biçim de kabul (I'm studying).",type:"gap",items:[
+  {q:"I {} now. (study)",a:[["am studying","'m studying"]]},
+  {q:"She {} dinner at the moment. (cook)",a:[["is cooking","'s cooking"]]},
+  {q:"They {} football now. (play)",a:[["are playing","'re playing"]]},
+  {q:"We {} a film. (watch)",a:[["are watching","'re watching"]]},
+  {q:"Shh! The baby {}. (sleep)",a:[["is sleeping","'s sleeping"]]},
+  {q:"Take an umbrella. It {}. (rain)",a:[["is raining","'s raining"]]},
+  {q:"I {} today. It's Sunday. (not work)",a:[["am not working","'m not working"]]},
+  {q:"You {} to me! (not listen)",a:[["aren't listening","are not listening","'re not listening"]]}]},
+ hE:{sec:"alistirma",title:"E · Her zaman mı, şu an mı?",hint:"Her zaman / düzenli → Present Simple. Şu an → Present Continuous.",type:"gap",items:[
+  {q:"She {} in a bank. (work, her gün)",a:[["works"]]},
+  {q:"Look! She {} in the garden now. (work)",a:[["is working","'s working"]]},
+  {q:"I {} tea every morning. (drink)",a:[["drink"]]},
+  {q:"Today I {} coffee. (drink)",a:[["am drinking","'m drinking"]]},
+  {q:"It often {} in Rize. (rain)",a:[["rains"]]},
+  {q:"Listen! Someone {} the piano. (play)",a:[["is playing","'s playing"]]}]},
+ hF:{sec:"alistirma",title:"F · Kafede",hint:"Duruma uygun ifadeyi seç.",type:"select",opts:CAFE,items:[
+  {q:"Garson: ___ a cup of tea?",a:"Would you like"},
+  {q:"Müşteri: ___ a cheese sandwich, please.",a:"I'd like"},
+  {q:"Would you like some cake? (evet)",a:"Yes, please."},
+  {q:"Would you like some water? (hayır)",a:"No, thank you."},
+  {q:"Müşteri: ___ the bill, please?",a:"Can I have"},
+  {q:"Müşteri: ___ a glass of orange juice, please.",a:"I'd like"}]},
+ hG:{sec:"alistirma",title:"G · Hatayı düzelt",hint:"Cümlenin doğru halini yaz.",type:"rewrite",items:[
+  {q:"I can to swim.",a:["I can swim."]},
+  {q:"She cans speak French.",a:["She can speak French."]},
+  {q:"I am study now.",a:["I am studying now.","I'm studying now."]},
+  {q:"They playing football.",a:["They are playing football.","They're playing football."]},
+  {q:"I like a coffee, please. (istiyorum)",a:["I'd like a coffee, please.","I would like a coffee, please."]},
+  {q:"Look! It rains.",a:["Look! It's raining.","Look! It is raining."]}]},
+ hH:{sec:"kelime",title:"H · Hava durumu",hint:"Türkçe kelimenin İngilizcesini seç.",type:"select",opts:WEATHER,items:[
+  {q:"güneşli",a:"sunny"},{q:"yağmurlu",a:"rainy"},{q:"bulutlu",a:"cloudy"},{q:"rüzgârlı",a:"windy"},
+  {q:"karlı",a:"snowy"},{q:"sıcak",a:"hot"},{q:"soğuk",a:"cold"}]},
+ hI:{sec:"kelime",title:"I · Aylar",hint:"Eksik ayı yaz (büyük harfle başlar).",type:"gap",items:[
+  {q:"January, {}, March",a:[["February"]]},{q:"June, {}, August",a:[["July"]]},{q:"Mayıs = {}",a:[["May"]]},
+  {q:"Ağustos = {}",a:[["August"]]},{q:"Ekim = {}",a:[["October"]]},{q:"Aralık = {}",a:[["December"]]}]},
+ hJ:{sec:"kelime",title:"J · Sıra sayıları ve tarih",hint:"Sıra sayısını yaz (first ya da 1st).",type:"gap",items:[
+  {q:"1 → {}",a:[["first","1st"]]},{q:"2 → {}",a:[["second","2nd"]]},{q:"3 → {}",a:[["third","3rd"]]},
+  {q:"5 → {}",a:[["fifth","5th"]]},{q:"12 → {}",a:[["twelfth","12th"]]},{q:"20 → {}",a:[["twentieth","20th"]]},
+  {q:"23 Nisan = the {} of April",a:[["twenty-third","23rd"]]}]},
+ hK:{sec:"okuma",title:"K · True / False",hint:"Mesaja göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Zeynep is in Antalya.",a:"True"},{q:"It's rainy in Antalya.",a:"False"},{q:"Zeynep is swimming now.",a:"False"},
+  {q:"Her brother can swim well.",a:"True"},{q:"Her parents are having lunch.",a:"True"},{q:"They're staying with friends.",a:"False"}]},
+ hL:{sec:"okuma",title:"L · Bilgileri bul",hint:"Mesajdan kısa cevaplar bul.",type:"gap",items:[
+  {q:"The weather: {} and hot",a:[["sunny"]]},{q:"Zeynep is sitting on the {}",a:[["beach"]]},
+  {q:"Her brother is {} in the sea.",a:[["swimming"]]},{q:"The date: the {} of July",a:[["fifteenth","15th"]]},
+  {q:"Zeynep can see Elif in {}.",a:[["August"]]}]},
+ hM:{sec:"dinleme",title:"M · Şu an ne yapıyor?",hint:"Dinle ve kişinin şu an ne yaptığını seç.",type:"select",opts:DOING,items:[
+  {au:"Hi Mum! I'm in the library. I'm studying for my exam.",q:"He is…",a:"studying"},
+  {au:"Dad's in the kitchen. He's cooking dinner.",q:"Dad is…",a:"cooking"},
+  {au:"Shh! The children are sleeping.",q:"The children are…",a:"sleeping"},
+  {au:"We're at the beach. Ali is swimming.",q:"Ali is…",a:"swimming"},
+  {au:"Sorry, I can't talk now. I'm working.",q:"She is…",a:"working"},
+  {au:"My grandparents are watching TV in the living room.",q:"They are…",a:"watching TV"}]},
+ hN:{sec:"dinleme",title:"N · Hava ve tarih",hint:"Dinle ve boşluğu doldur.",type:"gap",items:[
+  {au:"It's cold and windy today.",q:"It's cold and {} today.",a:[["windy"]]},
+  {au:"It's raining in London.",q:"It's {} in London.",a:[["raining"]]},
+  {au:"My birthday is on the third of May.",q:"My birthday is on the {} of May.",a:[["third","3rd"]]},
+  {au:"It's snowing in Erzurum.",q:"It's {} in Erzurum.",a:[["snowing"]]},
+  {au:"Today is the twenty-first of March.",q:"Today is the {} of March.",a:[["twenty-first","21st"]]},
+  {au:"It's sunny in Izmir.",q:"It's {} in Izmir.",a:[["sunny"]]}]},
+ hO:{sec:"dinleme",title:"O · Sipariş",hint:"Dinle: kişi ne istiyor?",type:"select",opts:ORDER,items:[
+  {au:"What would you like? I'd like a piece of cake, please.",q:"She'd like…",a:"a piece of cake"},
+  {au:"Can I have a glass of water, please?",q:"He'd like…",a:"a glass of water"},
+  {au:"I'd like a cup of coffee with milk.",q:"She'd like…",a:"a cup of coffee"},
+  {au:"Excuse me, can I have the bill, please?",q:"He wants…",a:"the bill"},
+  {au:"Would you like a sandwich? Yes, please. A chicken sandwich.",q:"She'd like…",a:"a sandwich"},
+  {au:"It's cold today. I'd like some soup, please.",q:"He'd like…",a:"soup"}]}
+};
+const OPEN = {
+ hT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:25,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
+   list:["Yüzebilirim ama araba kullanamam.","Pencereyi açabilir miyim?","Şu an ders çalışıyorum.","Annem şu an yemek pişiriyor.","Dışarıda yağmur yağıyor.","Bir çay istiyorum, lütfen. (I'd like…)"]},
+ hw1:{sec:"uretim",title:"Yazma 1 · Tatilden mesaj (40–60 kelime)",min:40,max:60,prompt:"Tatildesin. Bir arkadaşına kısa bir mesaj yaz: neredesin, hava nasıl, şu an sen ve yanındakiler ne yapıyor?",
+   list:["Hi …! I'm in…","It's sunny / cold / rainy here.","Right now I'm… My sister is…","We're staying in…","I can… here.","See you on the … of …!"]},
+ hw2:{sec:"uretim",title:"Yazma 2 · Neler yapabilirim? (en az 30 kelime)",min:30,prompt:"Neler yapabildiğini ve yapamadığını yaz. Ailenden biri için de 2 cümle ekle.",
+   list:["I can… very well.","I can't…","I can… a little.","My father / sister can…, but he / she can't…"]}
+};
+const SPEAK = [
+ {id:"hs1",title:"Konuşma 1 · Şu an ne oluyor? (45 saniye)",text:"Penceren ya da evin hakkında konuş ve kaydet: “It's cloudy today. My mother is cooking. My brother is watching TV. I'm sitting in my room and I'm studying English.”"},
+ {id:"hs2",title:"Konuşma 2 · Can you…? anketi (eşli)",text:"Arkadaşına 8 soru sor: “Can you swim / drive / cook / play the guitar / speak German…?” Cevap: “Yes, I can. / No, I can't.” Sonra onu anlat: “She can swim, but she can't drive.”"},
+ {id:"hs3",title:"Konuşma 3 · Kafede (rol oyunu)",text:"A garson, B müşteri. A: “Hello! What would you like?” B: “I'd like a cup of tea and a piece of cake, please.” A: “Would you like water?” B: “No, thank you. Can I have the bill, please?” Roller değişir."},
+ {id:"hs4",title:"Konuşma 4 · Doğum günüm ve hava",text:"Doğum gününü ve önemli bir tarihi söyle: “My birthday is on the 5th of June.” Sonra bugünkü havayı anlat: “Today it's sunny and hot.” Kendini kaydet."}
+];
+const CANDO = [
+ {id:"hc1",t:"can / can't ile neler yapabildiğimi ve yapamadığımı söyleyebilirim."},
+ {id:"hc2",t:"Can I…? / Can you…? ile izin ve rica isteyebilirim."},
+ {id:"hc3",t:"Present Continuous ile şu an ne olduğunu anlatabilirim."},
+ {id:"hc4",t:"Present Simple (her zaman) ile Present Continuous'u (şu an) ayırt edebilirim."},
+ {id:"hc5",t:"Kafede I'd like… ile sipariş verebilirim."},
+ {id:"hc6",t:"Hava durumunu, ayları ve tarihleri söyleyebilirim."}
+];
+const TEST_READING = "Hello from Rize! It's rainy today, so we're staying in the hotel. My father is reading a newspaper and my mother is drinking tea. My little sister can't read, so she's drawing pictures. I'm writing this message to you. Rize is very green and beautiful. We can see the sea from our window. We're going home on the 10th of August.";
+const TEST = [
+ {sk:"Dilbilgisi",q:"I ___ swim. I don't like the sea.",opts:["can't","can","cans"],a:"can't"},
+ {sk:"Dilbilgisi",q:"___ you help me, please?",opts:["Do","Can","Are"],a:"Can"},
+ {sk:"Dilbilgisi",q:"She ___ dinner now.",opts:["cooks","is cooking","cooking"],a:"is cooking"},
+ {sk:"Dilbilgisi",q:"Look! The children ___ in the garden.",opts:["play","are playing","plays"],a:"are playing"},
+ {sk:"Dilbilgisi",q:"I usually ___ tea, but today I'm drinking coffee.",opts:["drink","am drinking","drinking"],a:"drink"},
+ {sk:"Dilbilgisi",q:"Garson: What would you like? — Müşteri: ___",opts:["I like tea.","I'd like tea, please.","I want tea."],a:"I'd like tea, please."},
+ {sk:"Kelime",q:"yağmurlu =",opts:["rainy","windy","snowy"],a:"rainy"},
+ {sk:"Kelime",q:"Ekim =",opts:["August","October","December"],a:"October"},
+ {sk:"Kelime",q:"3 → ___",opts:["three","threeth","third"],a:"third"},
+ {sk:"Kelime",q:"run + ing =",opts:["runing","running","runeing"],a:"running"},
+ {sk:"Kelime",q:"a ___ of tea",opts:["cup","piece","glass of"],a:"cup"},
+ {sk:"Okuma",q:"What's the weather like in Rize today?",opts:["sunny","rainy","snowy"],a:"rainy"},
+ {sk:"Okuma",q:"What is the mother doing?",opts:["reading","drinking tea","drawing"],a:"drinking tea"},
+ {sk:"Okuma",q:"The little sister ___ read.",opts:["can","can't","is"],a:"can't"},
+ {sk:"Okuma",q:"When are they going home?",opts:["10th of August","10th of April","today"],a:"10th of August"},
+ {sk:"Dinleme",au:"I can play the piano, but I can't sing.",q:"She can't…",opts:["play the piano","sing","dance"],a:"sing"},
+ {sk:"Dinleme",au:"Where's Mehmet? He's in the garden. He's playing football.",q:"Mehmet is…",opts:["playing football","reading","sleeping"],a:"playing football"},
+ {sk:"Dinleme",au:"My birthday is on the twelfth of December.",q:"Birthday:",opts:["2 December","12 December","20 December"],a:"12 December"},
+ {sk:"Dinleme",au:"It's very windy and cold today.",q:"The weather is…",opts:["hot and sunny","windy and cold","rainy"],a:"windy and cold"},
+ {sk:"Dinleme",au:"Would you like some cake? No, thank you. I'd like a glass of water.",q:"He'd like…",opts:["cake","water","coffee"],a:"water"}
+];
+const TEST_WHY = [
+ "Denizi sevmiyor → yüzemez: <b>can't</b>.",
+ "Rica → <b>Can</b> you help me?",
+ "now → Present Continuous: <b>is cooking</b>.",
+ "Look! → şu an: <b>are playing</b>.",
+ "usually → Present Simple: <b>drink</b>.",
+ "Kibar sipariş → <b>I'd like</b> … please. “I want” kaba durabilir.",
+ "yağmurlu → <b>rainy</b>.",
+ "Ekim → <b>October</b>.",
+ "3 → <b>third</b> (düzensiz).",
+ "Kısa ünlü + ünsüz → son harf ikilenir: <b>running</b>.",
+ "Fincan çay → a <b>cup</b> of tea.",
+ "Metin: “It's rainy today.”",
+ "Metin: “my mother is drinking tea”.",
+ "Metin: “My little sister can't read.”",
+ "Metin: “on the 10th of August”.",
+ "Duyduğun: “but I can't sing”.",
+ "Duyduğun: “He's playing football.”",
+ "Duyduğun: “the twelfth of December” = 12.",
+ "Duyduğun: “very windy and cold”.",
+ "Duyduğun: “I'd like a glass of water.”"
+];
+const WHY = {
+ hA:["Kuşlar uçabilir → <b>can</b>.","Balıklar yürüyemez → <b>can't</b>.","Denizi seviyor → <b>can</b>.","(−) → <b>can't</b>.","Soru → <b>Can</b> başa gelir.","Ehliyeti var → <b>can</b>.","Bebekler okuyamaz → <b>can't</b>."],
+ hB:["<b>Can</b> you play the guitar? can başa, fiil yalın.","<b>Can</b> she cook? (Does she can… yanlış)","<b>Can</b> they speak German?","<b>Can</b> he ride a bike?","İzin istemek: <b>Can I</b> open the window?","Rica: <b>Can you</b> help me?"],
+ hC:["read + ing → <b>reading</b>.","Sondaki e düşer: <b>writing</b>.","Kısa ünlü + ünsüz → son harf ikilenir: <b>swimming</b>.","<b>running</b> (n ikilenir).","<b>sitting</b> (t ikilenir).","e düşer: <b>dancing</b>.","Ünlü + y → olduğu gibi: <b>playing</b>.","y kalır: <b>studying</b>."],
+ hD:["I → <b>am</b> studying.","she → <b>is</b> cooking.","they → <b>are</b> playing.","we → <b>are</b> watching.","the baby = it → <b>is</b> sleeping.","it → <b>is</b> raining.","I + not → <b>am not</b> working.","you + not → <b>aren't</b> listening."],
+ hE:["Her gün, düzenli → Present Simple: <b>works</b>.","Look! now → Present Continuous: <b>is working</b>.","every morning → Present Simple: <b>drink</b>.","Today (bugün, istisna) → <b>am drinking</b>.","often → Present Simple: <b>rains</b>.","Listen! → şu an: <b>is playing</b>."],
+ hF:["Garson teklif eder: <b>Would you like</b> a cup of tea?","Sipariş: <b>I'd like</b> (= I would like) a sandwich.","Teklifi kabul: <b>Yes, please.</b>","Teklifi reddetmek: <b>No, thank you.</b>","Hesabı istemek: <b>Can I have</b> the bill, please?","Sipariş: <b>I'd like</b> a glass of orange juice."],
+ hG:["can'den sonra to gelmez: I can <b>swim</b>.","can hiç değişmez; -s almaz: She <b>can</b> speak.","Şu an → am + fiil<b>-ing</b>: I am studying.","am / is / are unutulmaz: They <b>are</b> playing.","İstek için <b>I'd like</b>; I like = severim.","Look! → şu an: It's <b>raining</b>."],
+ hH:["güneşli → <b>sunny</b>.","yağmurlu → <b>rainy</b>.","bulutlu → <b>cloudy</b>.","rüzgârlı → <b>windy</b>.","karlı → <b>snowy</b>.","sıcak → <b>hot</b>.","soğuk → <b>cold</b>."],
+ hI:["January, <b>February</b>, March.","June, <b>July</b>, August.","Mayıs → <b>May</b>.","Ağustos → <b>August</b>.","Ekim → <b>October</b>.","Aralık → <b>December</b>."],
+ hJ:["1 → <b>first</b> (1st), düzensiz.","2 → <b>second</b> (2nd), düzensiz.","3 → <b>third</b> (3rd), düzensiz.","5 → <b>fifth</b> (ve yerine f).","12 → <b>twelfth</b> (ve yerine f).","20 → <b>twentieth</b> (y → ie + th).","23 → <b>twenty-third</b> (23rd)."],
+ hK:["Mesaj: “I'm writing this message from Antalya.” → True.","Mesaj: “It's sunny and hot here.” → False.","Mesaj: “I'm sitting on the beach.” Yüzen kardeşi → False.","Mesaj: “He can swim very well.” → True.","Mesaj: “My parents are having lunch.” → True.","Mesaj: “We're staying in a nice hotel.” → False."],
+ hL:["Mesaj: “It's sunny and hot here.”","Mesaj: “I'm sitting on the beach.”","Mesaj: “my brother is swimming in the sea”.","Mesaj: “Today is the 15th of July.”","Mesaj: “See you in August!”"],
+ hM:["Duyduğun: “I'm studying for my exam.”","Duyduğun: “He's cooking dinner.”","Duyduğun: “The children are sleeping.”","Duyduğun: “Ali is swimming.”","Duyduğun: “I'm working.”","Duyduğun: “are watching TV”."],
+ hN:["Duyduğun: “cold and windy”.","Duyduğun: “It's raining.”","Duyduğun: “the third of May”.","Duyduğun: “It's snowing.”","Duyduğun: “the twenty-first of March”.","Duyduğun: “It's sunny.”"],
+ hO:["Duyduğun: “I'd like a piece of cake.”","Duyduğun: “Can I have a glass of water?”","Duyduğun: “a cup of coffee with milk”.","Duyduğun: “can I have the bill?”","Duyduğun: “Yes, please. A chicken sandwich.”","Duyduğun: “I'd like some soup.”"]
+};
+function diag7(id,i,a,n,it){
+  const out=[], exp=Array.isArray(it.a)?(Array.isArray(it.a[0])?it.a[0][0]:it.a[0]):it.a, ne=norm(exp);
+  if(id==="hA"){ if(n==="cans") out.push("can hiçbir kişiyle değişmez; -s almaz."); if(/^(can to|can t to)/.test(n)) out.push("can'den sonra to gelmez."); if(/not$|t$/.test(ne)&&n==="can") out.push("Bu cümle olumsuz anlamda: "+esc(exp)+"."); if(ne==="can"&&/can ?not|can t/.test(n)) out.push("Bu cümle olumlu anlamda: can."); }
+  if(id==="hB"||id==="hG"){
+    if(/^(do|does) (you|she|he|they|i) can\b/.test(n)) out.push("can sorusu do / does almaz; <b>Can</b> başa gelir: Can you…?");
+    if(/\bcan to\b/.test(n)) out.push("can'den sonra <b>to</b> gelmez.");
+    if(/\bcans\b/.test(n)) out.push("can -s almaz: she <b>can</b>.");
+    if(/\bcan (swims|cooks|speaks|plays|rides)\b/.test(n)) out.push("can'den sonra fiil yalın olur: can <b>speak</b>.");
+    if(/^(you|she|they|he|i) can\b/.test(n)&&id==="hB") out.push("Soru cümlesinde can öznenin <b>önüne</b> geçer.");
+    if(/\b(am|is|are) (study|play|cook|work|rain)\b/.test(n)) out.push("am / is / are'den sonra fiile <b>-ing</b> eklenir: am studying.");
+    if(/^(they|we|i|she|he) (playing|studying|cooking)\b/.test(n)) out.push("Present Continuous'ta am / is / are unutulmaz: They <b>are</b> playing.");
+    if(/\bi like a coffee\b/.test(n)) out.push("“İstiyorum” için <b>I'd like</b> kullanılır; I like = severim.");
+    if(/\bit rains\b/.test(n)) out.push("Look! → şu an oluyor: It's <b>raining</b>."); }
+  if(id==="hC"){ if(n==="swiming"||n==="runing"||n==="siting") out.push("Kısa ünlü + tek ünsüz ile biten fiillerde son harf <b>ikilenir</b>: swimming, running, sitting.");
+    if(/eing$/.test(n)) out.push("Sessiz e ile biten fiillerde e <b>düşer</b>: write → writing, dance → dancing.");
+    if(n==="studing"||n==="plaing") out.push("y düşmez: <b>studying</b>, <b>playing</b>."); }
+  if(id==="hD"||id==="hE"){
+    if(/ing$/.test(n)&&!/^(am|is|are|m|s|re) /.test(n)&&n.split(" ").length===1&&/ing$/.test(ne)) out.push("Present Continuous'ta am / is / are gerekir: "+esc(exp)+".");
+    if(/^(am|is|are) \w+$/.test(n)&&!/ing$/.test(n)&&/ing$/.test(ne)) out.push("Fiile <b>-ing</b> ekle: "+esc(exp)+".");
+    if(/^(is|are) /.test(n)&&/^am /.test(ne)) out.push("I ile <b>am</b>.");
+    if(/^(am|are) /.test(n)&&/^is /.test(ne)) out.push("he / she / it ile <b>is</b>.");
+    if(/^(am|is) /.test(n)&&/^are /.test(ne)) out.push("you / we / they ile <b>are</b>.");
+    if(/don t|doesn t|do not|does not/.test(n)) out.push("Present Continuous'un olumsuzu: am / is / are + <b>not</b> + -ing.");
+    if(id==="hE"&&/ing$/.test(n)&&!/ing$/.test(ne)) out.push("Her gün / sık sık / düzenli olan işler için Present Simple: "+esc(exp)+".");
+    if(id==="hE"&&!/ing$/.test(n)&&/ing$/.test(ne)) out.push("Look!, Listen!, now, today → şu an oluyor: Present Continuous."); }
+  if(id==="hF"){ if(a==="Yes, please."&&it.a==="No, thank you."||a==="No, thank you."&&it.a==="Yes, please.") out.push("Teklifi kabul: Yes, please. Reddetmek: No, thank you."); else out.push("Garson teklif ederken <b>Would you like…?</b>, müşteri sipariş verirken <b>I'd like…</b>, hesap isterken <b>Can I have…?</b>"); }
+  if(id==="hI"&&/^[a-z]/.test(a)) out.push("Ay adları büyük harfle başlar.");
+  if(id==="hJ"){ if(/^(one|two|three|five|twelve|twenty)$/.test(n)) out.push("Burada sıra sayısı isteniyor (birinci, ikinci…): "+esc(exp)+".");
+    if(n==="oneth"||n==="twoth"||n==="threeth") out.push("1, 2, 3 düzensizdir: first, second, third.");
+    if(n==="fiveth"||n==="twelveth") out.push("five → <b>fifth</b>, twelve → <b>twelfth</b> (ve → f).");
+    if(n==="twentyth") out.push("twenty → <b>twentieth</b>."); }
+  if(id==="hN"&&/^(rain|snow)$/.test(n)) out.push("“It's …ing” şu an oluyor demektir: "+esc(exp)+".");
+  return out;
+}
+function pageGenel(){
+  return `<p class="eyebrow">7. Hafta · A1</p><h1>Now & Abilities: Şu an ve yeteneklerim</h1>
+  <p class="lead">Bu hafta neler yapabildiğini, şu an ne olduğunu anlatacak, kafede sipariş verecek ve hava durumunu, tarihleri söyleyeceksin.</p>
+  ${idCard()}
+  <h2>Bu haftanın hedefleri (CEFR A1)</h2><ol>
+   <li>can / can't: yetenek, izin ve rica</li><li>Present Continuous: I'm studying now.</li>
+   <li>Present Simple ile Present Continuous'un farkı</li><li>would like: I'd like a tea, please.</li>
+   <li>Hava durumu, aylar, sıra sayıları ve tarihler</li></ol>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>can / can't; izin ve rica</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>Present Continuous ve -ing yazımı</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>would like, hava, aylar, tarihler; okuma ve dinleme</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Konuşma ve yazma</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma görevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <h2>Hatırlatma</h2><ul>
+   <li>Gelecek hafta A1 final sınavı var. Önceki haftalarda eksik bıraktığın alıştırmaları tamamla.</li>
+   <li>Yanlış cevaplarının altında neden yanlış olduğunu anlatan bir açıklama çıkar.</li>
+   <li>Her bölümün sonundaki <b>Sonraki</b> düğmesiyle devam et.</li></ul>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>can, Present Continuous ve would like</h1>
+  <h2>1. can / can't</h2>
+  <p><b>can</b> “-ebilmek” demektir. Her kişiyle aynı kalır, -s almaz, ardından fiil <b>yalın</b> gelir.</p>
+  <div class="tbl"><table><thead><tr><th></th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>Olumlu</td><td>I / She / They <b>can</b> swim. ${spk("She can swim.")}</td></tr>
+   <tr><td>Olumsuz</td><td>He <b>can't</b> (cannot) drive. ${spk("He can't drive.")}</td></tr>
+   <tr><td>Soru</td><td><b>Can</b> you speak English? ${spk("Can you speak English?")}</td></tr>
+   <tr><td>Kısa cevap</td><td>Yes, I can. / No, I can't.</td></tr></tbody></table></div>
+  <p>İzin ve rica için de kullanılır: <b>Can I</b> open the window? (izin) · <b>Can you</b> help me? (rica)</p>
+  <h2>2. Present Continuous (şimdiki zaman)</h2>
+  <p>Konuştuğumuz anda olan şeyleri anlatır. Türkçedeki “şu an ders çalış<b>ıyorum</b>”.</p>
+  <div class="tbl"><table><thead><tr><th>Özne</th><th>Olumlu</th><th>Olumsuz</th><th>Soru</th></tr></thead><tbody>
+   <tr><td>I</td><td>I <b>am</b> (I'm) work<b>ing</b>.</td><td>I'm not working.</td><td><b>Am</b> I working?</td></tr>
+   <tr><td>he / she / it</td><td>She <b>is</b> (she's) cook<b>ing</b>.</td><td>She isn't cooking.</td><td><b>Is</b> she cooking? ${spk("Is she cooking?")}</td></tr>
+   <tr><td>we / you / they</td><td>They <b>are</b> (they're) play<b>ing</b>.</td><td>They aren't playing.</td><td><b>Are</b> they playing?</td></tr></tbody></table></div>
+  <p><b>-ing yazımı:</b> çoğu fiile -ing (read → reading) · sessiz e düşer (write → writing) · kısa ünlü + ünsüz → son harf ikilenir (swim → swimming, run → running, sit → sitting).</p>
+  <h2>3. Her zaman mı, şu an mı?</h2>
+  <div class="tbl"><table><thead><tr><th>Present Simple</th><th>Present Continuous</th></tr></thead><tbody>
+   <tr><td>Her zaman, düzenli: every day, usually, often</td><td>Şu an: now, at the moment, today, Look!, Listen!</td></tr>
+   <tr><td>I <b>drink</b> tea every morning.</td><td>Today I'<b>m drinking</b> coffee.</td></tr>
+   <tr><td>She <b>works</b> in a bank.</td><td>Look! She'<b>s working</b> in the garden.</td></tr></tbody></table></div>
+  <h2>4. would like (kibarca istemek)</h2>
+  <ul><li>Sipariş: <b>I'd like</b> (= I would like) a cup of tea, please. ${spk("I'd like a cup of tea, please.")}</li>
+  <li>Teklif: <b>Would you like</b> some cake? ${spk("Would you like some cake?")} — Yes, please. / No, thank you.</li>
+  <li><mark>Dikkat:</mark> <i>I like tea</i> = Çay severim. <i>I'd like tea</i> = Çay istiyorum.</li></ul>
+  <h2>5. Türk öğrencilerin sık hataları</h2><ul class="err">
+   <li><span class="x">✗ I can to swim.</span> → <span class="v">✓ I can swim.</span></li>
+   <li><span class="x">✗ She cans drive.</span> → <span class="v">✓ She can drive.</span></li>
+   <li><span class="x">✗ I studying now.</span> → <span class="v">✓ I'm studying now.</span></li>
+   <li><span class="x">✗ Look! It rains.</span> → <span class="v">✓ Look! It's raining.</span></li>
+   <li><span class="x">✗ I like a coffee, please.</span> → <span class="v">✓ I'd like a coffee, please.</span></li></ul>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Dilbilgisi alıştırmaları</p><h1>Pratik zamanı</h1><p class="lead">Kısa biçimler (I'm, can't) ve tam biçimler (I am, cannot) ikisi de kabul edilir.</p>${["hA","hB","hC","hD","hE","hF","hG"].map(exerciseHTML).join("")}${openHTML("hT")}`; }
+function pageVocab(){
+  const abil=[["swim","yüzmek"],["drive","araba kullanmak"],["cook","yemek pişirmek"],["ride a bike","bisiklete binmek"],["play the piano / guitar","piyano / gitar çalmak"],["speak English","İngilizce konuşmak"],["sing","şarkı söylemek"],["draw","resim çizmek"]];
+  const weather=[["It's sunny.","Güneşli."],["It's cloudy.","Bulutlu."],["It's windy.","Rüzgârlı."],["It's raining. / It's rainy.","Yağmur yağıyor."],["It's snowing. / It's snowy.","Kar yağıyor."],["It's hot / warm / cold.","Sıcak / ılık / soğuk."]];
+  const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const cafe=[["a cup of tea / coffee","bir fincan çay / kahve"],["a glass of water / juice","bir bardak su / meyve suyu"],["a piece of cake","bir dilim pasta"],["a sandwich","sandviç"],["the menu","menü"],["the bill","hesap"]];
+  const row=g=>`<tr><td>${spk(g[0])}<b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`;
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Kelime</p><h1>Yetenekler, hava, aylar, kafe</h1>
+  <h2>1. Yetenekler</h2><div class="tbl"><table><tbody>${abil.map(row).join("")}</tbody></table></div>
+  <h2>2. Hava durumu</h2><p><b>What's the weather like?</b> ${spk("What's the weather like?")}</p><div class="tbl"><table><tbody>${weather.map(row).join("")}</tbody></table></div>
+  <h2>3. Aylar</h2><p>${months.map(m=>`${spk(m)}<b>${m}</b>`).join(" · ")}</p><p>Ay adları büyük harfle başlar. Aylarla <b>in</b>: in July. Tarihlerle <b>on</b>: on the 5th of July.</p>
+  <h2>4. Sıra sayıları ve tarih</h2>
+  <p>1st <b>first</b> · 2nd <b>second</b> · 3rd <b>third</b> · 4th fourth · 5th <b>fifth</b> · 8th eighth · 9th <b>ninth</b> · 12th <b>twelfth</b> · 20th twentieth · 21st twenty-first · 31st thirty-first</p>
+  <p>Tarih söyleme: <i>the <b>23rd</b> of April</i> ${spk("the twenty-third of April")} · <b>When's your birthday?</b> ${spk("When's your birthday?")} — <i>It's on the 5th of June.</i></p>
+  <h2>5. Kafede</h2><div class="tbl"><table><tbody>${cafe.map(row).join("")}</tbody></table></div>
+  ${["hH","hI","hJ"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const text=["Hi Elif! I'm writing this message from Antalya. It's sunny and hot here.","Right now I'm sitting on the beach and my brother is swimming in the sea. He can swim very well, but I can't!","My parents are having lunch in a small restaurant. We're staying in a nice hotel near the sea. Every morning we have breakfast on the balcony.","Today is the 15th of July. See you in August! Love, Zeynep"];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>A Message from Antalya</h1>
+  <p class="lead">Zeynep tatilden arkadaşına mesaj yazıyor. Şu an olanlar (Present Continuous) ile her gün olanları (Present Simple) ayırt etmeye çalış.</p>
+  ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
+  <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
+  <p class="note">Yeni kelimeler: <b>right now</b> (şu anda), <b>beach</b> (plaj), <b>sea</b> (deniz), <b>stay</b> (kalmak), <b>near</b> (yakınında), <b>Love,</b> (Sevgiler,).</p>
+  ${["hK","hL"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinle ve bul</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. İstediğin kadar tekrar dinleyebilirsin.</p>
+  ${["hM","hN","hO"].map(exerciseHTML).join("")}`;
+}
+function pageProduce(){
+  const model="Hi Can! I'm in Trabzon with my family. It's cloudy and a bit cold today. Right now I'm sitting in a café and I'm drinking tea. My sister is taking photos and my parents are walking by the sea. We're staying in a small hotel. I can see the green mountains from my window! See you on the 20th of August.";
+  return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Şu an neler oluyor?</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("hw1")}${openHTML("hw2")}
+  <section class="card"><h3>Kontrol listesi</h3><ul><li>can'den sonra fiili yalın bıraktım mı? (can swim)</li><li>Şu an için am / is / are + -ing kullandım mı?</li><li>-ing yazımı doğru mu? (swimming, writing)</li><li>Tarihleri sıra sayısıyla yazdım mı? (the 20th of August)</li></ul></section>`;
+}
+const GROUPS={Dilbilgisi:["hA","hB","hC","hD","hE","hF","hG"],Kelime:["hH","hI","hJ"],Okuma:["hK","hL"],Dinleme:["hM","hN","hO"]};
+return {LEVEL:"A1",TITLE:"Now & Abilities",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"12–15. sorular",diag:diag7,
+  pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
+};
+/* ======================= CONTENT: WEEK 8 (A1) · Tekrar ve A1 final sınavı ======================= */
+WEEKS[8]=()=>{
+const QW=["What","Where","When","Who","How old","How many"];
+const PR=["at","in","on","by","next to","under"];
+const EX = {
+ kA:{sec:"alistirma",title:"A · Karışık tekrar: doğru biçim",hint:"Boşluğa tek bir kelime ya da kısa bir yapı yaz. Parantez varsa fiili doğru biçimde kullan.",type:"gap",items:[
+  {q:"My name {} Can.",a:[["is"]]},
+  {q:"There {} three bedrooms in my flat.",a:[["are"]]},
+  {q:"She {} got two sisters.",a:[["has","'s"]]},
+  {q:"{} you like pizza? — Yes, I do.",a:[["Do"]]},
+  {q:"He {} play the piano. He's very good!",a:[["can"]]},
+  {q:"Look! The children {} playing in the garden.",a:[["are"]]},
+  {q:"My father {} in a bank. (work)",a:[["works"]]},
+  {q:"We {} TV now. (not / watch)",a:[["aren't watching","are not watching","'re not watching"]]},
+  {q:"I {} fish. (not / like)",a:[["don't like","do not like"]]},
+  {q:"{} there a pharmacy near here?",a:[["Is"]]}]},
+ kB:{sec:"alistirma",title:"B · Soru cümlesi yap",hint:"Her cümle farklı bir yapı. Önce fiile bak!",type:"rewrite",items:[
+  {q:"She is a teacher.",a:["Is she a teacher?"]},
+  {q:"They have got a car.",a:["Have they got a car?"]},
+  {q:"There are some cafés here.",a:["Are there any cafés here?"]},
+  {q:"He works in Ankara.",a:["Does he work in Ankara?"]},
+  {q:"You can swim.",a:["Can you swim?"]},
+  {q:"She is reading a book.",a:["Is she reading a book?"]}]},
+ kC:{sec:"alistirma",title:"C · Olumsuz yap",hint:"Her cümle farklı bir yapı: am/is/are not, haven't got, isn't, doesn't, can't…",type:"rewrite",items:[
+  {q:"I am from Spain.",a:["I am not from Spain.","I'm not from Spain."]},
+  {q:"He has got a bike.",a:["He hasn't got a bike.","He has not got a bike."]},
+  {q:"There is a cinema in my town.",a:["There isn't a cinema in my town.","There is not a cinema in my town."]},
+  {q:"She likes coffee.",a:["She doesn't like coffee.","She does not like coffee."]},
+  {q:"I can drive.",a:["I can't drive.","I cannot drive."]},
+  {q:"We are working.",a:["We aren't working.","We are not working.","We're not working."]}]},
+ kD:{sec:"alistirma",title:"D · Türklerin en sık 8 hatası",hint:"Cümlenin doğru halini yaz.",type:"rewrite",items:[
+  {q:"I am from Turkish.",a:["I am from Turkey.","I'm from Turkey.","I am Turkish.","I'm Turkish."]},
+  {q:"He name is Ali.",a:["His name is Ali."]},
+  {q:"She work in a hospital.",a:["She works in a hospital."]},
+  {q:"There are a park near my house.",a:["There is a park near my house.","There's a park near my house."]},
+  {q:"I have got two child.",a:["I have got two children.","I've got two children."]},
+  {q:"She doesn't likes tea.",a:["She doesn't like tea.","She does not like tea."]},
+  {q:"I am study now.",a:["I am studying now.","I'm studying now."]},
+  {q:"I can to swim.",a:["I can swim."]}]},
+ kE:{sec:"alistirma",title:"E · Soru kelimeleri",hint:"Cevaba bak ve doğru soru kelimesini seç.",type:"select",opts:QW,items:[
+  {q:"___ do you live? — In Bursa.",a:"Where"},{q:"___ is your name? — Elif.",a:"What"},{q:"___ are you? — I'm twenty.",a:"How old"},
+  {q:"___ is that man? — He's my uncle.",a:"Who"},{q:"___ do you get up? — At seven.",a:"When"},{q:"___ brothers have you got? — Two.",a:"How many"}]},
+ kF:{sec:"alistirma",title:"F · Edatlar",hint:"Doğru edatı seç.",type:"select",opts:PR,items:[
+  {q:"___ seven o'clock",a:"at"},{q:"___ Monday",a:"on"},{q:"___ the morning",a:"in"},{q:"I go to work ___ bus.",a:"by"},
+  {q:"The cat is ___ the table.",a:"under"},{q:"The bank is ___ the café.",a:"next to"},{q:"My birthday is ___ July.",a:"in"}]},
+ kG:{sec:"kelime",title:"G · Kelime tekrarı",hint:"Boşluğa İngilizce kelimeyi yaz.",type:"gap",items:[
+  {q:"Annemin annesi = my {}",a:[["grandmother","grandma"]]},{q:"Hastalara bakar, doktora yardım eder = a {}",a:[["nurse"]]},
+  {q:"İlaç alınan yer = the {}",a:[["pharmacy","chemist's","chemist"]]},{q:"Uyunan oda = the {}",a:[["bedroom"]]},
+  {q:"peynir = {}",a:[["cheese"]]},{q:"Çarşamba = {}",a:[["Wednesday"]]},{q:"Ağustos = {}",a:[["August"]]},
+  {q:"40 = {}",a:[["forty"]]},{q:"7:30 = half past {}",a:[["seven"]]},{q:"yağmurlu = {}",a:[["rainy"]]}]},
+ kH:{sec:"kelime",title:"H · Zıt anlamlılar",hint:"Zıt anlamlısını seç.",type:"select",opts:["bad","cold","expensive","old","sad","small"],items:[
+  {q:"big ↔",a:"small"},{q:"new ↔",a:"old"},{q:"cheap ↔",a:"expensive"},{q:"hot ↔",a:"cold"},{q:"happy ↔",a:"sad"},{q:"good ↔",a:"bad"}]},
+ kI:{sec:"okuma",title:"I · True / False",hint:"E-postaya göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Ana is from Spain.",a:"True"},{q:"She lives in Istanbul.",a:"False"},{q:"Her flat has got two bedrooms.",a:"False"},
+  {q:"She goes to work by bus.",a:"True"},{q:"She can speak a little Turkish.",a:"True"},{q:"She is studying at the moment.",a:"False"}]},
+ kJ:{sec:"okuma",title:"J · Bilgileri bul",hint:"E-postadan kısa cevaplar bul.",type:"gap",items:[
+  {q:"Ana's job: {}",a:[["teacher","an English teacher","English teacher","a teacher"]]},{q:"Ana's age: {}",a:[["twenty-seven","27"]]},
+  {q:"Opposite her flat: a {}",a:[["park"]]},{q:"She doesn't like: {}",a:[["coffee"]]},{q:"Right now she is sitting in a {}",a:[["café","cafe"]]}]},
+ kK:{sec:"dinleme",title:"K · Karışık dinleme",hint:"Dinle ve doğru cevabı seç.",type:"select",opts:["Yes","No"],items:[
+  {au:"Is there a bank near here? No, there isn't.",q:"Banka var mı?",a:"No"},
+  {au:"Has your sister got a car? Yes, she has.",q:"Kız kardeşin arabası var mı?",a:"Yes"},
+  {au:"Does Murat play football? No, he doesn't. He plays tennis.",q:"Murat futbol oynuyor mu?",a:"No"},
+  {au:"Can you drive? Yes, I can.",q:"Araba kullanabiliyor mu?",a:"Yes"},
+  {au:"Are the children sleeping? No, they aren't. They're playing.",q:"Çocuklar uyuyor mu?",a:"No"},
+  {au:"Is your father a doctor? Yes, he is.",q:"Babası doktor mu?",a:"Yes"}]},
+ kL:{sec:"dinleme",title:"L · Dikte",hint:"Duyduğun bilgiyi yaz (sayılar rakamla).",type:"gap",items:[
+  {au:"My name is Kaan. K, A, A, N.",q:"Name: {}",a:[["Kaan"]]},
+  {au:"I'm thirty-four years old.",q:"Age: {}",a:[["34"]]},
+  {au:"I live in Eskişehir.",q:"City: {}",a:[["Eskisehir","Eskişehir"]]},
+  {au:"I get up at quarter past six.",q:"Gets up at: {}",a:[["6:15","06:15","6.15"]]},
+  {au:"My birthday is on the ninth of March.",q:"Birthday: the {} of March",a:[["ninth","9th"]]},
+  {au:"I'm an engineer.",q:"Job: {}",a:[["engineer","an engineer"]]}]}
+};
+const OPEN = {
+ kT:{sec:"alistirma",title:"Çeviri · 8 haftanın özeti",min:40,prompt:"Sekiz cümleyi numaralayarak İngilizceye çevir. Her cümle başka bir haftanın konusu.",
+   list:["Ben Türküm; Ankara'danım.","Kız kardeşimin adı Ayşe; o bir öğretmen.","İki çocuğum var. (have got)","Evimin yakınında bir park var.","Babam her gün saat yedide kalkar.","Kahve sevmem ama çayı çok severim.","Gitar çalabilirim.","Şu an İngilizce çalışıyorum."]},
+ kw1:{sec:"uretim",title:"Final yazma · Ben ve hayatım (80–100 kelime)",min:80,max:100,prompt:"Kendini tanıtan bir metin yaz. 8 haftada öğrendiğin yapıların hepsini kullanmaya çalış.",
+   list:["Adın, yaşın, nerelisin (to be)","Ailen ve işleri (his / her, 's)","Evin ve eşyaların (have got)","Şehrin ya da mahallen (there is / are)","Günlük rutinin (Present Simple)","Boş zaman: sevdiklerin ve sevmediklerin (don't / doesn't, like + -ing)","Neler yapabildiğin (can)","Şu an ne yaptığın (Present Continuous)"]},
+ kw2:{sec:"uretim",title:"Yazma 2 · Yeni bir arkadaşa e-posta (50–70 kelime)",min:50,max:70,prompt:"Yeni tanıştığın yabancı bir arkadaşa kısa bir e-posta yaz. Kendini tanıt ve ona en az 3 soru sor.",
+   list:["Hi …,","My name is… I'm from…","I live in… I work / study…","I like… / I don't like…","What about you? Where do you live? What do you do? Can you…?","Best wishes, …"]}
+};
+const SPEAK = [
+ {id:"ks1",title:"Final konuşma 1 · Kendimi tanıtıyorum (2 dakika)",text:"Final yazma metnini temel alarak 2 dakikalık bir tanıtım yap ve kaydet. Kâğıda bakmadan konuşmaya çalış. Ad, aile, ev, şehir, günlük hayat, sevdiklerin, yeteneklerin ve şu an ne yaptığın."},
+ {id:"ks2",title:"Final konuşma 2 · Röportaj (eşli)",text:"Arkadaşına 10 soru sor: What's your name? Where are you from? Have you got any brothers or sisters? Is there a park near your house? What time do you get up? Do you like…? Can you…? What are you doing now?"},
+ {id:"ks3",title:"Final konuşma 3 · Fotoğrafı anlat",text:"İnsanların olduğu bir fotoğraf seç ve anlat: “There are three people. A man is reading. A woman is drinking tea. It's sunny. They're in a park.”"},
+ {id:"ks4",title:"Final konuşma 4 · Günlük hayat rol oyunları",text:"İki kısa rol oyunu yap: (1) Kafede sipariş ver: I'd like…, Can I have the bill? (2) Yol sor ve tarif et: Excuse me, is there a pharmacy near here? Go straight on…"}
+];
+const CANDO = [
+ {id:"kc1",t:"Kendimi, ailemi ve işimi basit cümlelerle tanıtabilirim."},
+ {id:"kc2",t:"Evimi, şehrimi ve günlük hayatımı anlatabilirim."},
+ {id:"kc3",t:"Basit sorular sorup cevaplayabilirim (Is…? Have you got…? Do you…? Can you…?)."},
+ {id:"kc4",t:"Kısa ve basit metinleri, mesajları okuyup anlayabilirim."},
+ {id:"kc5",t:"Yavaş ve açık konuşulduğunda sayıları, saatleri ve temel bilgileri anlayabilirim."},
+ {id:"kc6",t:"Kafede sipariş verme, yol sorma gibi günlük durumlarda iletişim kurabilirim."}
+];
+const TEST_MIN = 40;
+const TEST_READING = "Hello! My name is Daniel and I'm from Canada. I'm thirty years old and I'm a doctor. I live in Izmir with my wife, Selin. She's Turkish and she's a teacher. We've got a small flat near the sea. There's a big park opposite our building. Every morning I get up at six and I go running in the park. Selin doesn't like running; she does yoga. At the weekend we often visit Selin's parents in Manisa. I can speak a little Turkish, but I can't write it. Right now I'm sitting on our balcony and I'm drinking tea!";
+const TEST = [
+ {sk:"Dilbilgisi",q:"They ___ from Japan.",opts:["is","am","are"],a:"are"},
+ {sk:"Dilbilgisi",q:"This is Elif. ___ brother is a doctor.",opts:["His","Her","She"],a:"Her"},
+ {sk:"Dilbilgisi",q:"___ your parents teachers?",opts:["Is","Are","Do"],a:"Are"},
+ {sk:"Dilbilgisi",q:"My brother ___ a new phone.",opts:["have got","has got","is got"],a:"has got"},
+ {sk:"Dilbilgisi",q:"There ___ any shops in my village.",opts:["isn't","aren't","don't"],a:"aren't"},
+ {sk:"Dilbilgisi",q:"She ___ English every day.",opts:["study","studies","studys"],a:"studies"},
+ {sk:"Dilbilgisi",q:"___ he speak French?",opts:["Do","Does","Is"],a:"Does"},
+ {sk:"Dilbilgisi",q:"We ___ eat meat.",opts:["doesn't","don't","aren't"],a:"don't"},
+ {sk:"Dilbilgisi",q:"Doğru sıra:",opts:["She always is late.","She is always late.","Always she late is."],a:"She is always late."},
+ {sk:"Dilbilgisi",q:"My grandmother ___ use a computer.",opts:["can't","can't to","doesn't can"],a:"can't"},
+ {sk:"Dilbilgisi",q:"Shh! The baby ___.",opts:["sleeps","is sleeping","sleep"],a:"is sleeping"},
+ {sk:"Dilbilgisi",q:"one child → two ___",opts:["childs","children","childrens"],a:"children"},
+ {sk:"Kelime",q:"Germany → uyruk:",opts:["Germanish","German","Germanian"],a:"German"},
+ {sk:"Kelime",q:"Babamın erkek kardeşi = my…",opts:["cousin","uncle","aunt"],a:"uncle"},
+ {sk:"Kelime",q:"You put your clothes in the…",opts:["fridge","wardrobe","bath"],a:"wardrobe"},
+ {sk:"Kelime",q:"You borrow books from the…",opts:["bookshop","library","bakery"],a:"library"},
+ {sk:"Kelime",q:"8:45 =",opts:["quarter past eight","quarter to nine","eight forty"],a:"quarter to nine"},
+ {sk:"Kelime",q:"___ swimming",opts:["play","do","go"],a:"go"},
+ {sk:"Kelime",q:"Garson: What would you like? — ___",opts:["I like tea.","I'd like tea, please.","Yes, please."],a:"I'd like tea, please."},
+ {sk:"Kelime",q:"Kasım =",opts:["November","October","December"],a:"November"},
+ {sk:"Kelime",q:"I go to work ___ foot.",opts:["by","on","with"],a:"on"},
+ {sk:"Kelime",q:"15 =",opts:["fifty","fifteen","five"],a:"fifteen"},
+ {sk:"Okuma",q:"Daniel is from…",opts:["Turkey","Canada","England"],a:"Canada"},
+ {sk:"Okuma",q:"Daniel's job:",opts:["teacher","doctor","engineer"],a:"doctor"},
+ {sk:"Okuma",q:"Selin is…",opts:["Canadian","a doctor","a teacher"],a:"a teacher"},
+ {sk:"Okuma",q:"What is opposite their building?",opts:["the sea","a park","a school"],a:"a park"},
+ {sk:"Okuma",q:"What does Daniel do every morning?",opts:["yoga","goes running","goes swimming"],a:"goes running"},
+ {sk:"Okuma",q:"Does Selin like running?",opts:["Yes, she does.","No, she doesn't.","Yes, she is."],a:"No, she doesn't."},
+ {sk:"Okuma",q:"Can Daniel write Turkish?",opts:["Yes, he can.","No, he can't.","A little."],a:"No, he can't."},
+ {sk:"Okuma",q:"What is Daniel doing right now?",opts:["running","drinking tea","writing"],a:"drinking tea"},
+ {sk:"Dinleme",au:"My name is Seda. S, E, D, A.",q:"Adı nasıl yazılır?",opts:["Sedda","Seda","Sida"],a:"Seda"},
+ {sk:"Dinleme",au:"I'm forty-two years old.",q:"Age:",opts:["24","42","40"],a:"42"},
+ {sk:"Dinleme",au:"My father is an engineer and my mother is a nurse.",q:"The mother is a…",opts:["doctor","nurse","engineer"],a:"nurse"},
+ {sk:"Dinleme",au:"There's a bakery next to my house.",q:"Next to the house:",opts:["a bakery","a bank","a park"],a:"a bakery"},
+ {sk:"Dinleme",au:"I start work at half past eight.",q:"Starts work at:",opts:["8:30","9:30","8:15"],a:"8:30"},
+ {sk:"Dinleme",au:"She doesn't eat meat, but she loves fish.",q:"She loves…",opts:["meat","fish","chicken"],a:"fish"},
+ {sk:"Dinleme",au:"Can your brother swim? No, he can't.",q:"The brother…",opts:["can swim","can't swim"],a:"can't swim"},
+ {sk:"Dinleme",au:"Where's Ali? He's in the kitchen. He's cooking.",q:"Ali is…",opts:["sleeping","cooking","studying"],a:"cooking"},
+ {sk:"Dinleme",au:"It's cold and snowy today.",q:"The weather:",opts:["hot and sunny","cold and snowy","rainy"],a:"cold and snowy"},
+ {sk:"Dinleme",au:"Turn left and the pharmacy is on your right.",q:"The pharmacy is on the…",opts:["left","right"],a:"right"}
+];
+const TEST_WHY = [
+ "they → <b>are</b>.","Elif kadın → <b>Her</b> brother.","parents çoğul → <b>Are</b>.","he → <b>has got</b>.","Çoğul, olumsuz → There <b>aren't</b> any.",
+ "she + study → <b>studies</b>.","he ile geniş zaman sorusu → <b>Does</b>.","we → <b>don't</b>.","to be'den sonra sıklık zarfı: She is <b>always</b> late.","can't + fiil yalın; to gelmez.",
+ "Shh! → şu an: <b>is sleeping</b>.","child → <b>children</b>.",
+ "Germany → <b>German</b>.","Amca / dayı → <b>uncle</b>.","Kıyafetler → <b>wardrobe</b>.","Kitap ödünç → <b>library</b>.","8:45 → <b>quarter to nine</b>.","-ing'li spor → <b>go</b> swimming.","Sipariş → <b>I'd like</b> … please.","Kasım → <b>November</b>.","Yürüyerek → <b>on</b> foot.","15 → <b>fifteen</b> (50 = fifty).",
+ "Metin: “I'm from Canada.”","Metin: “I'm a doctor.”","Metin: “she's a teacher”.","Metin: “There's a big park opposite our building.”","Metin: “I go running in the park.”","Metin: “Selin doesn't like running.”","Metin: “I can't write it.”","Metin: “Right now… I'm drinking tea!”",
+ "Duyduğun: “S, E, D, A.”","Duyduğun: “forty-two” = 42.","Duyduğun: “my mother is a nurse”.","Duyduğun: “a bakery next to my house”.","Duyduğun: “half past eight” = 8:30.","Duyduğun: “she loves fish”.","Duyduğun: “No, he can't.”","Duyduğun: “He's cooking.”","Duyduğun: “cold and snowy”.","Duyduğun: “on your right”."
+];
+const WHY = {
+ kA:["My name = it → <b>is</b>.","three bedrooms (çoğul) → There <b>are</b>.","she → <b>has</b> got.","Geniş zaman sorusu, you → <b>Do</b>.","Yetenek → <b>can</b>.","the children (çoğul) → <b>are</b> playing.","My father = he → <b>works</b>.","we + now + olumsuz → <b>aren't watching</b>.","I + olumsuz → <b>don't like</b>.","a pharmacy (tekil) soru → <b>Is</b> there…?"],
+ kB:["to be → is başa: <b>Is she</b> a teacher?","have got → <b>Have they got</b> a car?","there are → <b>Are there any</b> cafés here?","Present Simple, he → <b>Does he work</b> in Ankara?","can → <b>Can you</b> swim?","Present Continuous → <b>Is she reading</b> a book?"],
+ kC:["to be → I'<b>m not</b> from Spain.","has got → He <b>hasn't got</b> a bike.","there is → There <b>isn't</b> a cinema.","Present Simple, she → She <b>doesn't like</b> coffee.","can → I <b>can't</b> drive.","Present Continuous → We <b>aren't</b> working."],
+ kD:["from + ülke: I'm from <b>Turkey</b>. / I'm <b>Turkish</b>.","“Onun adı” (erkek) → <b>His</b> name.","she → <b>works</b>.","a park (tekil) → There <b>is</b>.","two → <b>children</b>.","doesn't + yalın fiil: doesn't <b>like</b>.","Şu an → am + <b>studying</b>.","can + yalın fiil: can <b>swim</b>."],
+ kE:["Yer → <b>Where</b>.","İsim, şey → <b>What</b>.","Yaş → <b>How old</b>.","Kişi → <b>Who</b>.","Zaman → <b>When</b> (ya da What time).","Sayı → <b>How many</b>."],
+ kF:["Saat → <b>at</b>.","Gün → <b>on</b>.","Günün bölümü → <b>in</b>.","Araç → <b>by</b>.","Altında → <b>under</b>.","Yanında → <b>next to</b>.","Ay → <b>in</b> July."],
+ kG:["Annenin annesi → <b>grandmother</b>.","Hemşire → <b>nurse</b>.","Eczane → <b>pharmacy</b>.","Yatak odası → <b>bedroom</b>.","peynir → <b>cheese</b>.","Çarşamba → <b>Wednesday</b>.","Ağustos → <b>August</b>.","40 → <b>forty</b> (fourty değil).","7:30 → half past <b>seven</b>.","yağmurlu → <b>rainy</b>."],
+ kH:["big ↔ <b>small</b>.","new ↔ <b>old</b>.","cheap ↔ <b>expensive</b>.","hot ↔ <b>cold</b>.","happy ↔ <b>sad</b>.","good ↔ <b>bad</b>."],
+ kI:["E-posta: “I'm from Spain.” → True.","E-posta: “I live in Ankara.” → False.","E-posta: “It's got one bedroom.” → False.","E-posta: “I go to work by bus.” → True.","E-posta: “I can speak a little Turkish.” → True.","E-posta: “Right now I'm sitting in a café and I'm writing to you.” → False."],
+ kJ:["E-posta: “I'm an English teacher.”","E-posta: “I'm twenty-seven.”","E-posta: “There's a park opposite my flat.”","E-posta: “I don't like coffee.”","E-posta: “I'm sitting in a café.”"],
+ kK:["Duyduğun: “No, there isn't.”","Duyduğun: “Yes, she has.”","Duyduğun: “No, he doesn't. He plays tennis.”","Duyduğun: “Yes, I can.”","Duyduğun: “No, they aren't. They're playing.”","Duyduğun: “Yes, he is.”"],
+ kL:["Duyduğun: “K, A, A, N.” A harfi “ey” diye okunur.","Duyduğun: “thirty-four” = 34.","Duyduğun: “Eskişehir”.","Duyduğun: “quarter past six” = 6:15.","Duyduğun: “the ninth of March” (nine → ninth, e düşer).","Duyduğun: “I'm an engineer.”"]
+};
+function diag8(id,i,a,n,it){
+  const out=[], exp=Array.isArray(it.a)?(Array.isArray(it.a[0])?it.a[0][0]:it.a[0]):it.a, ne=norm(exp);
+  if(id==="kA"){ const hints=["to be: I → am, he / she / it → is, we / you / they → are.","Çoğulla there are, tekille there is.","he / she ile has got.","Geniş zaman sorusu Do / Does ile başlar.","Yetenek için can.","Present Continuous: am / is / are + -ing.","he / she ile fiile -s.","Şu an + olumsuz: am / is / are not + -ing.","Geniş zaman olumsuz: don't / doesn't + fiil.","Tekil: Is there…?"]; out.push(hints[i]); }
+  if(id==="kB"){ const h=["to be cümlesi: is başa geçer.","have got cümlesi: Have başa geçer, got yerinde kalır.","there are cümlesi: Are there any…? (some → any).","Geniş zaman: Does + özne + yalın fiil (works → work).","can cümlesi: Can başa geçer.","Present Continuous: is başa geçer, -ing kalır."]; out.push(h[i]);
+    if(/^(do|does) (she|they|you)\b/.test(n)&&i!==3) out.push("Bu cümlede do / does gerekmez; fiil am / is / are, have ya da can.");
+    if(/^(is|are) he work/.test(n)) out.push("works bir eylem fiili; soru <b>Does</b> ile yapılır."); }
+  if(id==="kC"){ const h=["to be: am / is / are + not.","have got: hasn't / haven't got.","there is: there isn't.","Geniş zaman: doesn't + yalın fiil (likes → like).","can: can't / cannot.","Present Continuous: am / is / are + not + -ing."]; out.push(h[i]);
+    if(/\b(don t|doesn t) (am|is|are|have got|can)\b/.test(n)) out.push("don't / doesn't sadece eylem fiilleriyle (like, work…) kullanılır.");
+    if(/doesn t likes/.test(n)) out.push("doesn't'tan sonra fiil -s almaz."); }
+  if(id==="kE"){ out.push("Cevaba bak: yer → Where, zaman → When, kişi → Who, yaş → How old, sayı → How many, şey / isim → What."); }
+  if(id==="kF"){ out.push("Zaman: at + saat, on + gün, in + ay / günün bölümü. Araç: by. Yer: under, next to."); }
+  if(id==="kG"){ if(n==="fourty") out.push("40 → <b>forty</b>."); if(/^[a-z]/.test(a)&&/^[A-Z]/.test(exp)) out.push("Gün ve ay adları büyük harfle başlar."); }
+  if(id==="kL"&&id==="kL"&&/^\d+$/.test(ne)&&!/^\d+$/.test(n)) out.push("Sayıyı rakamla yaz: "+esc(exp)+".");
+  return out;
+}
+function pageGenel(){
+  return `<p class="eyebrow">8. Hafta · A1</p><h1>A1 Tekrar ve Final Sınavı</h1>
+  <p class="lead">Son hafta! Sekiz haftada öğrendiklerini tekrar edecek, final yazma ve konuşma görevlerini yapacak ve A1 final sınavına gireceksin. Sınavda %60 ve üzeri alırsan A1 başarı belgen hazır olur.</p>
+  ${idCard()}
+  <h2>Bu haftanın hedefleri</h2><ol>
+   <li>Sekiz haftanın dilbilgisi yapılarını bir arada kullanmak</li><li>Türklerin en sık yaptığı hataları son kez düzeltmek</li>
+   <li>80–100 kelimelik bir tanıtım metni yazmak ve 2 dakikalık bir sunum yapmak</li><li>A1 final sınavını geçmek</li></ol>
+  <h2>A1 final sınavı</h2>
+  <div class="tbl"><table><thead><tr><th>Bölüm</th><th class="num">Soru</th></tr></thead><tbody>
+   <tr><td>Dilbilgisi</td><td class="num">12</td></tr><tr><td>Kelime</td><td class="num">10</td></tr>
+   <tr><td>Okuma</td><td class="num">8</td></tr><tr><td>Dinleme</td><td class="num">10</td></tr>
+   <tr><td><b>Toplam</b> (süre: 40 dakika, tek deneme)</td><td class="num"><b>40</b></td></tr></tbody></table></div>
+  <p>Sınavdan önce bu haftanın tekrar alıştırmalarını çöz. Hangi konuda zorlanırsan o haftaya dönüp tekrar et.</p>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>Dilbilgisi özeti ve karışık tekrar alıştırmaları</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>Kelime tekrarı; zayıf olduğun haftaya dönüş</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Okuma ve dinleme tekrarı</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Final yazma ve konuşma görevleri</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün</td><td>A1 final sınavı ve başarı belgesi</td><td class="num">1 saat</td></tr></tbody></table></div>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>A1 dilbilgisi özeti</h1>
+  <p class="lead">Sekiz haftanın bütün yapıları tek sayfada. Her satırda olumlu, olumsuz ve soru biçimi var.</p>
+  <div class="tbl"><table><thead><tr><th>Yapı</th><th>Olumlu</th><th>Olumsuz</th><th>Soru</th></tr></thead><tbody>
+   <tr><td><b>to be</b> (H1–2)</td><td>She is a nurse.</td><td>She isn't a nurse.</td><td>Is she a nurse?</td></tr>
+   <tr><td><b>have got</b> (H3)</td><td>He has got a car.</td><td>He hasn't got a car.</td><td>Has he got a car?</td></tr>
+   <tr><td><b>there is / are</b> (H4)</td><td>There are some cafés.</td><td>There aren't any cafés.</td><td>Are there any cafés?</td></tr>
+   <tr><td><b>Present Simple</b> (H5–6)</td><td>She works in a bank.</td><td>She doesn't work…</td><td>Does she work…?</td></tr>
+   <tr><td><b>can</b> (H7)</td><td>I can swim.</td><td>I can't swim.</td><td>Can you swim?</td></tr>
+   <tr><td><b>Present Continuous</b> (H7)</td><td>They are playing.</td><td>They aren't playing.</td><td>Are they playing?</td></tr></tbody></table></div>
+  <h2>Hangi soru hangi yardımcıyla?</h2>
+  <p>Soru yaparken önce cümlenin fiiline bak: <b>am / is / are</b>, <b>have / has got</b> ya da <b>can</b> varsa onu başa al. Hiçbiri yoksa (work, like, go…) <b>Do / Does</b> ekle.</p>
+  <h2>Diğer önemli kurallar</h2><ul>
+   <li><b>Zamirler ve iyelik:</b> I → my, you → your, he → his, she → her, it → its, we → our, they → their. Ali<b>'s</b> mother.</li>
+   <li><b>a / an:</b> a student, an engineer. Çoğulda yok: students.</li>
+   <li><b>Çoğullar:</b> books, boxes, cities; düzensiz: children, people, men, women.</li>
+   <li><b>this / that / these / those:</b> yakın tekil, uzak tekil, yakın çoğul, uzak çoğul.</li>
+   <li><b>Zaman edatları:</b> at 7, on Monday, in the morning, in July.</li>
+   <li><b>Sıklık zarfları:</b> fiilden önce (I always drink), to be'den sonra (She is never late).</li>
+   <li><b>like + -ing:</b> I like reading. <b>would like:</b> I'd like a tea.</li></ul>
+  <h2>Türklerin en sık 10 hatası</h2><ul class="err">
+   <li><span class="x">✗ I am from Turkish.</span> → <span class="v">✓ I'm from Turkey. / I'm Turkish.</span></li>
+   <li><span class="x">✗ I student.</span> → <span class="v">✓ I'm a student.</span></li>
+   <li><span class="x">✗ Elif and his brother</span> → <span class="v">✓ Elif and her brother</span></li>
+   <li><span class="x">✗ two child</span> → <span class="v">✓ two children</span></li>
+   <li><span class="x">✗ There are a park.</span> → <span class="v">✓ There is a park.</span></li>
+   <li><span class="x">✗ She work in a bank.</span> → <span class="v">✓ She works in a bank.</span></li>
+   <li><span class="x">✗ She doesn't likes tea.</span> → <span class="v">✓ She doesn't like tea.</span></li>
+   <li><span class="x">✗ Are you like tea?</span> → <span class="v">✓ Do you like tea?</span></li>
+   <li><span class="x">✗ I can to swim.</span> → <span class="v">✓ I can swim.</span></li>
+   <li><span class="x">✗ I studying now.</span> → <span class="v">✓ I'm studying now.</span></li></ul>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Tekrar alıştırmaları</p><h1>Karışık tekrar</h1><p class="lead">Bu alıştırmalar sekiz haftanın yapılarını karıştırıyor. Zorlandığın soruda açıklamayı oku ve gerekirse o haftaya dön.</p>${["kA","kB","kC","kD","kE","kF"].map(exerciseHTML).join("")}${openHTML("kT")}`; }
+function pageVocab(){
+  const sum=[["Hafta 1","selamlaşma, ülkeler ve uyruklar, 0–20"],["Hafta 2","aile, meslekler, 20–100"],["Hafta 3","odalar, eşyalar, renkler, sıfatlar"],["Hafta 4","şehirdeki yerler, yol tarifi, ulaşım"],["Hafta 5","günlük rutin, saatler, günler"],["Hafta 6","yiyecek, içecek, spor, hobiler"],["Hafta 7","yetenekler, hava, aylar, tarihler, kafe"]];
+  return `${idBanner()}<p class="eyebrow">Kelime</p><h1>Kelime tekrarı</h1>
+  <p class="lead">Aşağıdaki alıştırmalarda zorlandığın kelimelerin haftasına dön ve kelime tablosunu sesli tekrar et.</p>
+  <div class="tbl"><table><thead><tr><th>Hafta</th><th>Kelime alanları</th></tr></thead><tbody>${sum.map((s,k)=>`<tr><td><a href="${weekHref(k+1)}">${s[0]}</a></td><td>${esc(s[1])}</td></tr>`).join("")}</tbody></table></div>
+  ${["kG","kH"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const text=["Hi! My name is Ana. I'm from Spain. I'm twenty-seven and I'm an English teacher. I live in Ankara.","My flat is small. It's got one bedroom, a living room and a kitchen. There's a park opposite my flat.","I get up at seven every day and I go to work by bus. I don't like coffee, but I love Turkish tea! I can speak a little Turkish.","Right now I'm sitting in a café and I'm writing to you. What about you? Where do you live? Write soon! Ana"];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>An Email from Ana</h1>
+  <p class="lead">Ana'nın e-postasında sekiz haftanın hemen bütün yapıları var. Okurken her cümlenin hangi yapıyı kullandığını bulmaya çalış.</p>
+  ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
+  <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
+  ${["kI","kJ"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinleme tekrarı</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. Kısa cevaplara (Yes, she has. / No, he doesn't.) dikkat et.</p>
+  ${["kK","kL"].map(exerciseHTML).join("")}`;
+}
+function pageProduce(){
+  const model="Hello! My name is Mert. I'm twenty-two and I'm from Bursa. I'm a university student. My father is a driver and my mother is a nurse. I've got one sister. Her name is Ece. We live in a flat near the city centre. There's a big park next to our building. I get up at seven and I go to university by bus. I don't like football, but I love swimming. I can play the guitar. Right now I'm sitting in my room and I'm writing this text!";
+  return `${idBanner()}<p class="eyebrow">Final yazma ve konuşma</p><h1>Ben ve hayatım</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  ${openHTML("kw1")}
+  <section class="card"><h3>Final konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("kw2")}
+  <section class="card"><h3>Final kontrol listesi</h3><ul><li>Her cümlede bir fiil var mı? (I <b>am</b> a student, not “I student”)</li><li>he / she ile fiile -s, doesn't'tan sonra -s yok</li><li>his / her doğru mu?</li><li>Çoğullar ve a / an doğru mu?</li><li>Şu an için am / is / are + -ing</li></ul></section>`;
+}
+const GROUPS={Dilbilgisi:["kA","kB","kC","kD","kE","kF"],Kelime:["kG","kH"],Okuma:["kI","kJ"],Dinleme:["kK","kL"]};
+return {LEVEL:"A1",TITLE:"A1 Final",FINAL:true,END:true,TEST_MIN,EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"23–30. sorular",diag:diag8,
+  pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
+};
 /* ======================= WEEK SELECTION ======================= */
 const LS_WEEK="hia1-week";
 const AVAILABLE=Object.keys(WEEKS).map(Number).sort((a,b)=>a-b);
@@ -1867,6 +2441,8 @@ const WEEK=(function(){ let q=+(new URLSearchParams(location.search).get("hafta"
   try{ localStorage.setItem(LS_WEEK,String(q)); }catch(e){}
   return q; })();
 const W=WEEKS[WEEK]();
+const TMIN=W.TEST_MIN||TEST_MIN;
+const TEST_NAME=W.FINAL?"A1 final sınavı":"Haftanın başarı testi";
 const {EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY}=W;
 function weekHref(n){ return "?hafta="+n+"#genel"; }
 
@@ -2104,10 +2680,23 @@ function pageCando(){
   <p class="lead">Her ifade için kendine dürüstçe bir seviye seç. “Henüz değil” dediğin konuları tekrar çalış.</p>
   <section class="card cando">${CANDO.map(c=>`<div class="c"><div class="t">${esc(c.t)}</div><div class="seg" role="group" aria-label="${esc(c.t)}">${CANDO_LV.map((l,k)=>`<button data-cando="${c.id}" data-lv="${k}" aria-pressed="${me.cando[c.id]===k}">${l}</button>`).join("")}</div></div>`).join("")}</section>`;
 }
+function certHTML(t){
+  if(!W.FINAL) return "";
+  if(t.score<60) return `<section class="card"><h3>Başarı belgesi</h3><p>A1 başarı belgesi için final sınavında en az <b>%60</b> gerekiyor. Bu sefer olmadı, ama yanlışlarının açıklamalarını oku ve zorlandığın haftaları tekrar et. Sınav tek seferlik olduğu için yeni bir deneme hakkı için ilgili kişiyle iletişime geç.</p></section>`;
+  const nm=lsGet("hia1-cert-name")||"", d=new Date(t.at).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+  return `<section class="card"><h3>Tebrikler! A1 seviyesini tamamladın.</h3>
+   <p class="note">Belgede görünmesini istediğin adı yaz. Ad yalnızca bu cihazda belgeye yazılır; hiçbir yere gönderilmez.</p>
+   <div class="idform"><label>Belgedeki ad<input type="text" id="certName" value="${esc(nm)}" maxlength="60"></label><button id="certPrint">Belgeyi yazdır / PDF kaydet</button></div></section>
+   <div id="cert"><div class="cert-in"><p class="cert-top">Hızlı İngilizce</p><h2>A1 Başarı Belgesi</h2>
+   <p class="cert-name" id="certNameOut">${esc(nm||"…")}</p>
+   <p>8 haftalık <b>Hızlı İngilizce A1</b> programını tamamlamış ve A1 final sınavında <b>%${t.score}</b> başarı göstermiştir.</p>
+   <p class="note">Avrupa Ortak Dil Referans Çerçevesi (CEFR) A1 düzeyindeki hedeflere göre hazırlanmıştır.</p>
+   <p class="cert-date">${esc(d)} · ${esc(me.no)}</p></div></div>`;
+}
 function testSkills(ans){
   const by={}; TEST.forEach((t,i)=>{ by[t.sk]=by[t.sk]||[0,0]; by[t.sk][1]++; if(ans[i]===t.a) by[t.sk][0]++; }); return by;
 }
-function testLeft(){ if(!me.testStart) return TEST_MIN*60; return Math.max(0, Math.round(TEST_MIN*60 - (Date.now()-me.testStart)/1000)); }
+function testLeft(){ if(!me.testStart) return TMIN*60; return Math.max(0, Math.round(TMIN*60 - (Date.now()-me.testStart)/1000)); }
 function fmtTime(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 let testTimer=null;
 function pageTest(){
@@ -2118,20 +2707,20 @@ function pageTest(){
     <div class="tbl"><table><thead><tr><th>Beceri</th><th class="num">Doğru</th><th class="num">%</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>`<tr><td>${k}</td><td class="num">${v[0]}/${v[1]}</td><td class="num">%${pct(v[0],v[1])}</td></tr>`).join("")}</tbody></table></div>
     <h2>Cevapların</h2><ol class="items">${TEST.map((q,i)=>{ const a=(t.answers||{})[i]||"—", ok=a===q.a;
       return `<li>${q.au?`<span class="note">(Dinleme: “${esc(q.au)}”)</span><br>`:""}${esc(q.q)} <b class="${ok?"v":"x"}">${esc(a)}</b>${ok?"":` <span class="fix">Doğrusu: ${esc(q.a)}</span><div class="why">${a==="—"?"<p>Bu soruyu boş bıraktın.</p>":""}<p><b>Kural:</b> ${TEST_WHY[i]}</p></div>`}</li>`; }).join("")}</ol>
-    <p class="note">Bu test tek seferliktir. Zorlandığın becerinin alıştırmalarını tekrar çözebilirsin.</p>`;
+    <p class="note">Bu test tek seferliktir. Zorlandığın becerinin alıştırmalarını tekrar çözebilirsin.</p>`.replace('<h2>Cevapların</h2>', certHTML(t)+'<h2>Cevapların</h2>');
   }
   if(!me.testStart){
-    return `${idBanner()}${soundNote()}<p class="eyebrow">Başarı testi · Hafta ${WEEK}</p><h1>Haftanın başarı testi</h1>
+    return `${idBanner()}${soundNote()}<p class="eyebrow">Başarı testi · Hafta ${WEEK}</p><h1>${TEST_NAME}</h1>
     <p class="lead">Bu hafta öğrendiklerini ölçen ${TEST.length} soruluk bir test: dilbilgisi, kelime, okuma ve dinleme.</p>
     <section class="card"><h3>Kurallar</h3><ul>
-      <li>Süre: <b>${TEST_MIN} dakika</b>. Süre bitince test otomatik olarak gönderilir.</li>
+      <li>Süre: <b>${TMIN} dakika</b>. Süre bitince test otomatik olarak gönderilir.</li>
       <li><b>Tek deneme</b> hakkın var. Cevapları test bitince görürsün.</li>
       <li>Dinleme sorularında <b>Dinle</b> butonuna istediğin kadar basabilirsin.</li>
       <li>Sonucun e-posta adresinle kaydedilir.</li></ul>
     <div class="row"><button id="testStart" ${hasId()?"":"disabled"}>Teste başla</button>${hasId()?"":`<span class="note">Önce Giriş sayfasında e-posta adresini yaz.</span>`}</div></section>`;
   }
   const left=testLeft();
-  return `${idBanner()}${soundNote()}<p class="eyebrow">Başarı testi · Hafta ${WEEK}</p><h1>Haftanın başarı testi</h1>
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Başarı testi · Hafta ${WEEK}</p><h1>${TEST_NAME}</h1>
   <p class="status">Kalan süre: <b id="testClock">${fmtTime(left)}</b> · Cevapladığın: <b id="testCount">${Object.keys(me.testAns||{}).length}</b> / ${TEST.length}</p>
   <section class="card"><h3>Okuma metni (${W.READ_LABEL})</h3><p>${esc(TEST_READING)}</p></section>
   <section class="card"><ol class="items">${TEST.map((q,i)=>{ const val=(me.testAns||{})[i]||"";
@@ -2146,7 +2735,7 @@ function startTestClock(){
 function finishTest(auto){
   if(me.test || !me.testStart) return;
   const ans=me.testAns||{}; let right=0; TEST.forEach((q,i)=>{ if(ans[i]===q.a) right++; });
-  const by=testSkills(ans), dur=Math.min(TEST_MIN*60, Math.round((Date.now()-me.testStart)/1000));
+  const by=testSkills(ans), dur=Math.min(TMIN*60, Math.round((Date.now()-me.testStart)/1000));
   me.test={answers:ans,right,total:TEST.length,score:pct(right,TEST.length),skills:by,durationSec:dur,at:new Date().toISOString(),auto:!!auto};
   saveLocal(); clearInterval(testTimer); render(); window.scrollTo(0,0);
   send({type:"test", right, total:TEST.length, score:me.test.score, durationSec:dur, auto:!!auto,
@@ -2180,7 +2769,7 @@ let lastPage=null;
 function pager(cur){
   const k=SECTIONS.findIndex(s=>s.id===cur), prev=SECTIONS[k-1], next=SECTIONS[k+1];
   if(cur==="genel"&&!hasId()) return "";
-  return `<div class="pager">${prev?`<a class="pg prev" href="#${prev.id}">← ${esc(prev.label)}</a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}">Sonraki: ${esc(next.label)} →</a>`:(AVAILABLE.includes(WEEK+1)?`<a class="pg next" href="${weekHref(WEEK+1)}">${WEEK}. hafta bitti. ${WEEK+1}. haftaya geç →</a>`:`<span class="pg done">${WEEK}. haftanın sonu. ${WEEK+1}. hafta yakında açılacak.</span>`)}</div>
+  return `<div class="pager">${prev?`<a class="pg prev" href="#${prev.id}">← ${esc(prev.label)}</a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}">Sonraki: ${esc(next.label)} →</a>`:(W.END?`<span class="pg done">A1 programının sonu. Tebrikler!</span>`:AVAILABLE.includes(WEEK+1)?`<a class="pg next" href="${weekHref(WEEK+1)}">${WEEK}. hafta bitti. ${WEEK+1}. haftaya geç →</a>`:`<span class="pg done">${WEEK}. haftanın sonu. ${WEEK+1}. hafta yakında açılacak.</span>`)}</div>
   <p class="stepinfo">Bölüm ${k+1} / ${SECTIONS.length}</p>`;
 }
 function render(){
@@ -2198,6 +2787,7 @@ function collectInput(el){
 
 /* ======================= EVENTS ======================= */
 document.addEventListener("input",e=>{ const t=e.target;
+  if(t.id==="certName"){ lsSet("hia1-cert-name",t.value); const o=document.getElementById("certNameOut"); if(o) o.textContent=t.value||"…"; }
   if(t.dataset.ex){ collectInput(t); t.classList.remove("ok","no"); }
   if(t.dataset.open){ drafts[t.dataset.open]=t.value; const w=document.getElementById("wc-"+t.dataset.open); if(w) w.textContent=wordCount(t.value)+" kelime"; } });
 document.addEventListener("change",e=>{ const t=e.target;
@@ -2222,6 +2812,7 @@ document.addEventListener("click",e=>{
   if(b.id==="testSubmit"){ const n=Object.keys(me.testAns||{}).length;
     if(n<TEST.length && b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent=`${TEST.length-n} boş soru var. Yine de gönder`; return; }
     finishTest(false); return; }
+  if(b.id==="certPrint"){ window.print(); return; }
   if(b.id==="fbRefresh"){ loadFeedback(); b.textContent="Yenilendi"; return; }
   if(b.dataset.check){ const id=b.dataset.check, ex=EX[id];
     document.querySelectorAll(`[data-ex="${id}"]`).forEach(collectInput);
