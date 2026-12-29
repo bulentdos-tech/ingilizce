@@ -698,6 +698,1166 @@ return {LEVEL:"A1",TITLE:"My Family",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_
   pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
 };
 
+/* ======================= CONTENT: WEEK 3 (A1) · Eşyalarım ve evim ======================= */
+WEEKS[3]=()=>{
+const DEM=["this","that","these","those"];
+const ITEMS=["bag","bike","glasses","keys","laptop","phone","umbrella"];
+const EX = {
+ cA:{sec:"alistirma",title:"A · this, that, these, those",hint:"Yakın / uzak, tekil / çoğul durumuna göre seç.",type:"select",opts:DEM,items:[
+  {q:"___ is my phone. (elimde, tek)",a:"this"},
+  {q:"___ are my keys. (elimde, çok)",a:"these"},
+  {q:"Look! ___ is my house. (uzakta, tek)",a:"that"},
+  {q:"___ are my friends over there. (uzakta, çok)",a:"those"},
+  {q:"Is ___ your bag? (yanımda, tek)",a:"this"},
+  {q:"Are ___ your shoes? (karşı tarafta, çok)",a:"those"},
+  {q:"___ books on my desk are new. (yakında, çok)",a:"these"},
+  {q:"What's ___ building? (uzakta, tek)",a:"that"}]},
+ cB:{sec:"alistirma",title:"B · Çoğul yap",hint:"İsmin çoğulunu yaz. Bazıları kurala uymaz!",type:"gap",items:[
+  {q:"one book → two {}",a:[["books"]]},{q:"one box → two {}",a:[["boxes"]]},{q:"one city → two {}",a:[["cities"]]},
+  {q:"one key → two {}",a:[["keys"]]},{q:"one watch → two {}",a:[["watches"]]},{q:"one child → two {}",a:[["children"]]},
+  {q:"one man → two {}",a:[["men"]]},{q:"one woman → two {}",a:[["women"]]},{q:"one person → two {}",a:[["people"]]},{q:"one knife → two {}",a:[["knives"]]}]},
+ cC:{sec:"alistirma",title:"C · have got / has got",hint:"Boşluğa have got, has got, haven't got ya da hasn't got yaz. Kısa biçim de kabul: 've got, 's got.",type:"gap",items:[
+  {q:"I {} a new laptop.",a:[["have got","'ve got"]]},
+  {q:"She {} two brothers.",a:[["has got","'s got"]]},
+  {q:"We {} a big garden.",a:[["have got","'ve got"]]},
+  {q:"My father {} a red car.",a:[["has got","'s got"]]},
+  {q:"He {} a bike. (−)",a:[["hasn't got","has not got"]]},
+  {q:"They {} a TV in the kitchen. (−)",a:[["haven't got","have not got"]]},
+  {q:"Our flat {} a balcony.",a:[["has got","'s got"]]},
+  {q:"I {} any brothers. (−) I'm an only child.",a:[["haven't got","have not got"]]}]},
+ cD:{sec:"alistirma",title:"D · Soru cümlesi yap",hint:"have / has öznenin önüne geçer, got yerinde kalır.",type:"rewrite",items:[
+  {q:"You have got a bike.",a:["Have you got a bike?"]},
+  {q:"She has got a sister.",a:["Has she got a sister?"]},
+  {q:"They have got a garden.",a:["Have they got a garden?"]},
+  {q:"Your flat has got a balcony.",a:["Has your flat got a balcony?"]},
+  {q:"He has got a new phone.",a:["Has he got a new phone?"]},
+  {q:"You have got a pen.",a:["Have you got a pen?"]}]},
+ cE:{sec:"alistirma",title:"E · Kısa cevap",hint:"Parantezdeki bilgiye göre kısa cevabı seç.",type:"select",
+  opts:["Yes, I have.","Yes, I have got.","No, I haven't.","Yes, he has.","No, he hasn't.","Yes, she has.","No, she hasn't.","Yes, they have.","No, they haven't."],items:[
+  {q:"Have you got a car? (hayır)",a:"No, I haven't."},
+  {q:"Has your sister got a laptop? (evet)",a:"Yes, she has."},
+  {q:"Have you got a pen? (evet)",a:"Yes, I have."},
+  {q:"Has Ali got a cat? (hayır)",a:"No, he hasn't."},
+  {q:"Have your parents got a garden? (evet)",a:"Yes, they have."},
+  {q:"Has your brother got a bike? (evet)",a:"Yes, he has."}]},
+ cF:{sec:"alistirma",title:"F · Hatayı düzelt",hint:"Cümlenin doğru halini yaz.",type:"rewrite",items:[
+  {q:"This books are new.",a:["These books are new."]},
+  {q:"He have got a car.",a:["He has got a car.","He's got a car."]},
+  {q:"I have got two child.",a:["I have got two children.","I've got two children."]},
+  {q:"They are reds chairs.",a:["They are red chairs.","They're red chairs."]},
+  {q:"Have you a pen?",a:["Have you got a pen?"]},
+  {q:"Those is my keys.",a:["Those are my keys."]}]},
+ cG:{sec:"kelime",title:"G · Evde nerede?",hint:"Boşluğa uygun oda ya da eşya adını yaz.",type:"gap",items:[
+  {q:"You sleep in the {}.",a:[["bedroom"]]},{q:"You cook in the {}.",a:[["kitchen"]]},
+  {q:"You watch TV in the {}.",a:[["living room","sitting room","lounge"]]},{q:"You have a shower in the {}.",a:[["bathroom"]]},
+  {q:"Milk and cheese are cold in the {}.",a:[["fridge"]]},{q:"You put your clothes in the {}.",a:[["wardrobe"]]},
+  {q:"You sleep on a {}.",a:[["bed"]]},{q:"Trees and flowers are in the {}.",a:[["garden"]]}]},
+ cH:{sec:"kelime",title:"H · Renkler",hint:"Genelde hangi renktir?",type:"select",opts:["black","blue","brown","green","red","white","yellow"],items:[
+  {q:"the sky (gökyüzü)",a:"blue"},{q:"snow (kar)",a:"white"},{q:"a banana",a:"yellow"},{q:"a tomato",a:"red"},
+  {q:"grass (çimen)",a:"green"},{q:"chocolate",a:"brown"},{q:"the night sky",a:"black"}]},
+ cI:{sec:"kelime",title:"I · Zıt anlamlılar",hint:"Sıfatın zıt anlamlısını yaz.",type:"gap",items:[
+  {q:"big ↔ {}",a:[["small","little"]]},{q:"new ↔ {}",a:[["old"]]},{q:"cheap ↔ {}",a:[["expensive"]]},
+  {q:"good ↔ {}",a:[["bad"]]},{q:"hot ↔ {}",a:[["cold"]]},{q:"happy ↔ {}",a:[["sad","unhappy"]]}]},
+ cJ:{sec:"okuma",title:"J · True / False",hint:"Metne göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Deniz is a nurse.",a:"True"},{q:"The flat is very big.",a:"False"},{q:"The flat has got three bedrooms.",a:"False"},
+  {q:"The sofa is grey.",a:"True"},{q:"Deniz has got a car.",a:"False"},{q:"The flat has got a balcony.",a:"True"}]},
+ cK:{sec:"okuma",title:"K · Bilgileri bul",hint:"Metinden tek kelime ya da sayı bul.",type:"gap",items:[
+  {q:"Deniz's city: {}",a:[["Izmir","İzmir"]]},{q:"Number of bedrooms: {}",a:[["two","2"]]},
+  {q:"Colour of Deniz's bedroom: {}",a:[["blue"]]},{q:"The cat's name: {}",a:[["Pamuk"]]},{q:"The cat's colour: {}",a:[["white"]]}]},
+ cL:{sec:"dinleme",title:"L · Ne var?",hint:"Dinle ve eşyayı seç.",type:"select",opts:ITEMS,items:[
+  {au:"I've got a new laptop. It's grey.",q:"He has got a new…",a:"laptop"},
+  {au:"These are my glasses.",q:"These are her…",a:"glasses"},
+  {au:"Look! That's my bike.",q:"That's his…",a:"bike"},
+  {au:"My umbrella is in the car.",q:"What is in the car?",a:"umbrella"},
+  {au:"Have you got your keys? Yes, I have.",q:"She has got her…",a:"keys"},
+  {au:"She's got a big brown bag.",q:"She has got a brown…",a:"bag"}]},
+ cM:{sec:"dinleme",title:"M · Çoğulları dinle",hint:"Duyduğun çoğul ismi yaz.",type:"gap",items:[
+  {au:"two boxes",q:"two {}",a:[["boxes"]]},{au:"three children",q:"three {}",a:[["children"]]},{au:"four women",q:"four {}",a:[["women"]]},
+  {au:"five cities",q:"five {}",a:[["cities"]]},{au:"six people",q:"six {}",a:[["people"]]},{au:"two watches",q:"two {}",a:[["watches"]]}]},
+ cN:{sec:"dinleme",title:"N · Var mı, yok mu?",hint:"Dinle: kişinin bu şeyi var mı (Yes), yok mu (No)?",type:"select",opts:["Yes","No"],items:[
+  {au:"Has she got a garden? No, she hasn't.",q:"Garden?",a:"No"},
+  {au:"Have you got a cat? Yes, I have. Her name is Tekir.",q:"Cat?",a:"Yes"},
+  {au:"Has your flat got a balcony? Yes, it has.",q:"Balcony?",a:"Yes"},
+  {au:"I haven't got a car, but I've got a bike.",q:"Car?",a:"No"},
+  {au:"My brother has got two laptops.",q:"Laptop?",a:"Yes"},
+  {au:"We haven't got a TV in the bedroom.",q:"TV in the bedroom?",a:"No"}]}
+};
+const OPEN = {
+ cT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:25,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
+   list:["Bunlar benim anahtarlarım.","Onun (kadın) arabası yok. (hasn't got)","Senin bisikletin var mı?","Şu kırmızı çanta yeni.","Üç çocuğum var.","Evimizin büyük bir mutfağı var. (Our house has got…)"]},
+ cw1:{sec:"uretim",title:"Yazma 1 · Evimi anlatıyorum (40–60 kelime)",min:40,max:60,prompt:"Evini ya da odanı anlat. Odaları, eşyaları ve renkleri kullan.",
+   list:["I live in a house / a flat in…","It's big / small / new / old.","It has got … bedrooms, a kitchen…","My bedroom is (renk). I've got a bed, a…","I haven't got a…","En az bir this / these cümlesi kullan."]},
+ cw2:{sec:"uretim",title:"Yazma 2 · Çantamda neler var? (en az 25 kelime)",min:25,prompt:"Çantanda ya da masanda neler olduğunu yaz. Renk ve sıfat kullan.",
+   list:["In my bag I've got a…","My phone is black and new.","I haven't got a…","These are my…"]}
+};
+const SPEAK = [
+ {id:"cs1",title:"Konuşma 1 · Odamı anlatıyorum (45 saniye)",text:"Odanda dolaşarak telefonuna kaydet: “This is my room. It's small but nice. This is my bed. These are my books. I've got a… I haven't got a…” Kaydı dinle ve have got / has got kullanımını kontrol et."},
+ {id:"cs2",title:"Konuşma 2 · Anket: Have you got…? (eşli)",text:"Bir arkadaşına ya da aile üyene 6 soru sor: “Have you got a bike / a laptop / a pet…?” Kısa cevap versin: “Yes, I have. / No, I haven't.” Sonra onu anlat: “She has got a bike. She hasn't got a pet.”"},
+ {id:"cs3",title:"Konuşma 3 · Tahmin oyunu",text:"Bir eşya düşün. Diğeri sorular sorar: “Is it big? What colour is it? Is it in the kitchen?” Sen “Yes, it is. / No, it isn't.” diye cevap verirsin. En fazla 10 soruda bulmaya çalışın."},
+ {id:"cs4",title:"Konuşma 4 · Fotoğraf göster",text:"Telefonundaki bir fotoğrafı göster ve anlat: “This is my house. That is my car. These are my plants. Those are my neighbours' trees.” this / that / these / those'u doğru kullanmaya dikkat et."}
+];
+const CANDO = [
+ {id:"cc1",t:"this, that, these, those'u yakın / uzak ve tekil / çoğul durumuna göre kullanabilirim."},
+ {id:"cc2",t:"İsimlerin çoğulunu yapabilirim; düzensizleri bilirim (children, people, men, women)."},
+ {id:"cc3",t:"have got / has got ile neyim olduğunu ve olmadığını söyleyebilirim."},
+ {id:"cc4",t:"Have you got…? diye sorup kısa cevap verebilirim."},
+ {id:"cc5",t:"Evimdeki odaları, eşyaları ve renkleri adlandırabilirim."},
+ {id:"cc6",t:"Evimi ya da odamı 40–60 kelimeyle anlatabilirim."}
+];
+const TEST_READING = "This is Ali's room. It's small but nice. He's got a bed, a desk and a big wardrobe. The walls are green. He hasn't got a TV in his room, but he's got a laptop. His books are on the desk. Ali has got two cats and a dog.";
+const TEST = [
+ {sk:"Dilbilgisi",q:"___ are my keys. (elimde)",opts:["This","These","That"],a:"These"},
+ {sk:"Dilbilgisi",q:"one child → two ___",opts:["childs","childrens","children"],a:"children"},
+ {sk:"Dilbilgisi",q:"My sister ___ a new phone.",opts:["have got","has got","is got"],a:"has got"},
+ {sk:"Dilbilgisi",q:"___ you got a pen?",opts:["Do","Have","Has"],a:"Have"},
+ {sk:"Dilbilgisi",q:"Have you got a car? — No, ___",opts:["I haven't.","I don't.","I haven't got."],a:"I haven't."},
+ {sk:"Dilbilgisi",q:"We ___ a garden. (−)",opts:["hasn't got","haven't got","aren't got"],a:"haven't got"},
+ {sk:"Kelime",q:"You cook in the…",opts:["bedroom","kitchen","garden"],a:"kitchen"},
+ {sk:"Kelime",q:"You put your clothes in the…",opts:["fridge","wardrobe","sofa"],a:"wardrobe"},
+ {sk:"Kelime",q:"Snow is…",opts:["white","black","green"],a:"white"},
+ {sk:"Kelime",q:"cheap ↔ ___",opts:["old","expensive","small"],a:"expensive"},
+ {sk:"Kelime",q:"one person → two ___",opts:["persons","people","peoples"],a:"people"},
+ {sk:"Okuma",q:"Ali's room is…",opts:["big","small","new"],a:"small"},
+ {sk:"Okuma",q:"The walls are…",opts:["blue","green","white"],a:"green"},
+ {sk:"Okuma",q:"Has Ali got a TV in his room?",opts:["Yes, he has.","No, he hasn't.","Yes, it is."],a:"No, he hasn't."},
+ {sk:"Okuma",q:"How many cats has Ali got?",opts:["one","two","three"],a:"two"},
+ {sk:"Dinleme",au:"I've got three brothers and one sister.",q:"How many brothers?",opts:["1","3","4"],a:"3"},
+ {sk:"Dinleme",au:"Those are my neighbours' children.",q:"Hangi kelimeyi duydun?",opts:["This","These","Those"],a:"Those"},
+ {sk:"Dinleme",au:"My new bag is yellow.",q:"The bag is…",opts:["yellow","blue","brown"],a:"yellow"},
+ {sk:"Dinleme",au:"Has your flat got a garden? No, it hasn't. But it's got a big balcony.",q:"The flat has got a…",opts:["garden","balcony","garage"],a:"balcony"},
+ {sk:"Dinleme",au:"The sofa is in the living room.",q:"Where is the sofa?",opts:["in the kitchen","in the bedroom","in the living room"],a:"in the living room"}
+];
+const TEST_WHY = [
+ "Elimdeki (yakın), çoğul şeyler → <b>These</b>.",
+ "child'ın çoğulu düzensizdir: <b>children</b>. childs ve childrens yanlıştır.",
+ "he / she / it ile <b>has got</b>.",
+ "have got sorusunda <b>Have</b> başa gelir: Have you got…? Do değil.",
+ "Kısa cevapta got kullanılmaz: <b>No, I haven't.</b>",
+ "we ile olumsuz: <b>haven't got</b>.",
+ "Yemek pişirilen yer → <b>kitchen</b>.",
+ "Kıyafetler gardıropta → <b>wardrobe</b>.",
+ "Kar → <b>white</b> (beyaz).",
+ "cheap (ucuz) ↔ <b>expensive</b> (pahalı).",
+ "person'ın çoğulu: <b>people</b>.",
+ "Metin: “It's small but nice.”",
+ "Metin: “The walls are green.”",
+ "Metin: “He hasn't got a TV in his room.” → No, he hasn't.",
+ "Metin: “Ali has got two cats and a dog.”",
+ "Duyduğun: “three brothers” = 3.",
+ "Duyduğun: “<b>Those</b> are my neighbours' children.” Uzaktaki, çoğul.",
+ "Duyduğun: “My new bag is yellow.”",
+ "Duyduğun: “No, it hasn't. But it's got a big balcony.”",
+ "Duyduğun: “The sofa is in the living room.”"
+];
+const WHY = {
+ cA:["Yakındaki tek şey → <b>this</b>.","Yakındaki birden fazla şey → <b>these</b>.","Uzaktaki tek şey → <b>that</b>.","Uzaktaki birden fazla kişi → <b>those</b>.","Yanımdaki tek şey → <b>this</b>.","Uzaktaki çoğul (shoes) → <b>those</b>.","Yakındaki çoğul (books) → <b>these</b>.","Uzaktaki tek bina → <b>that</b>."],
+ cB:["Çoğu isme <b>-s</b> eklenir: books.","-x, -s, -sh, -ch ile bitenlere <b>-es</b>: boxes.","Ünsüz + y ile bitenlerde y → <b>-ies</b>: cities.","Ünlü + y ile bitenlere sadece -s: <b>keys</b>.","-ch ile bitenlere <b>-es</b>: watches.","Düzensiz: child → <b>children</b>.","Düzensiz: man → <b>men</b>.","Düzensiz: woman → <b>women</b> (okunuşu “vimin”).","Düzensiz: person → <b>people</b>.","-fe / -f ile bitenlerde → <b>-ves</b>: knife → knives."],
+ cC:["I ile <b>have got</b> (kısası I've got).","she ile <b>has got</b> (kısası she's got).","we ile <b>have got</b>.","My father = he → <b>has got</b>.","he ile olumsuz: <b>hasn't got</b>.","they ile olumsuz: <b>haven't got</b>.","Our flat = it → <b>has got</b>.","I ile olumsuz: <b>haven't got</b>."],
+ cD:["<b>Have</b> başa, got yerinde: Have you got a bike?","she → <b>Has</b>: Has she got a sister?","they → <b>Have</b>: Have they got a garden?","Your flat = it → <b>Has</b> your flat got a balcony?","he → <b>Has</b> he got a new phone?","<b>Have</b> you got a pen? “Have you a pen?” eski ve resmî bir kullanımdır."],
+ cE:["you'ya “ben” olarak cevap: <b>No, I haven't.</b>","sister = she → <b>Yes, she has.</b>","<b>Yes, I have.</b> Kısa cevapta got kullanılmaz: “Yes, I have got.” yanlış.","Ali = he → <b>No, he hasn't.</b>","parents = they → <b>Yes, they have.</b>","brother = he → <b>Yes, he has.</b>"],
+ cF:["books çoğul → <b>These</b> books.","he ile <b>has got</b>.","two'dan sonra çoğul: <b>children</b>.","Sıfatlar çoğul olmaz: <b>red</b> chairs (reds değil).","Günlük İngilizcede: <b>Have you got</b> a pen?","keys çoğul → Those <b>are</b>."],
+ cG:["Uyunan oda → <b>bedroom</b>.","Yemek pişirilen yer → <b>kitchen</b>.","Oturma odası → <b>living room</b>.","Duş alınan yer → <b>bathroom</b>.","Soğuk tutan dolap → <b>fridge</b> (buzdolabı).","Kıyafet dolabı → <b>wardrobe</b>.","Üzerinde uyunan eşya → <b>bed</b>.","Ağaç ve çiçeklerin olduğu yer → <b>garden</b>."],
+ cH:["Gökyüzü → <b>blue</b> (mavi).","Kar → <b>white</b> (beyaz).","Muz → <b>yellow</b> (sarı).","Domates → <b>red</b> (kırmızı).","Çimen → <b>green</b> (yeşil).","Çikolata → <b>brown</b> (kahverengi).","Gece gökyüzü → <b>black</b> (siyah)."],
+ cI:["big (büyük) ↔ <b>small</b> (küçük).","new (yeni) ↔ <b>old</b> (eski).","cheap (ucuz) ↔ <b>expensive</b> (pahalı).","good (iyi) ↔ <b>bad</b> (kötü).","hot (sıcak) ↔ <b>cold</b> (soğuk).","happy (mutlu) ↔ <b>sad</b> (üzgün)."],
+ cJ:["Metin: “I'm a nurse.” → True.","Metin: “It isn't big, but it's very nice.” → False.","Metin: “It's got two bedrooms.” → False.","Metin: “a grey sofa” → True.","Metin: “I haven't got a car, but I've got a bike.” → False.","Metin: “it's got a balcony with flowers” → True."],
+ cK:["Metin: “a new flat in Izmir”.","Metin: “It's got two bedrooms.”","Metin: “My bedroom is blue.”","Metin: “Her name is Pamuk.”","Metin: “She's white.”"],
+ cL:["Duyduğun: “I've got a new laptop.”","Duyduğun: “These are my glasses.” (gözlük; İngilizcede her zaman çoğul)","Duyduğun: “That's my bike.”","Duyduğun: “My umbrella is in the car.”","Duyduğun: “Have you got your keys? Yes, I have.”","Duyduğun: “a big brown bag”."],
+ cM:["Duyduğun: “two boxes” (-es).","Duyduğun: “three children” (düzensiz).","Duyduğun: “four women” (düzensiz).","Duyduğun: “five cities” (y → ies).","Duyduğun: “six people” (düzensiz).","Duyduğun: “two watches” (-es)."],
+ cN:["Duyduğun: “No, she hasn't.” → yok.","Duyduğun: “Yes, I have.” → var.","Duyduğun: “Yes, it has.” → var.","Duyduğun: “I haven't got a car” → yok.","Duyduğun: “has got two laptops” → var.","Duyduğun: “We haven't got a TV in the bedroom.” → yok."]
+};
+function diag3(id,i,a,n,it){
+  const out=[], exp=Array.isArray(it.a)?(Array.isArray(it.a[0])?it.a[0][0]:it.a[0]):it.a, ne=norm(exp);
+  if(id==="cA"){ if((a==="this"||a==="that")&&(it.a==="these"||it.a==="those")) out.push("Çoğul şeyler için <b>these</b> (yakın) ya da <b>those</b> (uzak) kullanılır.");
+    else if((a==="these"||a==="those")&&(it.a==="this"||it.a==="that")) out.push("Tek bir şey için <b>this</b> (yakın) ya da <b>that</b> (uzak) kullanılır.");
+    else out.push("Yakın mı uzak mı? Yakın: this / these. Uzak: that / those."); }
+  if(id==="cB"){ const irr={childs:"children",childrens:"children",mans:"men",womans:"women",womens:"women",persons:"people",peoples:"people",knifes:"knives"};
+    if(irr[n]) out.push("Bu isim kurala uymaz; çoğulu <b>"+irr[n]+"</b>.");
+    else if(/ys$/.test(n)&&/ies$/.test(ne)) out.push("Ünsüz + y ile biten isimlerde y düşer, <b>-ies</b> eklenir: city → cities.");
+    else if(/[^e]s$/.test(n)&&/es$/.test(ne)&&n+""!==ne) out.push("-x, -s, -sh, -ch ile biten isimlere <b>-es</b> eklenir: box → boxes, watch → watches."); }
+  if(id==="cC"){ if(/^have got$|^ve got$/.test(n)&&/has/.test(ne)) out.push("he / she / it (ve tek bir kişi ya da şey) ile <b>has got</b> kullanılır.");
+    if(/^has got$|^s got$/.test(n)&&/have/.test(ne)) out.push("I / you / we / they ile <b>have got</b> kullanılır.");
+    if(/^(have|has)$/.test(n)) out.push("Bu yapıda <b>got</b> da yazılmalı: "+esc(exp)+".");
+    if(/don ?t have|doesn ?t have|do not have|does not have/.test(n)) out.push("Bu alıştırmada have got yapısını kullan: "+esc(exp)+".");
+    if(/(have|has) not$|haven ?t$|hasn ?t$/.test(n)) out.push("Olumsuzda da <b>got</b> gelir: "+esc(exp)+".");
+    if(/^is got|^are got|^am got/.test(n)) out.push("have got yapısında am / is / are kullanılmaz.");
+    if(/(haven t|have not) got/.test(n)&&/hasn/.test(ne)) out.push("he / she / it ile olumsuz: <b>hasn't got</b>.");
+    if(/(hasn t|has not) got/.test(n)&&/haven/.test(ne)) out.push("I / you / we / they ile olumsuz: <b>haven't got</b>."); }
+  if(id==="cD"||id==="cF"){
+    if(/^do (you|they|she|he)\b|^does\b/.test(n)) out.push("have got sorusunda do / does kullanılmaz; <b>Have / Has</b> başa gelir.");
+    if(/^have (she|he|your flat)\b/.test(n)) out.push("he / she / it ile <b>Has</b>: Has she got…?");
+    if(/^has (you|they|i)\b/.test(n)) out.push("I / you / we / they ile <b>Have</b>: Have you got…?");
+    if(/^(have|has) \w+ (a|an)\b/.test(n)&&!/\bgot\b/.test(n)&&id==="cD") out.push("got unutulmamalı: Have you <b>got</b> a…?");
+    if(/^this books|^this (are|keys)/.test(n)) out.push("Çoğul isimle <b>these</b> (yakın) ya da <b>those</b> (uzak) kullanılır.");
+    if(/\bhe have\b|\bshe have\b/.test(n)) out.push("he / she ile <b>has got</b>.");
+    if(/\btwo child\b|\bchilds\b/.test(n)) out.push("child'ın çoğulu <b>children</b>.");
+    if(/\breds\b|\bblues\b|\bbigs\b|\bnews\b/.test(n)) out.push("İngilizcede sıfatlar çoğul eki almaz: red chairs.");
+    if(/^those is\b/.test(n)) out.push("Those çoğuldur → <b>are</b>."); }
+  if(id==="cE"){ if(a==="Yes, I have got.") out.push("Kısa cevapta <b>got</b> kullanılmaz: Yes, I have.");
+    else out.push("Kısa cevapta sorudaki kişinin zamiri ve have / has kullanılır: sister → she has, Ali → he hasn't, you → I have."); }
+  if(id==="cG"||id==="cK"){ if(ne.split(" ").length===1 && n.split(" ").length>=3) out.push("Kutuya sadece tek kelime yaz."); }
+  if(id==="cM"&&/s$/.test(n)&&/^(children|women|people)$/.test(ne)) out.push("Bu isim düzensiz; çoğulu -s ile yapılmaz: "+esc(exp)+".");
+  return out;
+}
+function pageGenel(){
+  return `<p class="eyebrow">3. Hafta · A1</p><h1>My Home: Eşyalarım ve evim</h1>
+  <p class="lead">Bu hafta evini, odanı ve eşyalarını anlatacaksın. Nelerin olduğunu ve olmadığını söylemeyi, “bu, şu, bunlar” demeyi ve isimleri çoğul yapmayı öğreneceksin.</p>
+  ${idCard()}
+  <h2>Bu haftanın hedefleri (CEFR A1)</h2><ol>
+   <li>this, that, these, those</li><li>Çoğul isimler (düzenli ve düzensiz)</li>
+   <li>have got / has got: olumlu, olumsuz, soru ve kısa cevap</li><li>Odalar, eşyalar, renkler ve temel sıfatlar</li>
+   <li>Evini ya da odanı anlatmak</li></ol>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>this / that / these / those, çoğul isimler</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>have got / has got; ev ve eşya kelimeleri</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Okuma, dinleme, renkler ve sıfatlar</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Konuşma ve yazma</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma görevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <h2>Hatırlatma</h2><ul>
+   <li>Önceki haftaları bitirmediysen üstteki <b>Hafta</b> düğmeleriyle geri dönebilirsin.</li>
+   <li>Yanlış cevaplarının altında neden yanlış olduğunu anlatan bir açıklama çıkar.</li>
+   <li>Her bölümün sonundaki <b>Sonraki</b> düğmesiyle devam et.</li></ul>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>this / that, çoğullar ve have got</h1>
+  <h2>1. this, that, these, those</h2>
+  <div class="tbl"><table><thead><tr><th></th><th>Yakın (burada)</th><th>Uzak (orada)</th></tr></thead><tbody>
+   <tr><td><b>Tekil</b></td><td><b>this</b> (bu): This is my phone. ${spk("This is my phone.")}</td><td><b>that</b> (şu, o): That is my house. ${spk("That is my house.")}</td></tr>
+   <tr><td><b>Çoğul</b></td><td><b>these</b> (bunlar): These are my keys. ${spk("These are my keys.")}</td><td><b>those</b> (şunlar): Those are my friends. ${spk("Those are my friends.")}</td></tr></tbody></table></div>
+  <p>Bir şeyi sormak için: <b>What's this?</b> ${spk("What's this?")} · <b>What are those?</b> ${spk("What are those?")}</p>
+  <h2>2. Çoğul isimler</h2>
+  <div class="tbl"><table><thead><tr><th>Kural</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>Çoğu isme <b>-s</b></td><td>book → books, car → cars, key → keys</td></tr>
+   <tr><td>-s, -x, -sh, -ch → <b>-es</b></td><td>box → boxes, watch → watches, bus → buses</td></tr>
+   <tr><td>ünsüz + y → <b>-ies</b></td><td>city → cities, baby → babies</td></tr>
+   <tr><td>-f / -fe → <b>-ves</b></td><td>knife → knives, wife → wives</td></tr>
+   <tr><td><b>Düzensiz</b></td><td>child → children, man → men, woman → women, person → people, foot → feet, tooth → teeth</td></tr></tbody></table></div>
+  <p><mark>Dikkat:</mark> Türkçede sayıdan sonra isim tekil kalır (“iki kitap”) ama İngilizcede çoğul olur: <b>two books</b>. Sıfatlar ise hiç çoğul olmaz: <i>two <b>red</b> cars</i> (reds değil).</p>
+  <h2>3. have got / has got (sahip olmak)</h2>
+  <p>Türkçede “benim arabam <b>var</b>” deriz; İngilizcede “ben bir arabaya sahibim” der gibi <b>have got</b> kullanılır.</p>
+  <div class="tbl"><table><thead><tr><th>Özne</th><th>Olumlu</th><th>Olumsuz</th><th>Soru</th></tr></thead><tbody>
+   <tr><td>I / you / we / they</td><td>I <b>have got</b> (I've got) a car.</td><td>I <b>haven't got</b> a car.</td><td><b>Have</b> you <b>got</b> a car?</td></tr>
+   <tr><td>he / she / it</td><td>She <b>has got</b> (she's got) a bike.</td><td>She <b>hasn't got</b> a bike.</td><td><b>Has</b> she <b>got</b> a bike?</td></tr></tbody></table></div>
+  <p>Kısa cevap: <b>Yes, I have. / No, I haven't. · Yes, she has. / No, she hasn't.</b> Kısa cevapta <b>got</b> kullanılmaz. ${spk("Have you got a bike? Yes, I have.")}</p>
+  <p><mark>Not:</mark> Amerikan İngilizcesinde aynı anlam için <i>I have a car / Do you have a car?</i> de denir. İkisi de doğru; bu hafta <b>have got</b>'u çalışıyoruz.</p>
+  <h2>4. Sıfat + isim</h2>
+  <p>Sıfat ismin <b>önüne</b> gelir, Türkçedeki gibi: <i>a <b>big</b> house, a <b>new</b> phone, an <b>old</b> car</i>. to be ile sonra da gelebilir: <i>My house is <b>big</b>.</i></p>
+  <h2>5. Türk öğrencilerin sık hataları</h2><ul class="err">
+   <li><span class="x">✗ This books are new.</span> → <span class="v">✓ These books are new.</span></li>
+   <li><span class="x">✗ I have got two child.</span> → <span class="v">✓ I have got two children.</span></li>
+   <li><span class="x">✗ He have got a car.</span> → <span class="v">✓ He has got a car.</span></li>
+   <li><span class="x">✗ Yes, I have got.</span> → <span class="v">✓ Yes, I have.</span></li>
+   <li><span class="x">✗ They are reds chairs.</span> → <span class="v">✓ They are red chairs.</span></li></ul>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Dilbilgisi alıştırmaları</p><h1>Pratik zamanı</h1><p class="lead">Kısa biçimler (I've got) ve tam biçimler (I have got) ikisi de kabul edilir.</p>${["cA","cB","cC","cD","cE","cF"].map(exerciseHTML).join("")}${openHTML("cT")}`; }
+function pageVocab(){
+  const rooms=[["living room","oturma odası"],["bedroom","yatak odası"],["kitchen","mutfak"],["bathroom","banyo"],["garden","bahçe"],["balcony","balkon"]];
+  const furn=[["bed","yatak"],["sofa","kanepe"],["table","masa"],["desk","çalışma masası"],["chair","sandalye"],["wardrobe","gardırop"],["fridge","buzdolabı"],["lamp","lamba"],["carpet","halı"],["window","pencere"],["door","kapı"]];
+  const things=[["phone","telefon"],["keys","anahtarlar"],["wallet","cüzdan"],["bag","çanta"],["laptop","dizüstü bilgisayar"],["glasses","gözlük"],["umbrella","şemsiye"],["bike","bisiklet"]];
+  const colours=["red","blue","green","yellow","black","white","brown","grey","orange","pink","purple"];
+  const adj=[["big ↔ small","büyük ↔ küçük"],["new ↔ old","yeni ↔ eski"],["cheap ↔ expensive","ucuz ↔ pahalı"],["good ↔ bad","iyi ↔ kötü"],["hot ↔ cold","sıcak ↔ soğuk"],["nice","güzel, hoş"],["comfortable","rahat"]];
+  const row=g=>`<tr><td>${spk(g[0])}<b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`;
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Kelime</p><h1>Ev, eşyalar, renkler ve sıfatlar</h1>
+  <h2>1. Odalar</h2><div class="tbl"><table><tbody>${rooms.map(row).join("")}</tbody></table></div>
+  <h2>2. Eşyalar</h2><div class="tbl"><table><tbody>${furn.map(row).join("")}</tbody></table></div>
+  <h2>3. Kişisel eşyalar</h2><div class="tbl"><table><tbody>${things.map(row).join("")}</tbody></table></div>
+  <p><mark>Dikkat:</mark> <b>glasses</b> (gözlük) her zaman çoğuldur: <i>These are my glasses.</i></p>
+  <h2>4. Renkler</h2><p>${colours.map(c=>`${spk(c)}<b>${c}</b>`).join(" · ")}</p>
+  <p>Rengi sormak için: <b>What colour is it?</b> ${spk("What colour is it?")} — <i>It's blue.</i></p>
+  <h2>5. Sıfatlar</h2><div class="tbl"><table><tbody>${adj.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join("")}</tbody></table></div>
+  ${["cG","cH","cI"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const text=["Hi, I'm Deniz. I'm twenty-six and I'm a nurse. I've got a new flat in Izmir. It isn't big, but it's very nice.","It's got two bedrooms, a living room, a small kitchen and a bathroom. The living room has got a big window and a grey sofa.","My bedroom is blue. I've got a cat. Her name is Pamuk. She's white.","I haven't got a car, but I've got a bike. My flat hasn't got a garden, but it's got a balcony with flowers. These are my keys. Come and visit!"];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>My New Flat</h1>
+  <p class="lead">Hemşire Deniz yeni dairesini anlatıyor. Metni önce oku, sonra dinleyerek tekrar oku.</p>
+  ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
+  <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
+  <p class="note">Yeni kelimeler: <b>flat</b> (daire), <b>very</b> (çok), <b>window</b> (pencere), <b>with flowers</b> (çiçekli), <b>come and visit</b> (gel, ziyaret et).</p>
+  ${["cJ","cK"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinle ve bul</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. İstediğin kadar tekrar dinleyebilirsin.</p>
+  ${["cL","cM","cN"].map(exerciseHTML).join("")}`;
+}
+function pageProduce(){
+  const model="I live in a flat in Bursa. It isn't new, but it's nice and comfortable. It's got three bedrooms, a big living room and a small kitchen. My bedroom is green. I've got a bed, a desk and a wardrobe. These are my books. I haven't got a TV in my room, but I've got a laptop.";
+  return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Evini anlat</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("cw1")}${openHTML("cw2")}
+  <section class="card"><h3>Kontrol listesi</h3><ul><li>he / she / it ile has got, diğerleriyle have got kullandım mı?</li><li>Sayıdan sonra ismi çoğul yaptım mı? (two bedrooms)</li><li>Sıfatı ismin önüne koydum mu ve çoğul yapmadım mı? (red chairs)</li><li>this / these doğru mu?</li></ul></section>`;
+}
+const GROUPS={Dilbilgisi:["cA","cB","cC","cD","cE","cF"],Kelime:["cG","cH","cI"],Okuma:["cJ","cK"],Dinleme:["cL","cM","cN"]};
+return {LEVEL:"A1",TITLE:"My Home",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"12–15. sorular",diag:diag3,
+  pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
+};
+/* ======================= CONTENT: WEEK 4 (A1) · Şehrim ======================= */
+WEEKS[4]=()=>{
+const PREP=["behind","between","in","in front of","next to","on","opposite","under"];
+const EX = {
+ dA:{sec:"alistirma",title:"A · There is / There are",hint:"Boşluğa is, are, isn't ya da aren't yaz.",type:"gap",items:[
+  {q:"There {} a bank near my house.",a:[["is"]]},
+  {q:"There {} two parks in my town.",a:[["are"]]},
+  {q:"There {} a lot of cafés in the city centre.",a:[["are"]]},
+  {q:"There {} a hospital opposite the school.",a:[["is"]]},
+  {q:"There {} a cinema in my village. (−)",a:[["isn't","is not"]]},
+  {q:"There {} any hotels in this street. (−)",a:[["aren't","are not"]]},
+  {q:"There {} a big museum in the city.",a:[["is"]]},
+  {q:"There {} many people in the park today.",a:[["are"]]}]},
+ dB:{sec:"alistirma",title:"B · some ya da any?",hint:"Olumluda genelde some; olumsuz ve soruda any.",type:"select",opts:["some","any"],items:[
+  {q:"There are ___ restaurants in my street.",a:"some"},
+  {q:"Are there ___ museums in your town?",a:"any"},
+  {q:"There aren't ___ hotels near the station.",a:"any"},
+  {q:"There are ___ nice shops in the centre.",a:"some"},
+  {q:"Are there ___ banks near here?",a:"any"},
+  {q:"There aren't ___ trees in this street.",a:"any"}]},
+ dC:{sec:"alistirma",title:"C · Soru cümlesi yap",hint:"is / are başa geçer. Soruda some → any olur.",type:"rewrite",items:[
+  {q:"There is a bank near here.",a:["Is there a bank near here?"]},
+  {q:"There are some parks in the city.",a:["Are there any parks in the city?"]},
+  {q:"There is a pharmacy in this street.",a:["Is there a pharmacy in this street?"]},
+  {q:"There are some cafés near the station.",a:["Are there any cafés near the station?"]},
+  {q:"There is a bus stop opposite the school.",a:["Is there a bus stop opposite the school?"]},
+  {q:"There are two cinemas in your town.",a:["Are there two cinemas in your town?"]}]},
+ dD:{sec:"alistirma",title:"D · Yer edatları",hint:"Türkçe ipucuna uygun edatı seç.",type:"select",opts:PREP,items:[
+  {q:"The cat is ___ the table. (masanın ALTINDA)",a:"under"},
+  {q:"The book is ___ the table. (masanın ÜSTÜNDE)",a:"on"},
+  {q:"The keys are ___ my bag. (çantanın İÇİNDE)",a:"in"},
+  {q:"The bank is ___ the school. (okulun YANINDA)",a:"next to"},
+  {q:"The pharmacy is ___ the bank and the post office. (ikisinin ARASINDA)",a:"between"},
+  {q:"The park is ___ the hospital. (hastanenin KARŞISINDA)",a:"opposite"},
+  {q:"The car is ___ the house. (evin ÖNÜNDE)",a:"in front of"},
+  {q:"The garden is ___ the house. (evin ARKASINDA)",a:"behind"}]},
+ dE:{sec:"alistirma",title:"E · Kısa cevap",hint:"Parantezdeki bilgiye göre seç.",type:"select",opts:["Yes, there is.","Yes, there's.","No, there isn't.","Yes, there are.","No, there aren't."],items:[
+  {q:"Is there a bank near here? (evet)",a:"Yes, there is."},
+  {q:"Are there any parks in your town? (evet)",a:"Yes, there are."},
+  {q:"Is there a cinema in your village? (hayır)",a:"No, there isn't."},
+  {q:"Are there any hotels near the station? (hayır)",a:"No, there aren't."},
+  {q:"Is there a pharmacy in this street? (evet)",a:"Yes, there is."},
+  {q:"Are there any cafés here? (hayır)",a:"No, there aren't."}]},
+ dF:{sec:"alistirma",title:"F · Hatayı düzelt",hint:"Cümlenin doğru halini yaz.",type:"rewrite",items:[
+  {q:"There are a bank in my street.",a:["There is a bank in my street.","There's a bank in my street."]},
+  {q:"Is there any parks here?",a:["Are there any parks here?"]},
+  {q:"There is two cafés.",a:["There are two cafés.","There are two cafes."]},
+  {q:"There aren't some shops.",a:["There aren't any shops.","There are not any shops."]},
+  {q:"The cat is under of the table.",a:["The cat is under the table."]},
+  {q:"Go straight and turn to left.",a:["Go straight and turn left.","Go straight on and turn left."]}]},
+ dG:{sec:"kelime",title:"G · Şehirde nerede?",hint:"Boşluğa uygun yeri yaz.",type:"gap",items:[
+  {q:"You buy medicine at the {}.",a:[["pharmacy","chemist's","chemist"]]},
+  {q:"You buy bread at the {}.",a:[["bakery","baker's"]]},
+  {q:"You see old and historical things in a {}.",a:[["museum"]]},
+  {q:"You read and borrow books in a {}.",a:[["library"]]},
+  {q:"You watch films at the {}.",a:[["cinema"]]},
+  {q:"You get money from a {}.",a:[["bank"]]},
+  {q:"You send letters at the {}.",a:[["post office"]]},
+  {q:"You sleep at a {} on holiday.",a:[["hotel"]]}]},
+ dH:{sec:"kelime",title:"H · Yol tarifi",hint:"Türkçe ifadenin İngilizcesini seç.",type:"select",
+  opts:["Cross the street.","Go straight on.","It's on your left.","It's on your right.","Take the first left.","Turn left.","Turn right."],items:[
+  {q:"Düz git.",a:"Go straight on."},{q:"Sola dön.",a:"Turn left."},{q:"Sağa dön.",a:"Turn right."},
+  {q:"İlk soldan dön.",a:"Take the first left."},{q:"Caddenin karşısına geç.",a:"Cross the street."},{q:"Sağ tarafında.",a:"It's on your right."},{q:"Sol tarafında.",a:"It's on your left."}]},
+ dI:{sec:"kelime",title:"I · Ulaşım: by / on",hint:"Araçla: by bus, by car… Yürüyerek: on foot.",type:"gap",items:[
+  {q:"I go to work {} bus.",a:[["by"]]},{q:"I go to school {} foot.",a:[["on"]]},{q:"We go to Ankara {} train.",a:[["by"]]},
+  {q:"They go to the airport {} taxi.",a:[["by"]]},{q:"I go to the city centre {} metro.",a:[["by"]]}]},
+ dJ:{sec:"okuma",title:"J · True / False",hint:"Metne göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Selin's street is noisy.",a:"False"},{q:"There is a bakery in her street.",a:"True"},{q:"The pharmacy is next to the bakery.",a:"True"},
+  {q:"There is a supermarket in her street.",a:"False"},{q:"There are two cafés.",a:"True"},{q:"There is a cinema in her street.",a:"False"}]},
+ dK:{sec:"okuma",title:"K · Bilgileri bul",hint:"Metinden kısa cevaplar bul.",type:"gap",items:[
+  {q:"Next to the bakery: the {}",a:[["pharmacy"]]},{q:"Opposite Selin's building: a {}",a:[["park"]]},
+  {q:"Between the park and the school: a {}",a:[["mosque"]]},{q:"Number of cafés: {}",a:[["two","2"]]},{q:"Selin goes to the cinema by {}",a:[["bus"]]}]},
+ dL:{sec:"dinleme",title:"L · Yolu bul",hint:"Dinle ve yön tarifini seç.",type:"select",opts:["left","right","straight on"],items:[
+  {au:"Excuse me, where's the bank? Turn left. It's next to the café.",q:"The bank: turn…",a:"left"},
+  {au:"Is there a pharmacy near here? Yes. Go straight on. It's opposite the park.",q:"The pharmacy: go…",a:"straight on"},
+  {au:"Where's the museum? Turn right at the school.",q:"The museum: turn…",a:"right"},
+  {au:"The post office? Take the first left.",q:"The post office: first…",a:"left"},
+  {au:"The station is on your right.",q:"The station is on your…",a:"right"},
+  {au:"Go straight on for two minutes. The hotel is there.",q:"The hotel: go…",a:"straight on"}]},
+ dM:{sec:"dinleme",title:"M · Nerede?",hint:"Dinle ve yer edatını yaz.",type:"gap",items:[
+  {au:"The pharmacy is next to the bank.",q:"The pharmacy is {} the bank.",a:[["next to"]]},
+  {au:"The bus stop is opposite the hospital.",q:"The bus stop is {} the hospital.",a:[["opposite"]]},
+  {au:"My phone is under the sofa.",q:"My phone is {} the sofa.",a:[["under"]]},
+  {au:"The café is between the cinema and the bank.",q:"The café is {} the cinema and the bank.",a:[["between"]]},
+  {au:"There's a garden behind the school.",q:"There's a garden {} the school.",a:[["behind"]]},
+  {au:"The taxi is in front of the hotel.",q:"The taxi is {} the hotel.",a:[["in front of"]]}]},
+ dN:{sec:"dinleme",title:"N · Var mı, yok mu?",hint:"Dinle: bu yer var mı (Yes), yok mu (No)?",type:"select",opts:["Yes","No"],items:[
+  {au:"Is there a hotel near here? Yes, there is. It's opposite the station.",q:"Hotel?",a:"Yes"},
+  {au:"Are there any museums in your village? No, there aren't.",q:"Museum?",a:"No"},
+  {au:"There's a nice park near my house.",q:"Park?",a:"Yes"},
+  {au:"There isn't a cinema in our town.",q:"Cinema?",a:"No"},
+  {au:"Are there any cafés? Yes, there are three.",q:"Café?",a:"Yes"},
+  {au:"Sorry, there aren't any banks in this street.",q:"Bank?",a:"No"}]}
+};
+const OPEN = {
+ dT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:25,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
+   list:["Evimin yakınında bir eczane var.","Bu caddede hiç otel yok.","Buralarda bir banka var mı?","Park okulun karşısında.","Düz git ve sağa dön.","İşe otobüsle giderim."]},
+ dw1:{sec:"uretim",title:"Yazma 1 · Mahallemi tanıtıyorum (40–60 kelime)",min:40,max:60,prompt:"Yaşadığın mahalleyi ya da sokağı anlat. there is / are ve yer edatlarını kullan.",
+   list:["I live in… My street is quiet / busy.","There is a… There are some…","The … is next to / opposite the…","There isn't a… There aren't any…","I go to work / school by… / on foot."]},
+ dw2:{sec:"uretim",title:"Yazma 2 · Yol tarifi (en az 30 kelime)",min:30,prompt:"Bir arkadaşın evinden yakındaki bir yere (fırın, eczane, durak…) nasıl gideceğini sorsun. Tarifi yaz.",
+   list:["Go out of my building and turn…","Go straight on for… minutes.","Take the first / second left / right.","It's next to / opposite the…","It's on your left / right."]}
+};
+const SPEAK = [
+ {id:"ds1",title:"Konuşma 1 · Mahallem (45 saniye)",text:"Mahalleni anlatarak kendini kaydet: “I live in… In my street there's a bakery and a pharmacy. There are some cafés. There isn't a cinema. The park is opposite my building.”"},
+ {id:"ds2",title:"Konuşma 2 · Yol sorma (eşli)",text:"A: “Excuse me, is there a pharmacy near here?” B: “Yes, there is. Go straight on and take the first right. It's next to the bank.” A: “Thank you!” Haritadan farklı yerler seçerek rolleri değişin."},
+ {id:"ds3",title:"Konuşma 3 · Odada nerede?",text:"Bir eşyayı saklayın. Diğeri sorar: “Is it under the bed? Is it on the desk?” Cevap: “No, it isn't. / Yes, it is!” Yer edatlarının hepsini kullanmaya çalışın."},
+ {id:"ds4",title:"Konuşma 4 · Şehrimi tanıtıyorum",text:"Bir turiste şehrini 5 cümleyle tanıt: “There's a big museum. There are some nice restaurants. There isn't a… You can go by bus.” Kendini kaydet ve dinle."}
+];
+const CANDO = [
+ {id:"dc1",t:"there is / there are ile bir yerde ne olduğunu söyleyebilirim."},
+ {id:"dc2",t:"Is there…? / Are there any…? diye sorup kısa cevap verebilirim."},
+ {id:"dc3",t:"some ve any'yi doğru kullanabilirim."},
+ {id:"dc4",t:"Yer edatlarıyla (next to, opposite, between…) bir şeyin yerini söyleyebilirim."},
+ {id:"dc5",t:"Basit bir yol tarifini anlayıp verebilirim."},
+ {id:"dc6",t:"Şehrimdeki yerleri ve ulaşım araçlarını İngilizce söyleyebilirim."}
+];
+const TEST_READING = "Welcome to my town! It's small but beautiful. There's a big park in the centre and there are some nice cafés next to it. There's a museum opposite the park. There isn't a cinema, but there's a library. The bus station is behind the hospital. You can go to the beach by bus.";
+const TEST = [
+ {sk:"Dilbilgisi",q:"There ___ two banks in my street.",opts:["is","are","be"],a:"are"},
+ {sk:"Dilbilgisi",q:"___ there a pharmacy near here?",opts:["Is","Are","Do"],a:"Is"},
+ {sk:"Dilbilgisi",q:"There aren't ___ hotels in my village.",opts:["some","any","a"],a:"any"},
+ {sk:"Dilbilgisi",q:"Are there any cafés? — Yes, ___",opts:["there is.","there are.","they are."],a:"there are."},
+ {sk:"Dilbilgisi",q:"The cat is ___ the bed. (yatağın altında)",opts:["on","under","in"],a:"under"},
+ {sk:"Dilbilgisi",q:"The bank is ___ the café and the shop.",opts:["between","next","opposite of"],a:"between"},
+ {sk:"Kelime",q:"You buy medicine at the…",opts:["bakery","pharmacy","library"],a:"pharmacy"},
+ {sk:"Kelime",q:"You borrow books from the…",opts:["library","museum","bank"],a:"library"},
+ {sk:"Kelime",q:"“Sağa dön.” =",opts:["Turn left.","Turn right.","Go straight on."],a:"Turn right."},
+ {sk:"Kelime",q:"I go to school ___ foot.",opts:["by","on","with"],a:"on"},
+ {sk:"Kelime",q:"You watch films at the…",opts:["cinema","post office","hospital"],a:"cinema"},
+ {sk:"Okuma",q:"The town is…",opts:["big","small","new"],a:"small"},
+ {sk:"Okuma",q:"The museum is ___ the park.",opts:["next to","opposite","behind"],a:"opposite"},
+ {sk:"Okuma",q:"Is there a cinema?",opts:["Yes, there is.","No, there isn't.","Yes, there are."],a:"No, there isn't."},
+ {sk:"Okuma",q:"Where is the bus station?",opts:["behind the hospital","in the centre","next to the museum"],a:"behind the hospital"},
+ {sk:"Dinleme",au:"Go straight on and take the second right.",q:"Which street?",opts:["first left","second right","first right"],a:"second right"},
+ {sk:"Dinleme",au:"Is there a post office near here? No, there isn't.",q:"Post office?",opts:["Yes","No"],a:"No"},
+ {sk:"Dinleme",au:"The hotel is next to the train station.",q:"The hotel is next to the…",opts:["bus station","train station","school"],a:"train station"},
+ {sk:"Dinleme",au:"There are three restaurants and a bakery in my street.",q:"How many restaurants?",opts:["1","2","3"],a:"3"},
+ {sk:"Dinleme",au:"I go to work by metro.",q:"She goes to work by…",opts:["bus","metro","taxi"],a:"metro"}
+];
+const TEST_WHY = [
+ "Çoğul (two banks) → <b>There are</b>.",
+ "Tekil (a pharmacy) → <b>Is</b> there…?",
+ "Olumsuzda <b>any</b> kullanılır.",
+ "Are there…? sorusuna: <b>Yes, there are.</b>",
+ "Altında → <b>under</b>.",
+ "İki şeyin arasında → <b>between</b>.",
+ "İlaç eczaneden alınır → <b>pharmacy</b>.",
+ "Kitap ödünç alınan yer → <b>library</b>. Library “kütüphane”dir, kitapçı değil.",
+ "Sağa dön → <b>Turn right.</b>",
+ "Yürüyerek → <b>on foot</b>. Araçlarla by kullanılır.",
+ "Film izlenen yer → <b>cinema</b>.",
+ "Metin: “It's small but beautiful.”",
+ "Metin: “There's a museum opposite the park.”",
+ "Metin: “There isn't a cinema.”",
+ "Metin: “The bus station is behind the hospital.”",
+ "Duyduğun: “take the second right” → ikinci sağ.",
+ "Duyduğun: “No, there isn't.”",
+ "Duyduğun: “next to the train station”.",
+ "Duyduğun: “three restaurants” = 3.",
+ "Duyduğun: “by metro”."
+];
+const WHY = {
+ dA:["a bank (tekil) → <b>There is</b>.","two parks (çoğul) → <b>There are</b>.","a lot of cafés (çoğul) → <b>There are</b>.","a hospital (tekil) → <b>There is</b>.","Tekil, olumsuz → <b>There isn't</b>.","Çoğul, olumsuz → <b>There aren't</b>.","a big museum (tekil) → <b>There is</b>.","many people (çoğul) → <b>There are</b>."],
+ dB:["Olumlu cümle, çoğul → <b>some</b>.","Soru → <b>any</b>.","Olumsuz → <b>any</b>.","Olumlu → <b>some</b>.","Soru → <b>any</b>.","Olumsuz → <b>any</b>."],
+ dC:["<b>Is there</b> a bank near here? is başa geçer.","Çoğul soru: <b>Are there any</b> parks…? Soruda some → any.","<b>Is there</b> a pharmacy in this street?","<b>Are there any</b> cafés near the station?","<b>Is there</b> a bus stop opposite the school?","Sayı varsa any gerekmez: <b>Are there two</b> cinemas…?"],
+ dD:["Altında → <b>under</b>.","Üstünde (temas ederek) → <b>on</b>.","İçinde → <b>in</b>.","Yanında → <b>next to</b>.","İki şeyin arasında → <b>between</b> … and …","Karşısında → <b>opposite</b> (of almaz).","Önünde → <b>in front of</b>.","Arkasında → <b>behind</b>."],
+ dE:["Is there…? evet → <b>Yes, there is.</b> Olumlu kısa cevapta kısaltma yapılmaz: “Yes, there's.” yanlış.","Are there…? evet → <b>Yes, there are.</b>","Is there…? hayır → <b>No, there isn't.</b>","Are there…? hayır → <b>No, there aren't.</b>","<b>Yes, there is.</b>","<b>No, there aren't.</b>"],
+ dF:["a bank tekil → There <b>is</b>.","parks çoğul → <b>Are</b> there any parks?","two cafés çoğul → There <b>are</b>.","Olumsuzda <b>any</b>.","under'dan sonra of gelmez: under the table.","turn left (to kullanılmaz)."],
+ dG:["İlaç → <b>pharmacy</b> (eczane).","Ekmek → <b>bakery</b> (fırın).","Tarihî eserler → <b>museum</b> (müze).","Kitap ödünç almak → <b>library</b> (kütüphane).","Film → <b>cinema</b> (sinema).","Para → <b>bank</b> (banka).","Mektup → <b>post office</b> (postane).","Tatilde kalınan yer → <b>hotel</b> (otel)."],
+ dH:["Düz git → <b>Go straight on.</b>","Sola dön → <b>Turn left.</b>","Sağa dön → <b>Turn right.</b>","İlk soldan dön → <b>Take the first left.</b>","Karşıya geç → <b>Cross the street.</b>","Sağında → <b>It's on your right.</b>","Solunda → <b>It's on your left.</b>"],
+ dI:["Araçla → <b>by</b> bus.","Yürüyerek → <b>on</b> foot.","Araçla → <b>by</b> train.","Araçla → <b>by</b> taxi.","Araçla → <b>by</b> metro."],
+ dJ:["Metin: “My street is quiet and nice.” → False.","Metin: “There's a small bakery at the corner.” → True.","Metin: “Next to the bakery there's a pharmacy.” → True.","Metin: “There isn't a supermarket in my street.” → False.","Metin: “There are two cafés.” → True.","Metin: “The cinema is in the city centre.” → False."],
+ dK:["Metin: “Next to the bakery there's a pharmacy.”","Metin: “Opposite my building there's a park.”","Metin: “There's a mosque between the park and the school.”","Metin: “There are two cafés.”","Metin: “I go there by bus.”"],
+ dL:["Duyduğun: “Turn left.”","Duyduğun: “Go straight on.”","Duyduğun: “Turn right at the school.”","Duyduğun: “Take the first left.”","Duyduğun: “on your right”.","Duyduğun: “Go straight on for two minutes.”"],
+ dM:["Duyduğun: “next to the bank”.","Duyduğun: “opposite the hospital”.","Duyduğun: “under the sofa”.","Duyduğun: “between the cinema and the bank”.","Duyduğun: “behind the school”.","Duyduğun: “in front of the hotel”."],
+ dN:["Duyduğun: “Yes, there is.”","Duyduğun: “No, there aren't.”","Duyduğun: “There's a nice park.”","Duyduğun: “There isn't a cinema.”","Duyduğun: “Yes, there are three.”","Duyduğun: “there aren't any banks”."]
+};
+function diag4(id,i,a,n,it){
+  const out=[], exp=Array.isArray(it.a)?(Array.isArray(it.a[0])?it.a[0][0]:it.a[0]):it.a, ne=norm(exp);
+  if(id==="dA"){ if(n==="are"&&ne==="is") out.push("Tekil isimle (a bank, a hospital) <b>There is</b>.");
+    if(n==="is"&&ne==="are") out.push("Çoğul isimle (two parks, cafés, people) <b>There are</b>.");
+    if(/^(is|are)$/.test(n)&&/not/.test(ne)) out.push("Bu cümle olumsuz (−): "+esc(exp)+".");
+    if(/^(is not|are not)$/.test(n)&&n!==ne) out.push("Olumsuz doğru ama tekil / çoğul uyumuna bak: tekil → isn't, çoğul → aren't.");
+    if(/^(has|have)$/.test(n)) out.push("“Var” demek için burada have değil <b>there is / there are</b> kullanılır."); }
+  if(id==="dB"){ out.push(it.a==="any"?"Soru ve olumsuz cümlelerde <b>any</b> kullanılır.":"Olumlu cümlelerde <b>some</b> kullanılır."); }
+  if(id==="dC"||id==="dF"){
+    if(/^there (is|are)\b/.test(n)&&id==="dC") out.push("Soru cümlesinde is / are, there'nin <b>önüne</b> geçer: Is there…? Are there…?");
+    if(/\bsome\b/.test(n)&&/\bany\b/.test(ne)) out.push("Soru ve olumsuz cümlede some değil <b>any</b>.");
+    if(/^is there (any|two|some)\b|^is there \w+s\b/.test(n)&&/^are/.test(ne)) out.push("Çoğul isimle <b>Are there</b>.");
+    if(/^are there a\b/.test(n)) out.push("Tekil isimle <b>Is there</b>.");
+    if(/^there are a\b/.test(n)) out.push("Tekil isimle (a bank) <b>There is</b>.");
+    if(/^there is two\b/.test(n)) out.push("Çoğul isimle <b>There are</b>.");
+    if(/\bunder of\b/.test(n)) out.push("under'dan sonra <b>of</b> gelmez.");
+    if(/\bturn to (left|right)\b/.test(n)) out.push("“Sola dön” → <b>turn left</b>; to kullanılmaz.");
+    if(/^do you have|^have you got/.test(n)) out.push("Bir yerde “var mı” diye sormak için <b>Is there / Are there</b> kullanılır."); }
+  if(id==="dD"){ if(a==="in"&&it.a==="on") out.push("Bir yüzeyin üstünde → <b>on</b>; içinde → in.");
+    if(a==="on"&&it.a==="in") out.push("Bir şeyin içinde → <b>in</b>; yüzeyinde → on.");
+    if(a==="behind"&&it.a==="in front of"||a==="in front of"&&it.a==="behind") out.push("in front of = önünde, behind = arkasında.");
+    if(a==="next to"&&it.a==="opposite"||a==="opposite"&&it.a==="next to") out.push("next to = yanında, opposite = karşısında."); }
+  if(id==="dE"){ if(a==="Yes, there's.") out.push("Olumlu kısa cevapta kısaltma yapılmaz: <b>Yes, there is.</b>"); else out.push("Soru Is there ise is / isn't, Are there ise are / aren't ile cevap verilir."); }
+  if(id==="dI"){ if(n==="with") out.push("Ulaşım aracı için with değil <b>by</b>: by bus."); if(n==="by"&&ne==="on") out.push("Yürüyerek için <b>on foot</b> denir."); if(n==="on"&&ne==="by") out.push("Araçlarla <b>by</b> kullanılır: by bus, by train."); }
+  if(id==="dM"){ if(n==="next"&&ne==="next to") out.push("next'ten sonra <b>to</b> gelir: next to."); if(n==="front of"||n==="in front") out.push("Tam hali: <b>in front of</b>."); if(n==="opposite of") out.push("opposite'ten sonra of gelmez."); }
+  return out;
+}
+function pageGenel(){
+  return `<p class="eyebrow">4. Hafta · A1</p><h1>My Town: Şehrim</h1>
+  <p class="lead">Bu hafta yaşadığın yeri anlatacaksın: mahallende ne var, ne yok, bir yer nerede ve oraya nasıl gidilir.</p>
+  ${idCard()}
+  <h2>Bu haftanın hedefleri (CEFR A1)</h2><ol>
+   <li>there is / there are: olumlu, olumsuz, soru, kısa cevap</li><li>some / any</li>
+   <li>Yer edatları: in, on, under, next to, between, opposite, in front of, behind</li><li>Yol tarifi: emir cümleleri (Turn left, Go straight on)</li>
+   <li>Şehirdeki yerler ve ulaşım (by bus, on foot)</li></ol>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>there is / are, some / any</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>Yer edatları; şehirdeki yerler</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Yol tarifi, okuma ve dinleme</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Konuşma ve yazma</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma görevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <h2>Hatırlatma</h2><ul>
+   <li>Önceki haftaları bitirmediysen üstteki <b>Hafta</b> düğmeleriyle geri dönebilirsin.</li>
+   <li>Yanlış cevaplarının altında neden yanlış olduğunu anlatan bir açıklama çıkar.</li>
+   <li>Her bölümün sonundaki <b>Sonraki</b> düğmesiyle devam et.</li></ul>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>there is / are, some / any, yer edatları</h1>
+  <h2>1. there is / there are (… var)</h2>
+  <p>Bir yerde bir şeyin <b>var</b> olduğunu söylemek için kullanılır. Türkçedeki “Mahallemde bir fırın var.”</p>
+  <div class="tbl"><table><thead><tr><th></th><th>Tekil</th><th>Çoğul</th></tr></thead><tbody>
+   <tr><td>Olumlu</td><td><b>There is</b> (There's) a bank. ${spk("There's a bank near my house.")}</td><td><b>There are</b> two parks. ${spk("There are two parks.")}</td></tr>
+   <tr><td>Olumsuz</td><td><b>There isn't</b> a cinema.</td><td><b>There aren't</b> any hotels.</td></tr>
+   <tr><td>Soru</td><td><b>Is there</b> a pharmacy? ${spk("Is there a pharmacy near here?")}</td><td><b>Are there</b> any cafés?</td></tr>
+   <tr><td>Kısa cevap</td><td>Yes, there is. / No, there isn't.</td><td>Yes, there are. / No, there aren't.</td></tr></tbody></table></div>
+  <p><mark>Dikkat:</mark> Türkçedeki “… var” için genellikle <b>there is / there are</b> kullanılır: <span class="v">✓ There's a park in my street.</span> “I have a park” yanlıştır; have kişinin sahip olduğu şeyler içindir.</p>
+  <h2>2. some / any</h2>
+  <ul><li><b>some</b>: olumlu cümlelerde, çoğul isimlerle → <i>There are <b>some</b> nice cafés.</i></li>
+  <li><b>any</b>: olumsuz cümlelerde ve sorularda → <i>There aren't <b>any</b> hotels. Are there <b>any</b> banks?</i></li></ul>
+  <h2>3. Yer edatları</h2>
+  <div class="tbl"><table><thead><tr><th>İngilizce</th><th>Türkçe</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td><b>in</b></td><td>içinde</td><td>The keys are in my bag.</td></tr>
+   <tr><td><b>on</b></td><td>üstünde</td><td>The book is on the table.</td></tr>
+   <tr><td><b>under</b></td><td>altında</td><td>The cat is under the bed.</td></tr>
+   <tr><td><b>next to</b></td><td>yanında</td><td>The bank is next to the school.</td></tr>
+   <tr><td><b>between</b> … <b>and</b> …</td><td>arasında</td><td>The café is between the bank and the cinema.</td></tr>
+   <tr><td><b>opposite</b></td><td>karşısında</td><td>The park is opposite the hospital.</td></tr>
+   <tr><td><b>in front of</b></td><td>önünde</td><td>The car is in front of the house.</td></tr>
+   <tr><td><b>behind</b></td><td>arkasında</td><td>The garden is behind the house.</td></tr></tbody></table></div>
+  <p>Türkçede edat ismin <b>sonuna</b> gelir (masa<b>nın altında</b>); İngilizcede ismin <b>önüne</b> gelir: <b>under</b> the table.</p>
+  <h2>4. Yol tarifi (emir cümleleri)</h2>
+  <p>Emir cümlesi fiille başlar, özne yoktur: <b>Go</b> straight on. <b>Turn</b> left. <b>Take</b> the first right. <b>Cross</b> the street. Olumsuz: <b>Don't</b> turn left.</p>
+  <p>Yol sormak: <b>Excuse me, where's the station?</b> ${spk("Excuse me, where's the station?")} · <b>Is there a bank near here?</b> ${spk("Is there a bank near here?")}</p>
+  <h2>5. Türk öğrencilerin sık hataları</h2><ul class="err">
+   <li><span class="x">✗ There are a bank.</span> → <span class="v">✓ There is a bank.</span></li>
+   <li><span class="x">✗ There aren't some shops.</span> → <span class="v">✓ There aren't any shops.</span></li>
+   <li><span class="x">✗ The cat is under of the table.</span> → <span class="v">✓ The cat is under the table.</span></li>
+   <li><span class="x">✗ Turn to left.</span> → <span class="v">✓ Turn left.</span></li>
+   <li><span class="x">✗ I go to work with bus.</span> → <span class="v">✓ I go to work by bus.</span></li></ul>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Dilbilgisi alıştırmaları</p><h1>Pratik zamanı</h1><p class="lead">Kısa biçimler (isn't) ve tam biçimler (is not) ikisi de kabul edilir.</p>${["dA","dB","dC","dD","dE","dF"].map(exerciseHTML).join("")}${openHTML("dT")}`; }
+function pageVocab(){
+  const places=[["bank","banka"],["hospital","hastane"],["pharmacy","eczane"],["post office","postane"],["supermarket","süpermarket"],["bakery","fırın"],["restaurant","restoran"],["café","kafe"],["park","park"],["museum","müze"],["library","kütüphane"],["cinema","sinema"],["mosque","cami"],["school","okul"],["hotel","otel"],["bus stop","otobüs durağı"],["bus station","otogar"],["train station","tren istasyonu"]];
+  const trans=[["by bus","otobüsle"],["by car","arabayla"],["by train","trenle"],["by metro","metroyla"],["by taxi","taksiyle"],["by bike","bisikletle"],["on foot","yürüyerek"]];
+  const row=g=>`<tr><td>${spk(g[0])}<b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`;
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Kelime</p><h1>Şehirdeki yerler, yol tarifi, ulaşım</h1>
+  <h2>1. Şehirdeki yerler</h2><div class="tbl"><table><tbody>${places.map(row).join("")}</tbody></table></div>
+  <p><mark>Dikkat:</mark> <b>library</b> kütüphanedir; kitapçı <b>bookshop</b>'tur.</p>
+  <h2>2. Yol tarifi</h2><div class="tbl"><table><tbody>${[["Go straight on.","Düz git."],["Turn left / right.","Sola / sağa dön."],["Take the first / second left.","İlk / ikinci soldan dön."],["Cross the street.","Caddenin karşısına geç."],["It's on your left / right.","Solunda / sağında."],["It's near here.","Buraya yakın."]].map(row).join("")}</tbody></table></div>
+  <h2>3. Ulaşım</h2><div class="tbl"><table><tbody>${trans.map(row).join("")}</tbody></table></div>
+  <p>Araçlarla <b>by</b>, yürüyerek <b>on foot</b>: <i>I go to work by bus. I go to school on foot.</i></p>
+  ${["dG","dH","dI"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const text=["I live in Bursa. My street is quiet and nice. There's a small bakery at the corner. Next to the bakery there's a pharmacy.","Opposite my building there's a park with a lot of trees. There's a mosque between the park and the school.","There isn't a supermarket in my street, but there's one near the bus stop. There are two cafés and a nice restaurant.","Are there any cinemas in my street? No, there aren't. The cinema is in the city centre. I go there by bus."];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>My Street</h1>
+  <p class="lead">Selin yaşadığı sokağı anlatıyor. Metni okurken sokağın basit bir haritasını çizmeyi dene.</p>
+  ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
+  <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
+  <p class="note">Yeni kelimeler: <b>quiet</b> (sakin), <b>at the corner</b> (köşede), <b>building</b> (bina), <b>a lot of</b> (çok), <b>city centre</b> (şehir merkezi).</p>
+  ${["dJ","dK"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinle ve bul</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. İstediğin kadar tekrar dinleyebilirsin.</p>
+  ${["dL","dM","dN"].map(exerciseHTML).join("")}`;
+}
+function pageProduce(){
+  const model="I live in Antalya. My street is busy. There's a supermarket and there are some shops. Opposite my building there's a small park. There isn't a cinema in my street, but there's one in the city centre. The bus stop is next to the bakery. I go to work by bus.";
+  return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Mahalleni anlat</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("dw1")}${openHTML("dw2")}
+  <section class="card"><h3>Kontrol listesi</h3><ul><li>Tekil isimle there is, çoğulla there are kullandım mı?</li><li>Olumsuz ve sorularda any kullandım mı?</li><li>Yer edatlarını ismin önüne koydum mu? (next to the bank)</li><li>Ulaşımda by / on foot doğru mu?</li></ul></section>`;
+}
+const GROUPS={Dilbilgisi:["dA","dB","dC","dD","dE","dF"],Kelime:["dG","dH","dI"],Okuma:["dJ","dK"],Dinleme:["dL","dM","dN"]};
+return {LEVEL:"A1",TITLE:"My Town",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"12–15. sorular",diag:diag4,
+  pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
+};
+/* ======================= CONTENT: WEEK 5 (A1) · Günlük hayatım ======================= */
+WEEKS[5]=()=>{
+const TIMES=["seven o'clock","half past seven","quarter past seven","quarter to eight","ten past eight","ten to nine","half past eight","quarter to seven"];
+const ROUTINE=["gets up","has breakfast","goes to work","has lunch","goes home","watches TV","goes to bed"];
+const EX = {
+ eA:{sec:"alistirma",title:"A · Fiilin doğru biçimi",hint:"Parantezdeki fiili Present Simple'da yaz. he / she / it ile -s unutma!",type:"gap",items:[
+  {q:"I {} at seven. (get up)",a:[["get up"]]},
+  {q:"She {} in a bank. (work)",a:[["works"]]},
+  {q:"He {} TV in the evening. (watch)",a:[["watches"]]},
+  {q:"My father {} to work by bus. (go)",a:[["goes"]]},
+  {q:"Ali {} English at night. (study)",a:[["studies"]]},
+  {q:"They {} lunch at one o'clock. (have)",a:[["have"]]},
+  {q:"She {} a shower in the morning. (have)",a:[["has"]]},
+  {q:"We {} in Ankara. (live)",a:[["live"]]}]},
+ eB:{sec:"alistirma",title:"B · at, on ya da in?",hint:"Saatlerle at, günlerle on, günün bölümleriyle in.",type:"select",opts:["at","on","in"],items:[
+  {q:"___ seven o'clock",a:"at"},{q:"___ Monday",a:"on"},{q:"___ the morning",a:"in"},{q:"___ night",a:"at"},
+  {q:"___ the evening",a:"in"},{q:"___ Sunday morning",a:"on"},{q:"___ the weekend",a:"at"},{q:"___ half past six",a:"at"}]},
+ eC:{sec:"alistirma",title:"C · Saat kaç?",hint:"Saatin İngilizce söylenişini seç.",type:"select",opts:TIMES,items:[
+  {q:"7:00",a:"seven o'clock"},{q:"7:30",a:"half past seven"},{q:"7:15",a:"quarter past seven"},
+  {q:"7:45",a:"quarter to eight"},{q:"8:10",a:"ten past eight"},{q:"8:50",a:"ten to nine"}]},
+ eD:{sec:"alistirma",title:"D · Başkası için yaz",hint:"Cümleyi parantezdeki kişiye göre yeniden yaz.",type:"rewrite",items:[
+  {q:"I get up at six. (Ayşe)",a:["Ayşe gets up at six.","Ayşe gets up at 6."]},
+  {q:"I go to school by bus. (My brother)",a:["My brother goes to school by bus."]},
+  {q:"I watch TV in the evening. (He)",a:["He watches TV in the evening."]},
+  {q:"I have breakfast at eight. (She)",a:["She has breakfast at eight.","She has breakfast at 8."]},
+  {q:"I study at night. (Can)",a:["Can studies at night."]},
+  {q:"I do my homework after dinner. (My sister)",a:["My sister does her homework after dinner."]}]},
+ eE:{sec:"alistirma",title:"E · Günler",hint:"Eksik günü yaz (büyük harfle başlar).",type:"gap",items:[
+  {q:"Monday, {}, Wednesday",a:[["Tuesday"]]},{q:"Thursday, {}, Saturday",a:[["Friday"]]},{q:"Saturday, {}",a:[["Sunday"]]},
+  {q:"Pazartesi = {}",a:[["Monday"]]},{q:"Çarşamba = {}",a:[["Wednesday"]]},{q:"Perşembe = {}",a:[["Thursday"]]}]},
+ eF:{sec:"alistirma",title:"F · Hatayı düzelt",hint:"Cümlenin doğru halini yaz.",type:"rewrite",items:[
+  {q:"She work in a hospital.",a:["She works in a hospital."]},
+  {q:"He go to bed at eleven.",a:["He goes to bed at eleven.","He goes to bed at 11."]},
+  {q:"I gets up at seven.",a:["I get up at seven.","I get up at 7."]},
+  {q:"My mother haves breakfast at eight.",a:["My mother has breakfast at eight.","My mother has breakfast at 8."]},
+  {q:"We start work in nine o'clock.",a:["We start work at nine o'clock.","We start work at nine."]},
+  {q:"He studys English.",a:["He studies English."]}]},
+ eG:{sec:"kelime",title:"G · Günlük rutin",hint:"İfadeyi tamamlayan fiili seç.",type:"select",opts:["brush","cook","do","get","go","have","watch"],items:[
+  {q:"___ up at seven (kalkmak)",a:"get"},{q:"___ breakfast (kahvaltı etmek)",a:"have"},{q:"___ to work (işe gitmek)",a:"go"},
+  {q:"___ your teeth (diş fırçalamak)",a:"brush"},{q:"___ TV (TV izlemek)",a:"watch"},{q:"___ dinner for the family (yemek pişirmek)",a:"cook"},{q:"___ homework (ödev yapmak)",a:"do"}]},
+ eH:{sec:"kelime",title:"H · Günün bölümleri",hint:"Boşluğu doldur.",type:"gap",items:[
+  {q:"Sabah = in the {}",a:[["morning"]]},{q:"Öğleden sonra = in the {}",a:[["afternoon"]]},{q:"Akşam = in the {}",a:[["evening"]]},
+  {q:"Gece = at {}",a:[["night"]]},{q:"Hafta sonu = at the {}",a:[["weekend"]]},{q:"Öğle yemeği = {}",a:[["lunch"]]}]},
+ eJ:{sec:"okuma",title:"J · True / False",hint:"Metne göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Emine is a doctor.",a:"False"},{q:"She gets up early.",a:"True"},{q:"She goes to the hospital by car.",a:"False"},
+  {q:"Her work starts at seven o'clock.",a:"True"},{q:"She cooks dinner in the evening.",a:"True"},{q:"She goes to bed at eleven.",a:"False"}]},
+ eK:{sec:"okuma",title:"K · Bilgileri bul",hint:"Metinden kısa cevaplar bul.",type:"gap",items:[
+  {q:"Emine gets up at: {}",a:[["half past five","5:30","5.30"]]},{q:"She goes to the hospital by: {}",a:[["bus"]]},
+  {q:"Her work starts at: {}",a:[["seven","7","seven o'clock","7:00"]]},{q:"She has lunch at: {}",a:[["twelve","12","twelve o'clock","12:00"]]},
+  {q:"On Sundays she visits her {}",a:[["mother"]]}]},
+ eL:{sec:"dinleme",title:"L · Saati dinle",hint:"Duyduğun saati rakamla yaz (örnek: 7:30).",type:"gap",items:[
+  {au:"It's seven o'clock.",q:"{}",a:[["7:00","7","07:00","7.00"]]},
+  {au:"It's quarter past nine.",q:"{}",a:[["9:15","09:15","9.15"]]},
+  {au:"It's half past three.",q:"{}",a:[["3:30","03:30","3.30","15:30"]]},
+  {au:"It's quarter to six.",q:"{}",a:[["5:45","05:45","5.45","17:45"]]},
+  {au:"It's ten past eight.",q:"{}",a:[["8:10","08:10","8.10"]]},
+  {au:"It's twenty to eleven.",q:"{}",a:[["10:40","10.40","22:40"]]}]},
+ eM:{sec:"dinleme",title:"M · Sara'nın günü",hint:"Dinle: Sara o saatte ne yapıyor?",type:"select",opts:ROUTINE,items:[
+  {au:"Sara gets up at half past six.",q:"6:30 → Sara…",a:"gets up"},
+  {au:"At seven o'clock, she has breakfast.",q:"7:00 → Sara…",a:"has breakfast"},
+  {au:"At quarter to eight, she goes to work.",q:"7:45 → Sara…",a:"goes to work"},
+  {au:"She has lunch at one o'clock.",q:"1:00 → Sara…",a:"has lunch"},
+  {au:"She goes home at five.",q:"5:00 → Sara…",a:"goes home"},
+  {au:"She goes to bed at eleven.",q:"11:00 → Sara…",a:"goes to bed"}]},
+ eN:{sec:"dinleme",title:"N · -s'yi duy",hint:"Dinle ve fiili yaz.",type:"gap",items:[
+  {au:"She watches TV every evening.",q:"She {} TV every evening.",a:[["watches"]]},
+  {au:"He goes to school by bike.",q:"He {} to school by bike.",a:[["goes"]]},
+  {au:"Mehmet works at night.",q:"Mehmet {} at night.",a:[["works"]]},
+  {au:"My sister studies English.",q:"My sister {} English.",a:[["studies"]]},
+  {au:"He has a shower in the morning.",q:"He {} a shower in the morning.",a:[["has"]]},
+  {au:"Ayşe teaches maths.",q:"Ayşe {} maths.",a:[["teaches"]]}]}
+};
+const OPEN = {
+ eT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:25,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
+   list:["Her gün saat yedide kalkarım.","Babam bir bankada çalışır.","Kız kardeşim akşamları TV izler.","Pazartesi günleri dokuzda işe başlarız.","O (erkek) yediyi çeyrek geçe kahvaltı eder.","Saat kaç? — Üç buçuk."]},
+ ew1:{sec:"uretim",title:"Yazma 1 · Bir günüm (50–70 kelime)",min:50,max:70,prompt:"Sıradan bir gününü sabahtan akşama anlat. Saatleri ve at / in kullan.",
+   list:["I get up at… I have breakfast…","I go to work / school by… at…","I have lunch at…","In the afternoon / evening I…","I go to bed at…","then / after that gibi kelimelerle bağla."]},
+ ew2:{sec:"uretim",title:"Yazma 2 · Ailemden birinin günü (40–60 kelime)",min:40,max:60,prompt:"Annen, baban ya da bir arkadaşının gününü anlat. he / she ile fiillere -s eklemeyi unutma.",
+   list:["My mother gets up at…","She goes to… by…","She works / studies…","In the evening she watches / cooks / reads…","She goes to bed at…"]}
+};
+const SPEAK = [
+ {id:"es1",title:"Konuşma 1 · Benim günüm (1 dakika)",text:"Gününü saat saat anlat ve kaydet: “I get up at seven. I have breakfast at half past seven. I go to work by bus…” Kaydı dinle: saatleri doğru söyledin mi?"},
+ {id:"es2",title:"Konuşma 2 · What time do you…? (eşli)",text:"Arkadaşına sor: “What time do you get up / have lunch / go to bed?” Cevaplarını not al, sonra onu anlat: “Ali gets up at six. He has lunch at…” (-s!)"},
+ {id:"es3",title:"Konuşma 3 · Saat oyunu",text:"Biri telefonda bir saat gösterir (8:45, 3:15…), diğeri İngilizce söyler: “It's quarter to nine.” 10 farklı saat deneyin."},
+ {id:"es4",title:"Konuşma 4 · Haftam",text:"Haftanın günlerini sırayla söyle ve her gün için bir cümle kur: “On Monday I go to the gym. On Tuesday I visit my parents…” Kendini kaydet."}
+];
+const CANDO = [
+ {id:"ec1",t:"Present Simple ile günlük alışkanlıklarımı anlatabilirim."},
+ {id:"ec2",t:"he / she / it ile fiile -s / -es / -ies eklerim (works, watches, studies)."},
+ {id:"ec3",t:"Saati sorup söyleyebilirim (half past, quarter to…)."},
+ {id:"ec4",t:"at / on / in'i zamanla doğru kullanırım (at 7, on Monday, in the morning)."},
+ {id:"ec5",t:"Haftanın günlerini ve günlük rutin ifadelerini bilirim."},
+ {id:"ec6",t:"Kendi günümü ve başka birinin gününü 50 kelimeyle yazabilirim."}
+];
+const TEST_READING = "Kemal is a taxi driver in Istanbul. He gets up at five o'clock every day. He has a cup of tea and goes to work at half past five. He works for ten hours. He has lunch in a small restaurant at noon. He finishes work at four in the afternoon. In the evening he plays with his children. On Saturdays he goes to the market with his wife.";
+const TEST = [
+ {sk:"Dilbilgisi",q:"My brother ___ in a hospital.",opts:["work","works","working"],a:"works"},
+ {sk:"Dilbilgisi",q:"She ___ TV every evening.",opts:["watchs","watches","watch"],a:"watches"},
+ {sk:"Dilbilgisi",q:"I ___ up at seven.",opts:["gets","get","getting"],a:"get"},
+ {sk:"Dilbilgisi",q:"We have English ___ Monday.",opts:["in","at","on"],a:"on"},
+ {sk:"Dilbilgisi",q:"He ___ English at night.",opts:["studys","studies","study"],a:"studies"},
+ {sk:"Dilbilgisi",q:"I go to bed ___ eleven o'clock.",opts:["at","in","on"],a:"at"},
+ {sk:"Kelime",q:"7:30 =",opts:["half past seven","half past six","quarter past seven"],a:"half past seven"},
+ {sk:"Kelime",q:"8:45 =",opts:["quarter past eight","quarter to nine","quarter to eight"],a:"quarter to nine"},
+ {sk:"Kelime",q:"Cuma =",opts:["Thursday","Friday","Saturday"],a:"Friday"},
+ {sk:"Kelime",q:"___ your teeth",opts:["do","brush","make"],a:"brush"},
+ {sk:"Kelime",q:"Öğleden sonra = in the…",opts:["evening","afternoon","night"],a:"afternoon"},
+ {sk:"Okuma",q:"Kemal is a…",opts:["bus driver","taxi driver","teacher"],a:"taxi driver"},
+ {sk:"Okuma",q:"What time does Kemal go to work?",opts:["5:00","5:30","4:00"],a:"5:30"},
+ {sk:"Okuma",q:"He finishes work at…",opts:["four","five","ten"],a:"four"},
+ {sk:"Okuma",q:"On Saturdays he goes to the…",opts:["market","restaurant","park"],a:"market"},
+ {sk:"Dinleme",au:"It's quarter past two.",q:"Saat kaç?",opts:["2:15","2:45","1:45"],a:"2:15"},
+ {sk:"Dinleme",au:"My sister gets up at six and goes to work by train.",q:"She goes to work by…",opts:["bus","train","car"],a:"train"},
+ {sk:"Dinleme",au:"We have dinner at eight o'clock in the evening.",q:"Dinner is at…",opts:["7:00","8:00","9:00"],a:"8:00"},
+ {sk:"Dinleme",au:"On Wednesday I go to the gym.",q:"Which day?",opts:["Tuesday","Wednesday","Thursday"],a:"Wednesday"},
+ {sk:"Dinleme",au:"He teaches history at a school.",q:"He is a…",opts:["student","teacher","doctor"],a:"teacher"}
+];
+const TEST_WHY = [
+ "My brother = he → fiile -s: <b>works</b>.",
+ "-ch ile biten fiile <b>-es</b>: watches.",
+ "I ile fiil yalın kalır: <b>get</b>.",
+ "Günlerle <b>on</b>: on Monday.",
+ "Ünsüz + y → <b>-ies</b>: studies.",
+ "Saatlerle <b>at</b>.",
+ "7:30 → <b>half past seven</b> (yediyi yarım geçe).",
+ "8:45 → <b>quarter to nine</b> (dokuza çeyrek var).",
+ "Cuma → <b>Friday</b>.",
+ "Diş fırçalamak → <b>brush</b> your teeth.",
+ "Öğleden sonra → in the <b>afternoon</b>.",
+ "Metin: “Kemal is a taxi driver.”",
+ "Metin: “goes to work at half past five” = 5:30.",
+ "Metin: “He finishes work at four in the afternoon.”",
+ "Metin: “On Saturdays he goes to the market.”",
+ "Duyduğun: “quarter past two” = 2:15.",
+ "Duyduğun: “by train”.",
+ "Duyduğun: “at eight o'clock”.",
+ "Duyduğun: “On Wednesday”.",
+ "Duyduğun: “He teaches history” → öğretmen."
+];
+const WHY = {
+ eA:["I ile fiil yalın: <b>get up</b>.","she → fiile -s: <b>works</b>.","-ch ile biten fiile <b>-es</b>: watches.","go → <b>goes</b> (-o ile bitenlere -es).","Ünsüz + y → <b>-ies</b>: studies.","they ile fiil yalın: <b>have</b>.","she ile have → <b>has</b> (düzensiz).","we ile fiil yalın: <b>live</b>."],
+ eB:["Saatlerle <b>at</b>.","Günlerle <b>on</b>.","Günün bölümleriyle <b>in</b>: in the morning.","İstisna: <b>at</b> night.","<b>in</b> the evening.","Belli bir günün sabahı → <b>on</b> Sunday morning.","İngiliz İngilizcesinde <b>at</b> the weekend (Amerikan: on the weekend).","Saatlerle <b>at</b>."],
+ eC:["Tam saat → <b>o'clock</b>.","Buçuk → <b>half past</b>: half past seven.","Çeyrek geçe → <b>quarter past</b>.","Çeyrek var → <b>quarter to</b> + bir sonraki saat: quarter to eight.","Dakika geçe → <b>past</b>: ten past eight.","Dakika var → <b>to</b> + bir sonraki saat: ten to nine."],
+ eD:["Ayşe = she → <b>gets</b> up.","My brother = he → <b>goes</b> (-es).","He → <b>watches</b> (-es).","She → <b>has</b> breakfast (have'in düzensiz hali).","Can = he → <b>studies</b> (y → ies).","My sister → <b>does</b> (-es) ve my → <b>her</b> homework."],
+ eE:["Monday, <b>Tuesday</b>, Wednesday.","Thursday, <b>Friday</b>, Saturday.","Saturday, <b>Sunday</b>.","Pazartesi = <b>Monday</b>.","Çarşamba = <b>Wednesday</b> (okunuşu “wenzdey”; d okunmaz).","Perşembe = <b>Thursday</b>."],
+ eF:["she → <b>works</b>.","he → <b>goes</b>.","I ile -s eklenmez: I <b>get</b> up.","he / she ile have → <b>has</b>; “haves” diye bir biçim yoktur.","Saatlerle <b>at</b>: at nine o'clock.","study → <b>studies</b> (ünsüz + y → ies)."],
+ eG:["<b>get</b> up = kalkmak.","<b>have</b> breakfast = kahvaltı etmek.","<b>go</b> to work = işe gitmek.","<b>brush</b> your teeth = diş fırçalamak.","<b>watch</b> TV = TV izlemek.","<b>cook</b> dinner = akşam yemeği pişirmek.","<b>do</b> homework = ödev yapmak."],
+ eH:["Sabah → in the <b>morning</b>.","Öğleden sonra → in the <b>afternoon</b>.","Akşam → in the <b>evening</b>.","Gece → at <b>night</b>.","Hafta sonu → at the <b>weekend</b>.","Öğle yemeği → <b>lunch</b>."],
+ eJ:["Metin: “She is a nurse.” → False.","Metin: “Her day starts early. She gets up at half past five.” → True.","Metin: “by bus” → False.","Metin: “Her work starts at seven o'clock.” → True.","Metin: “In the evening she cooks dinner.” → True.","Metin: “goes to sleep at ten” → False."],
+ eK:["Metin: “She gets up at half past five.”","Metin: “She goes to the hospital by bus.”","Metin: “Her work starts at seven o'clock.”","Metin: “She has lunch at the hospital at twelve.”","Metin: “On Sundays she visits her mother.”"],
+ eL:["Duyduğun: “seven o'clock” = 7:00.","Duyduğun: “quarter past nine” = 9:15.","Duyduğun: “half past three” = 3:30.","Duyduğun: “quarter to six” = 5:45 (altıya çeyrek var).","Duyduğun: “ten past eight” = 8:10.","Duyduğun: “twenty to eleven” = 10:40 (on bire yirmi var)."],
+ eM:["Duyduğun: “gets up at half past six”.","Duyduğun: “she has breakfast”.","Duyduğun: “she goes to work”.","Duyduğun: “She has lunch at one o'clock.”","Duyduğun: “She goes home at five.”","Duyduğun: “She goes to bed at eleven.”"],
+ eN:["Duyduğun: “watches” (-es, “voçiz” diye iki hece).","Duyduğun: “goes”.","Duyduğun: “works”.","Duyduğun: “studies”.","Duyduğun: “has”.","Duyduğun: “teaches” (-es)."]
+};
+function diag5(id,i,a,n,it){
+  const out=[], exp=Array.isArray(it.a)?(Array.isArray(it.a[0])?it.a[0][0]:it.a[0]):it.a, ne=norm(exp);
+  const third=/^(she|he|it|my (father|mother|brother|sister)|ali|ayse|ayşe|can|emine|mehmet)\b/;
+  if(id==="eA"||id==="eN"){
+    if(n+"s"===ne||n+"es"===ne) out.push("he / she / it (ya da tek bir kişi) ile fiile <b>-s / -es</b> eklenir: "+esc(exp)+".");
+    if(n===ne+"s"||n===ne.replace(/ up$/,"s up")) out.push("I / you / we / they ile fiile -s eklenmez: "+esc(exp)+".");
+    if(n==="haves") out.push("have'in he / she hali <b>has</b>'tır.");
+    if(n==="gos") out.push("go → <b>goes</b> (-o ile biten fiillere -es).");
+    if(n==="studys") out.push("Ünsüz + y ile biten fiillerde y → <b>ies</b>: studies.");
+    if(n==="watchs"||n==="teachs") out.push("-ch, -sh, -s, -x ile biten fiillere <b>-es</b>: watches, teaches.");
+    if(n==="have"&&ne==="has") out.push("he / she / it ile have → <b>has</b>.");
+    if(/^(is|are|am) /.test(n)) out.push("Geniş zamanda am / is / are kullanılmaz; sadece fiil: "+esc(exp)+"."); }
+  if(id==="eB"){ out.push({at:"Saatlerle, night ve the weekend ile <b>at</b>.",on:"Günlerle (Monday, Sunday morning) <b>on</b>.",in:"Günün bölümleriyle (the morning, the evening) <b>in</b>."}[it.a]); }
+  if(id==="eC"){ if(/past/.test(a)&&/to /.test(it.a)) out.push("Yarımdan sonra <b>to</b> + bir sonraki saat kullanılır: 7:45 = quarter to eight.");
+    else if(/to /.test(a)&&/past/.test(it.a)) out.push("Yarıma kadar <b>past</b> kullanılır: 7:15 = quarter past seven."); else out.push("past = geçe, to = var. half = yarım, quarter = çeyrek."); }
+  if(id==="eD"||id==="eF"){
+    if(/^(she|he|ayse|ayşe|can|my (brother|sister|mother)) (get|go|watch|have|study|do|work) /.test(n)||/^(she|he) (get|go|work)\b/.test(n)) out.push("he / she / tek kişi ile fiile <b>-s</b> eklenir.");
+    if(/\bhaves\b/.test(n)) out.push("have'in he / she hali <b>has</b>.");
+    if(/\bgos\b/.test(n)) out.push("go → <b>goes</b>.");
+    if(/\bstudys\b/.test(n)) out.push("study → <b>studies</b>.");
+    if(/\bwatchs\b/.test(n)) out.push("watch → <b>watches</b>.");
+    if(/\bdos\b/.test(n)) out.push("do → <b>does</b>.");
+    if(/^i gets\b/.test(n)) out.push("I ile -s eklenmez.");
+    if(/\bdoes my homework\b/.test(n)) out.push("Kız kardeşin ödevi → <b>her</b> homework.");
+    if(/\bin (nine|seven|eight|\d)/.test(n)) out.push("Saatlerle <b>at</b>.");
+    if(/\b(is|are) (works|goes|watches|has|studies|gets)\b/.test(n)) out.push("Geniş zamanda am / is / are kullanılmaz."); }
+  if(id==="eE"&&/^[a-z]/.test(a)) out.push("Gün adları İngilizcede büyük harfle başlar.");
+  if(id==="eL"){ out.push("past = geçe, to = var. “quarter to six” = altıya çeyrek var = 5:45."); }
+  if(id==="eK"&&ne.split(" ").length<=2&&n.split(" ").length>=4) out.push("Kısa cevap yeterli; tam cümle yazma.");
+  return out;
+}
+function pageGenel(){
+  return `<p class="eyebrow">5. Hafta · A1</p><h1>My Day: Günlük hayatım</h1>
+  <p class="lead">Bu hafta her gün ne yaptığını anlatacaksın. İngilizcenin en çok kullanılan zamanı olan geniş zamanı (Present Simple), saatleri ve günleri öğreneceksin.</p>
+  ${idCard()}
+  <h2>Bu haftanın hedefleri (CEFR A1)</h2><ol>
+   <li>Present Simple (olumlu): I work, she works</li><li>he / she / it ile -s, -es, -ies</li>
+   <li>Saat: What time is it? It's half past seven.</li><li>Zaman edatları: at 7, on Monday, in the morning</li>
+   <li>Haftanın günleri ve günlük rutin ifadeleri</li></ol>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>Present Simple ve -s kuralı</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>Saatler, günler, at / on / in</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Günlük rutin; okuma ve dinleme</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Konuşma ve yazma</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma görevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <h2>Hatırlatma</h2><ul>
+   <li>Önceki haftaları bitirmediysen üstteki <b>Hafta</b> düğmeleriyle geri dönebilirsin.</li>
+   <li>Yanlış cevaplarının altında neden yanlış olduğunu anlatan bir açıklama çıkar.</li>
+   <li>Her bölümün sonundaki <b>Sonraki</b> düğmesiyle devam et.</li></ul>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>Present Simple, saatler ve zaman edatları</h1>
+  <h2>1. Present Simple (geniş zaman)</h2>
+  <p>Her gün, her zaman ya da düzenli olarak yaptığımız şeyleri anlatır. Türkçedeki “her gün yedide kalk<b>arım</b>”.</p>
+  <div class="tbl"><table><thead><tr><th>Özne</th><th>Fiil</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>I / you / we / they</td><td>yalın: <b>work</b></td><td>I work in a bank. ${spk("I work in a bank.")}</td></tr>
+   <tr><td>he / she / it</td><td>fiil + <b>-s</b>: <b>works</b></td><td>She works in a hospital. ${spk("She works in a hospital.")}</td></tr></tbody></table></div>
+  <p>Türkçede fiil her kişiye göre değişir (yaparım, yaparsın, yapar…). İngilizcede tek değişiklik <b>he / she / it</b>'teki <b>-s</b>'tir. Bu küçük -s'yi unutmak, Türklerin en sık hatasıdır.</p>
+  <h3>-s nasıl eklenir?</h3>
+  <div class="tbl"><table><thead><tr><th>Kural</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>Çoğu fiile <b>-s</b></td><td>work → works, get → gets, live → lives</td></tr>
+   <tr><td>-s, -sh, -ch, -x, -o → <b>-es</b></td><td>watch → watches, teach → teaches, go → goes, do → does</td></tr>
+   <tr><td>ünsüz + y → <b>-ies</b></td><td>study → studies, carry → carries (ama play → plays)</td></tr>
+   <tr><td>Düzensiz</td><td>have → <b>has</b></td></tr></tbody></table></div>
+  <h2>2. Saat</h2>
+  <p><b>What time is it?</b> ${spk("What time is it?")} — <b>It's …</b></p>
+  <div class="tbl"><table><thead><tr><th>Saat</th><th>İngilizce</th><th>Türkçe mantık</th></tr></thead><tbody>
+   <tr><td>7:00</td><td>seven o'clock ${spk("seven o'clock")}</td><td>tam yedi</td></tr>
+   <tr><td>7:15</td><td>quarter past seven ${spk("quarter past seven")}</td><td>yediyi çeyrek geçe</td></tr>
+   <tr><td>7:30</td><td>half past seven ${spk("half past seven")}</td><td>yedi buçuk</td></tr>
+   <tr><td>7:45</td><td>quarter to eight ${spk("quarter to eight")}</td><td>sekize çeyrek var</td></tr>
+   <tr><td>7:10 / 7:50</td><td>ten past seven / ten to eight</td><td>yediyi on geçe / sekize on var</td></tr></tbody></table></div>
+  <p>Kolay yol: saati rakamla okumak da doğrudur: 7:15 = <i>seven fifteen</i>, 7:45 = <i>seven forty-five</i>.</p>
+  <h2>3. at / on / in (zaman)</h2>
+  <ul><li><b>at</b> + saat: at seven, at half past six; ayrıca <b>at night</b>, <b>at the weekend</b></li>
+  <li><b>on</b> + gün: on Monday, on Sunday morning</li>
+  <li><b>in</b> + günün bölümü: in the morning, in the afternoon, in the evening</li></ul>
+  <h2>4. Türk öğrencilerin sık hataları</h2><ul class="err">
+   <li><span class="x">✗ She work in a bank.</span> → <span class="v">✓ She works in a bank.</span></li>
+   <li><span class="x">✗ I gets up at seven.</span> → <span class="v">✓ I get up at seven.</span></li>
+   <li><span class="x">✗ He haves breakfast.</span> → <span class="v">✓ He has breakfast.</span></li>
+   <li><span class="x">✗ I am work in a bank.</span> → <span class="v">✓ I work in a bank.</span> (geniş zamanda am / is / are yok)</li>
+   <li><span class="x">✗ in seven o'clock</span> → <span class="v">✓ at seven o'clock</span></li></ul>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Dilbilgisi alıştırmaları</p><h1>Pratik zamanı</h1><p class="lead">Sayıları yazıyla ya da rakamla yazabilirsin (at eight / at 8).</p>${["eA","eB","eC","eD","eE","eF"].map(exerciseHTML).join("")}${openHTML("eT")}`; }
+function pageVocab(){
+  const routine=[["get up","kalkmak"],["have a shower","duş almak"],["brush your teeth","diş fırçalamak"],["have breakfast","kahvaltı etmek"],["go to work / school","işe / okula gitmek"],["start work","işe başlamak"],["have lunch","öğle yemeği yemek"],["finish work","işi bitirmek"],["come home","eve gelmek"],["cook dinner","akşam yemeği pişirmek"],["watch TV","TV izlemek"],["read a book","kitap okumak"],["go to bed","yatmak"]];
+  const days=[["Monday","Pazartesi"],["Tuesday","Salı"],["Wednesday","Çarşamba"],["Thursday","Perşembe"],["Friday","Cuma"],["Saturday","Cumartesi"],["Sunday","Pazar"]];
+  const row=g=>`<tr><td>${spk(g[0])}<b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`;
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Kelime</p><h1>Günlük rutin, günler, günün bölümleri</h1>
+  <h2>1. Günlük rutin</h2><div class="tbl"><table><tbody>${routine.map(row).join("")}</tbody></table></div>
+  <h2>2. Haftanın günleri</h2><div class="tbl"><table><tbody>${days.map(row).join("")}</tbody></table></div>
+  <p>Gün adları her zaman <b>büyük harfle</b> başlar. <i>Wednesday</i> “wenzdey” diye okunur.</p>
+  <h2>3. Günün bölümleri ve sıklık</h2><div class="tbl"><table><tbody>${[["in the morning","sabah"],["in the afternoon","öğleden sonra"],["in the evening","akşam"],["at night","gece"],["at the weekend","hafta sonu"],["every day","her gün"],["then / after that","sonra"]].map(row).join("")}</tbody></table></div>
+  ${["eG","eH"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const text=["Meet Emine. She is a nurse in Ankara. Her day starts early. She gets up at half past five.","She has a shower and has breakfast with her husband. Then she goes to the hospital by bus. Her work starts at seven o'clock.","She has lunch at the hospital at twelve. She finishes work at three in the afternoon.","In the evening she cooks dinner and watches TV with her family. She reads a book in bed and goes to sleep at ten. On Sundays she visits her mother."];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>A Day in the Life of a Nurse</h1>
+  <p class="lead">Hemşire Emine'nin bir gününü oku. Fiillerdeki -s'lere dikkat et: she gets, she has, she goes…</p>
+  ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
+  <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
+  <p class="note">Yeni kelimeler: <b>early</b> (erken), <b>husband</b> (eş, koca), <b>then</b> (sonra), <b>finish</b> (bitirmek), <b>go to sleep</b> (uyumak), <b>visit</b> (ziyaret etmek).</p>
+  ${["eJ","eK"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinle ve yaz</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. İstediğin kadar tekrar dinleyebilirsin.</p>
+  ${["eL","eM","eN"].map(exerciseHTML).join("")}`;
+}
+function pageProduce(){
+  const model="I get up at seven o'clock. I have a shower and I have breakfast at half past seven. I go to work by bus. I start work at nine. I have lunch at one. I finish work at five and come home. In the evening I cook dinner and watch TV. I go to bed at eleven.";
+  return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Gününü anlat</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("ew1")}${openHTML("ew2")}
+  <section class="card"><h3>Kontrol listesi</h3><ul><li>he / she ile her fiile -s ekledim mi? (gets, goes, has)</li><li>I ile -s eklemedim mi?</li><li>Saatlerle at, günlerle on, sabah / akşam ile in kullandım mı?</li><li>Geniş zamanda am / is / are kullanmadım mı?</li></ul></section>`;
+}
+const GROUPS={Dilbilgisi:["eA","eB","eC","eD","eE","eF"],Kelime:["eG","eH"],Okuma:["eJ","eK"],Dinleme:["eL","eM","eN"]};
+return {LEVEL:"A1",TITLE:"My Day",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"12–15. sorular",diag:diag5,
+  pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
+};
+/* ======================= CONTENT: WEEK 6 (A1) · Boş zaman ve yemek ======================= */
+WEEKS[6]=()=>{
+const FOODS=["bread","cheese","chicken","eggs","fish","rice","tea"];
+const HOBBY=["does yoga","goes running","goes swimming","plays football","plays tennis","reads books"];
+const EX = {
+ fA:{sec:"alistirma",title:"A · don't ya da doesn't?",hint:"Boşluğa don't ya da doesn't yaz (do not / does not da kabul).",type:"gap",items:[
+  {q:"I {} like coffee.",a:[["don't","do not"]]},
+  {q:"She {} eat meat.",a:[["doesn't","does not"]]},
+  {q:"We {} watch TV in the morning.",a:[["don't","do not"]]},
+  {q:"My father {} drink tea.",a:[["doesn't","does not"]]},
+  {q:"They {} play tennis.",a:[["don't","do not"]]},
+  {q:"Ali {} speak French.",a:[["doesn't","does not"]]},
+  {q:"You {} work on Sundays.",a:[["don't","do not"]]},
+  {q:"It {} rain much in summer.",a:[["doesn't","does not"]]}]},
+ fB:{sec:"alistirma",title:"B · Do ya da Does?",hint:"Soru cümlesinin başına Do ya da Does gelir.",type:"select",opts:["Do","Does"],items:[
+  {q:"___ you like pizza?",a:"Do"},{q:"___ she play football?",a:"Does"},{q:"___ your parents live in Ankara?",a:"Do"},
+  {q:"___ Mehmet work at the weekend?",a:"Does"},{q:"___ we have homework today?",a:"Do"},{q:"___ it rain a lot in Rize?",a:"Does"}]},
+ fC:{sec:"alistirma",title:"C · Kısa cevap",hint:"Parantezdeki bilgiye göre seç.",type:"select",
+  opts:["Yes, I do.","No, I don't.","Yes, she does.","Yes, she do.","No, she doesn't.","No, she don't.","Yes, he does.","No, he doesn't.","Yes, they do.","No, they don't."],items:[
+  {q:"Do you like tea? (evet)",a:"Yes, I do."},
+  {q:"Does your sister eat fish? (hayır)",a:"No, she doesn't."},
+  {q:"Does Can play the guitar? (evet)",a:"Yes, he does."},
+  {q:"Do your friends go swimming? (hayır)",a:"No, they don't."},
+  {q:"Do you work at night? (hayır)",a:"No, I don't."},
+  {q:"Does your mother cook every day? (evet)",a:"Yes, she does."}]},
+ fD:{sec:"alistirma",title:"D · Olumsuz yap",hint:"don't / doesn't + fiilin yalın hali. doesn't'tan sonra fiile -s gelmez!",type:"rewrite",items:[
+  {q:"She likes fish.",a:["She doesn't like fish.","She does not like fish."]},
+  {q:"He plays the guitar.",a:["He doesn't play the guitar.","He does not play the guitar."]},
+  {q:"I eat breakfast.",a:["I don't eat breakfast.","I do not eat breakfast."]},
+  {q:"They go swimming.",a:["They don't go swimming.","They do not go swimming."]},
+  {q:"My sister watches films.",a:["My sister doesn't watch films.","My sister does not watch films."]},
+  {q:"We drink coffee.",a:["We don't drink coffee.","We do not drink coffee."]}]},
+ fE:{sec:"alistirma",title:"E · Soru cümlesi yap",hint:"Do / Does + özne + fiilin yalın hali + ?",type:"rewrite",items:[
+  {q:"You play football.",a:["Do you play football?"]},
+  {q:"She likes tea.",a:["Does she like tea?"]},
+  {q:"He works at night.",a:["Does he work at night?"]},
+  {q:"They live in Izmir.",a:["Do they live in Izmir?"]},
+  {q:"Your brother speaks English.",a:["Does your brother speak English?"]},
+  {q:"where / you / live",a:["Where do you live?"]}]},
+ fF:{sec:"alistirma",title:"F · Sıklık zarfı nereye?",hint:"Parantezdeki kelimeyi doğru yere koyarak cümleyi yaz.",type:"rewrite",items:[
+  {q:"I drink coffee in the morning. (always)",a:["I always drink coffee in the morning."]},
+  {q:"She is late. (never)",a:["She is never late.","She's never late."]},
+  {q:"We go to the cinema. (sometimes)",a:["We sometimes go to the cinema.","Sometimes we go to the cinema."]},
+  {q:"He eats fish. (often)",a:["He often eats fish."]},
+  {q:"They are happy. (usually)",a:["They are usually happy.","They're usually happy."]},
+  {q:"I watch TV in the morning. (never)",a:["I never watch TV in the morning."]}]},
+ fG:{sec:"kelime",title:"G · Yiyecek ve içecek",hint:"Türkçe kelimenin İngilizcesini yaz.",type:"gap",items:[
+  {q:"ekmek → {}",a:[["bread"]]},{q:"peynir → {}",a:[["cheese"]]},{q:"yumurta → {}",a:[["egg","an egg","eggs"]]},{q:"su → {}",a:[["water"]]},
+  {q:"elma → {}",a:[["apple","an apple"]]},{q:"tavuk → {}",a:[["chicken"]]},{q:"balık → {}",a:[["fish"]]},{q:"pirinç / pilav → {}",a:[["rice"]]},
+  {q:"süt → {}",a:[["milk"]]},{q:"çay → {}",a:[["tea"]]}]},
+ fH:{sec:"kelime",title:"H · play, go ya da do?",hint:"Top oyunları play, -ing'li sporlar go, diğerleri do.",type:"select",opts:["play","go","do"],items:[
+  {q:"___ football",a:"play"},{q:"___ swimming",a:"go"},{q:"___ yoga",a:"do"},{q:"___ tennis",a:"play"},
+  {q:"___ running",a:"go"},{q:"___ basketball",a:"play"},{q:"___ cycling",a:"go"}]},
+ fI:{sec:"kelime",title:"I · like + -ing",hint:"Parantezdeki fiile -ing ekle.",type:"gap",items:[
+  {q:"I like {} books. (read)",a:[["reading"]]},{q:"She loves {}. (swim)",a:[["swimming"]]},{q:"He hates {}. (cook)",a:[["cooking"]]},
+  {q:"We like {}. (dance)",a:[["dancing"]]},{q:"They love {} football. (play)",a:[["playing"]]},{q:"Do you like {} films? (watch)",a:[["watching"]]}]},
+ fJ:{sec:"okuma",title:"J · True / False",hint:"Metne göre doğru (True) mu, yanlış (False) mı?",type:"select",opts:["True","False"],items:[
+  {q:"Murat gets up early at the weekend.",a:"False"},{q:"Murat likes coffee.",a:"False"},{q:"Murat often plays football.",a:"True"},
+  {q:"Leyla goes running on Saturday morning.",a:"True"},{q:"Leyla eats meat.",a:"False"},{q:"Leyla loves cooking.",a:"True"}]},
+ fK:{sec:"okuma",title:"K · Bilgileri bul",hint:"Metinden kısa cevaplar bul.",type:"gap",items:[
+  {q:"Murat's job: {}",a:[["bus driver","a bus driver"]]},{q:"Leyla's job: {}",a:[["lawyer","a lawyer"]]},
+  {q:"Murat drinks: {}",a:[["tea"]]},{q:"Leyla goes running at: {}",a:[["seven","7","seven o'clock","7:00"]]},{q:"Leyla sometimes cooks: {}",a:[["fish"]]}]},
+ fL:{sec:"dinleme",title:"L · Ne sever?",hint:"Dinle ve yiyeceği seç.",type:"select",opts:FOODS,items:[
+  {au:"I don't eat meat, but I love fish.",q:"He loves…",a:"fish"},
+  {au:"For breakfast I always have eggs.",q:"She always has…",a:"eggs"},
+  {au:"My children love rice.",q:"The children love…",a:"rice"},
+  {au:"I never drink coffee. I drink tea.",q:"He drinks…",a:"tea"},
+  {au:"Do you like chicken? Yes, I do.",q:"She likes…",a:"chicken"},
+  {au:"She doesn't eat bread, but she eats a lot of cheese.",q:"She eats a lot of…",a:"cheese"}]},
+ fM:{sec:"dinleme",title:"M · Ne sıklıkla?",hint:"Dinle ve sıklık zarfını yaz.",type:"gap",items:[
+  {au:"I always get up early.",q:"I {} get up early.",a:[["always"]]},
+  {au:"She never drinks coffee.",q:"She {} drinks coffee.",a:[["never"]]},
+  {au:"We sometimes eat fish.",q:"We {} eat fish.",a:[["sometimes"]]},
+  {au:"He usually goes to work by bus.",q:"He {} goes to work by bus.",a:[["usually"]]},
+  {au:"They often play tennis.",q:"They {} play tennis.",a:[["often"]]},
+  {au:"My brother is never late.",q:"My brother is {} late.",a:[["never"]]}]},
+ fN:{sec:"dinleme",title:"N · Boş zaman",hint:"Dinle ve kişinin ne yaptığını seç.",type:"select",opts:HOBBY,items:[
+  {au:"Does your sister play tennis? No, she doesn't. She goes swimming.",q:"The sister…",a:"goes swimming"},
+  {au:"My father plays football every Sunday.",q:"The father…",a:"plays football"},
+  {au:"Ayşe doesn't like sport, but she reads books every evening.",q:"Ayşe…",a:"reads books"},
+  {au:"Does Tom do yoga? Yes, he does.",q:"Tom…",a:"does yoga"},
+  {au:"My mother goes running in the park.",q:"The mother…",a:"goes running"},
+  {au:"Can doesn't play football. He plays tennis.",q:"Can…",a:"plays tennis"}]}
+};
+const OPEN = {
+ fT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:25,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
+   list:["Kahve sevmem.","Kardeşim (erkek) et yemez.","Futbol oynar mısın? — Evet, oynarım.","Annem her zaman erken kalkar.","Hafta sonları bazen sinemaya gideriz.","Yemek pişirmeyi severim."]},
+ fw1:{sec:"uretim",title:"Yazma 1 · Hafta sonu alışkanlıklarım (50–70 kelime)",min:50,max:70,prompt:"Hafta sonu neler yaptığını, neler yemeyi ve yapmayı sevdiğini anlat. Sıklık zarflarını kullan.",
+   list:["At the weekend I usually / always / sometimes…","I never…","For breakfast I have…","I like / love / don't like + -ing","I don't… / My friend doesn't…"]},
+ fw2:{sec:"uretim",title:"Yazma 2 · Arkadaşıma sorular (en az 30 kelime)",min:30,prompt:"Bir arkadaşına 6 soru sor ve cevaplarını yaz. Soruların en az dördü Do / Does ile başlasın.",
+   list:["Do you like…? — Yes, I do. / No, I don't.","Does your brother / sister…?","What do you usually have for breakfast?","Where do you go at the weekend?","How often do you…?"]}
+};
+const SPEAK = [
+ {id:"fs1",title:"Konuşma 1 · Hafta sonum (1 dakika)",text:"Hafta sonlarını anlatarak kendini kaydet: “At the weekend I usually get up late. I always have a big breakfast. I sometimes go swimming. I never work on Sundays.”"},
+ {id:"fs2",title:"Konuşma 2 · Do you like…? (eşli)",text:"Arkadaşına 8 soru sor: “Do you like fish / football / cooking…?” Kısa cevap versin. Sonra bir başkasına onu anlat: “She likes fish. She doesn't like football.”"},
+ {id:"fs3",title:"Konuşma 3 · Kim bu?",text:"Biri tanıdık bir kişiyi düşünür. Diğerleri Does sorularıyla tahmin eder: “Does he play football? Does he live in Istanbul?” Cevap: “Yes, he does. / No, he doesn't.”"},
+ {id:"fs4",title:"Konuşma 4 · Kafede (rol oyunu)",text:"A garson, B müşteri. A: “What would you like?” B: “I'd like tea and a cheese sandwich, please.” Not: would like 7. haftanın konusu; şimdilik kalıp olarak kullan."}
+];
+const CANDO = [
+ {id:"fc1",t:"don't / doesn't ile olumsuz cümle kurabilirim."},
+ {id:"fc2",t:"Do / Does ile soru sorup kısa cevap verebilirim."},
+ {id:"fc3",t:"What, Where, When ile geniş zaman soruları sorabilirim."},
+ {id:"fc4",t:"always, usually, often, sometimes, never'ı doğru yere koyabilirim."},
+ {id:"fc5",t:"like / love / hate + -ing ile sevdiğim ve sevmediğim şeyleri söyleyebilirim."},
+ {id:"fc6",t:"Yiyecek, içecek, spor ve hobi kelimelerini kullanabilirim."}
+];
+const TEST_READING = "Hi, I'm Burak. I'm a student. I don't like football, but I love tennis. I play tennis on Tuesdays and Thursdays. My sister Elif doesn't play any sports. She loves reading and she often goes to the library. We always have breakfast together on Sundays. Elif doesn't drink tea; she drinks milk.";
+const TEST = [
+ {sk:"Dilbilgisi",q:"She ___ like coffee.",opts:["don't","doesn't","isn't"],a:"doesn't"},
+ {sk:"Dilbilgisi",q:"___ you play the guitar?",opts:["Do","Does","Are"],a:"Do"},
+ {sk:"Dilbilgisi",q:"Does he work at night? — No, he ___",opts:["don't.","doesn't.","isn't."],a:"doesn't."},
+ {sk:"Dilbilgisi",q:"He doesn't ___ fish.",opts:["eat","eats","eating"],a:"eat"},
+ {sk:"Dilbilgisi",q:"Doğru sıra hangisi?",opts:["I go always to work by bus.","I always go to work by bus.","Always I go to work by bus always."],a:"I always go to work by bus."},
+ {sk:"Dilbilgisi",q:"Where ___ your sister live?",opts:["do","does","is"],a:"does"},
+ {sk:"Kelime",q:"peynir =",opts:["bread","cheese","milk"],a:"cheese"},
+ {sk:"Kelime",q:"___ swimming",opts:["play","go","do"],a:"go"},
+ {sk:"Kelime",q:"I love ___.",opts:["dance","dancing","to dancing"],a:"dancing"},
+ {sk:"Kelime",q:"Hiçbir zaman =",opts:["always","sometimes","never"],a:"never"},
+ {sk:"Kelime",q:"___ tennis",opts:["play","go","do"],a:"play"},
+ {sk:"Okuma",q:"Does Burak like football?",opts:["Yes, he does.","No, he doesn't.","Yes, he likes."],a:"No, he doesn't."},
+ {sk:"Okuma",q:"When does Burak play tennis?",opts:["on Tuesdays and Thursdays","every day","at the weekend"],a:"on Tuesdays and Thursdays"},
+ {sk:"Okuma",q:"Elif often goes to the…",opts:["library","gym","park"],a:"library"},
+ {sk:"Okuma",q:"Elif drinks…",opts:["tea","milk","coffee"],a:"milk"},
+ {sk:"Dinleme",au:"Do you eat meat? No, I don't.",q:"The speaker…",opts:["eats meat","doesn't eat meat"],a:"doesn't eat meat"},
+ {sk:"Dinleme",au:"My father usually goes cycling on Saturday.",q:"How often?",opts:["always","usually","never"],a:"usually"},
+ {sk:"Dinleme",au:"Does your brother like cooking? Yes, he does. He loves it.",q:"The brother…",opts:["loves cooking","hates cooking","doesn't cook"],a:"loves cooking"},
+ {sk:"Dinleme",au:"We sometimes have pizza on Friday evening.",q:"When do they have pizza?",opts:["Friday evening","Sunday","every day"],a:"Friday evening"},
+ {sk:"Dinleme",au:"She does yoga every morning.",q:"She…",opts:["plays yoga","does yoga","goes yoga"],a:"does yoga"}
+];
+const TEST_WHY = [
+ "she ile olumsuz: <b>doesn't</b>. isn't to be içindir.",
+ "you ile soru: <b>Do</b>.",
+ "Does…? sorusuna: <b>No, he doesn't.</b>",
+ "doesn't'tan sonra fiil yalın: <b>eat</b> (eats değil).",
+ "Sıklık zarfı ana fiilin önüne gelir: I <b>always go</b>…",
+ "your sister = she → <b>does</b>: Where does your sister live?",
+ "peynir → <b>cheese</b>.",
+ "-ing'li sporlarla <b>go</b>: go swimming.",
+ "love + fiil<b>-ing</b>: dancing (dance'in e'si düşer).",
+ "Hiçbir zaman → <b>never</b>.",
+ "Top oyunlarıyla <b>play</b>: play tennis.",
+ "Metin: “I don't like football.”",
+ "Metin: “I play tennis on Tuesdays and Thursdays.”",
+ "Metin: “she often goes to the library”.",
+ "Metin: “Elif doesn't drink tea; she drinks milk.”",
+ "Duyduğun: “No, I don't.” → et yemiyor.",
+ "Duyduğun: “usually goes cycling”.",
+ "Duyduğun: “He loves it.”",
+ "Duyduğun: “on Friday evening”.",
+ "Duyduğun: “She does yoga.” Yoga ile <b>do</b> kullanılır."
+];
+const WHY = {
+ fA:["I ile <b>don't</b>.","she ile <b>doesn't</b>.","we ile <b>don't</b>.","My father = he → <b>doesn't</b>.","they ile <b>don't</b>.","Ali = he → <b>doesn't</b>.","you ile <b>don't</b>.","it ile <b>doesn't</b>."],
+ fB:["you ile <b>Do</b>.","she ile <b>Does</b>.","your parents = they → <b>Do</b>.","Mehmet = he → <b>Does</b>.","we ile <b>Do</b>.","it ile <b>Does</b>."],
+ fC:["Do you…? evet → <b>Yes, I do.</b>","sister = she; hayır → <b>No, she doesn't.</b> (she don't yanlış)","Can = he; evet → <b>Yes, he does.</b>","friends = they; hayır → <b>No, they don't.</b>","Do you…? hayır → <b>No, I don't.</b>","mother = she; evet → <b>Yes, she does.</b> (she do yanlış)"],
+ fD:["she → <b>doesn't like</b>: doesn't'tan sonra fiilin -s'si düşer.","he → <b>doesn't play</b>.","I → <b>don't eat</b>.","they → <b>don't go</b>.","My sister → <b>doesn't watch</b> (watches değil).","we → <b>don't drink</b>."],
+ fE:["<b>Do</b> you play football?","<b>Does</b> she <b>like</b> tea? Does varsa fiil yalın.","<b>Does</b> he <b>work</b> at night?","<b>Do</b> they live in Izmir?","<b>Does</b> your brother <b>speak</b> English?","Soru kelimesi + do + özne + fiil: <b>Where do you live?</b>"],
+ fF:["Sıklık zarfı ana fiilin <b>önüne</b>: I always drink…","to be'den <b>sonra</b>: She is never late.","Ana fiilin önüne: We sometimes go… (sometimes cümle başına da gelebilir).","Ana fiilin önüne: He often eats fish.","to be'den sonra: They are usually happy.","Ana fiilin önüne: I never watch TV…"],
+ fG:["ekmek → <b>bread</b>.","peynir → <b>cheese</b>.","yumurta → <b>egg</b> (çoğulu eggs).","su → <b>water</b>.","elma → <b>apple</b>.","tavuk → <b>chicken</b>.","balık → <b>fish</b>.","pirinç / pilav → <b>rice</b>.","süt → <b>milk</b>.","çay → <b>tea</b>."],
+ fH:["Top oyunu → <b>play</b> football.","-ing'li spor → <b>go</b> swimming.","Diğerleri → <b>do</b> yoga.","Top oyunu → <b>play</b> tennis.","-ing'li spor → <b>go</b> running.","Top oyunu → <b>play</b> basketball.","-ing'li spor → <b>go</b> cycling."],
+ fI:["read + ing → <b>reading</b>.","swim: kısa ünlü + ünsüz → son harf ikilenir: <b>swimming</b>.","cook + ing → <b>cooking</b>.","dance: sondaki e düşer → <b>dancing</b>.","play + ing → <b>playing</b>.","watch + ing → <b>watching</b>."],
+ fJ:["Metin: “At the weekend he always gets up late.” → False.","Metin: “He doesn't like coffee.” → False.","Metin: “he often plays football” → True.","Metin: “she goes running at seven every Saturday” → True.","Metin: “She doesn't eat meat.” → False.","Metin: “She loves cooking.” → True."],
+ fK:["Metin: “he's a bus driver”.","Metin: “She's a lawyer.”","Metin: “…olives and tea. He doesn't like coffee.”","Metin: “she goes running at seven”.","Metin: “She sometimes cooks fish.”"],
+ fL:["Duyduğun: “I love fish.”","Duyduğun: “I always have eggs.”","Duyduğun: “My children love rice.”","Duyduğun: “I drink tea.”","Duyduğun: “Do you like chicken? Yes, I do.”","Duyduğun: “she eats a lot of cheese”."],
+ fM:["Duyduğun: “always” (her zaman).","Duyduğun: “never” (hiçbir zaman).","Duyduğun: “sometimes” (bazen).","Duyduğun: “usually” (genellikle).","Duyduğun: “often” (sık sık; t genellikle okunmaz: “ofın”).","Duyduğun: “is never late”."],
+ fN:["Duyduğun: “She goes swimming.”","Duyduğun: “plays football every Sunday”.","Duyduğun: “she reads books every evening”.","Duyduğun: “Yes, he does.” → does yoga.","Duyduğun: “goes running in the park”.","Duyduğun: “He plays tennis.”"]
+};
+function diag6(id,i,a,n,it){
+  const out=[], exp=Array.isArray(it.a)?(Array.isArray(it.a[0])?it.a[0][0]:it.a[0]):it.a, ne=norm(exp);
+  if(id==="fA"){ if(/^do not$/.test(n)&&/does/.test(ne)) out.push("he / she / it (ya da tek kişi) ile <b>doesn't</b>.");
+    if(/^does not$/.test(n)&&/^do not$/.test(ne)) out.push("I / you / we / they ile <b>don't</b>.");
+    if(/^(is|are|am) not$/.test(n)) out.push("Geniş zamanda fiili olumsuz yapmak için am / is / are değil <b>don't / doesn't</b> kullanılır.");
+    if(n==="not") out.push("Sadece not yetmez: "+esc(exp)+"."); }
+  if(id==="fB"){ out.push(it.a==="Does"?"he / she / it (ya da tek kişi / şey) ile <b>Does</b>.":"I / you / we / they (ya da çoğul) ile <b>Do</b>."); }
+  if(id==="fC"){ if(/she do\.|she don't\./.test(a)) out.push("she / he ile <b>does / doesn't</b>: Yes, she does. / No, she doesn't.");
+    else out.push("Kısa cevapta sorudaki kişinin zamiri ve do / does kullanılır: sister → she doesn't, Can → he does, you → I do."); }
+  if(id==="fD"||id==="fE"){
+    if(/\b(doesn t|does not|does) \w+ (likes|plays|watches|eats|speaks|works|goes)\b|\bdoesn t (likes|plays|watches|eats|goes)\b|\bdoes not (likes|plays|watches)\b/.test(n)) out.push("doesn't / does'tan sonra fiil <b>yalın</b> olur, -s almaz: doesn't like, Does she like…?");
+    if(/\b(she|he|my sister) (don t|do not)\b/.test(n)) out.push("he / she ile <b>doesn't</b>.");
+    if(/\b(i|they|we) (doesn t|does not)\b/.test(n)) out.push("I / you / we / they ile <b>don't</b>.");
+    if(/^do (she|he|your brother)\b/.test(n)) out.push("he / she ile soru <b>Does</b> ile başlar.");
+    if(/^does (you|they|we)\b/.test(n)) out.push("you / they / we ile soru <b>Do</b> ile başlar.");
+    if(/^(is|are) (she|he|you|they)\b/.test(n)) out.push("Geniş zaman sorusu am / is / are ile değil <b>Do / Does</b> ile yapılır.");
+    if(/\b(is|are|am) not (like|play|eat|go|watch|drink)/.test(n)) out.push("Olumsuz için <b>don't / doesn't</b> kullanılır, am / is / are not değil.");
+    if(/^(you|she|he|they|your)\b/.test(n)&&id==="fE") out.push("Soru cümlesi <b>Do / Does</b> ile başlar.");
+    if(/^where you live|^where are you live/.test(n)) out.push("Soru kelimesinden sonra <b>do</b> gelir: Where do you live?"); }
+  if(id==="fF"){
+    if(/\b(drink|go|eat|watch) (always|never|sometimes|often|usually)\b/.test(n)) out.push("Sıklık zarfı ana fiilin <b>önüne</b> gelir: I always drink…");
+    if(/\b(never|usually|always|often) (is|are)\b/.test(n)) out.push("to be (am / is / are) ile sıklık zarfı fiilden <b>sonra</b> gelir: She is never late.");
+    if(/\bnever (don t|doesn t)\b|\b(don t|doesn t) never\b/.test(n)) out.push("never zaten olumsuzdur; don't ile birlikte kullanılmaz.");
+    if(/(always|often|usually|never)$/.test(n)) out.push("Sıklık zarfı genellikle cümlenin sonuna değil, fiilin önüne gelir."); }
+  if(id==="fH"){ if(a==="play"&&it.a==="go") out.push("-ing ile biten sporlarla <b>go</b>: go swimming, go running."); if(a==="go"&&it.a==="play") out.push("Top oyunlarıyla <b>play</b>: play football."); if(it.a==="do") out.push("yoga, karate, gymnastics gibi sporlarla <b>do</b>."); }
+  if(id==="fI"){ if(n===ne.replace(/ing$/,"")||n==="read"||n==="swim"||n==="dance") out.push("like / love / hate'ten sonra fiile <b>-ing</b> eklenir.");
+    if(n==="swiming") out.push("swim → <b>swimming</b> (m ikilenir).");
+    if(n==="danceing") out.push("dance → <b>dancing</b> (e düşer).");
+    if(/^to /.test(n)) out.push("Bu alıştırmada -ing biçimini kullan: "+esc(exp)+"."); }
+  if(id==="fG"&&/s$/.test(n)&&n.replace(/s$/,"")===ne) out.push("Tekil yazman yeterli: "+esc(exp)+".");
+  return out;
+}
+function pageGenel(){
+  return `<p class="eyebrow">6. Hafta · A1</p><h1>Free Time & Food: Boş zaman ve yemek</h1>
+  <p class="lead">Bu hafta neyi sevip neyi sevmediğini, boş zamanlarında ne yaptığını ve ne sıklıkla yaptığını anlatacaksın. Geniş zamanda olumsuz cümle ve soru kurmayı öğreneceksin.</p>
+  ${idCard()}
+  <h2>Bu haftanın hedefleri (CEFR A1)</h2><ol>
+   <li>Present Simple olumsuz: don't / doesn't</li><li>Present Simple soru ve kısa cevap: Do you…? Yes, I do.</li>
+   <li>Soru kelimeleriyle sorular: What / Where / When do you…?</li><li>Sıklık zarfları: always, usually, often, sometimes, never</li>
+   <li>like / love / hate + -ing; yiyecekler, içecekler, sporlar</li></ol>
+  <h2>Haftalık plan</h2>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>don't / doesn't, Do / Does, kısa cevaplar</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>Sıklık zarfları; yiyecek ve içecek</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Sporlar ve hobiler; okuma ve dinleme</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Konuşma ve yazma</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma görevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <h2>Hatırlatma</h2><ul>
+   <li>Bu hafta 5. haftadaki geniş zamanın devamı. -s kuralını unuttuysan önce <a href="${weekHref(5)}">5. haftaya</a> göz at.</li>
+   <li>Yanlış cevaplarının altında neden yanlış olduğunu anlatan bir açıklama çıkar.</li>
+   <li>Her bölümün sonundaki <b>Sonraki</b> düğmesiyle devam et.</li></ul>`;
+}
+function pageGrammar(){
+  return `${soundNote()}<p class="eyebrow">Dilbilgisi</p><h1>Olumsuz, soru ve sıklık zarfları</h1>
+  <h2>1. Olumsuz: don't / doesn't</h2>
+  <div class="tbl"><table><thead><tr><th>Özne</th><th>Olumsuz</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>I / you / we / they</td><td><b>don't</b> (do not) + fiil</td><td>I don't like coffee. ${spk("I don't like coffee.")}</td></tr>
+   <tr><td>he / she / it</td><td><b>doesn't</b> (does not) + fiil</td><td>She doesn't eat meat. ${spk("She doesn't eat meat.")}</td></tr></tbody></table></div>
+  <p><mark>Altın kural:</mark> -s ya does'ta ya fiildedir, ikisinde birden olmaz. <span class="v">✓ She likes</span> · <span class="v">✓ She doesn't like</span> · <span class="x">✗ She doesn't likes</span></p>
+  <h2>2. Soru ve kısa cevap</h2>
+  <div class="tbl"><table><thead><tr><th>Soru</th><th>Kısa cevap</th></tr></thead><tbody>
+   <tr><td><b>Do</b> you like tea? ${spk("Do you like tea?")}</td><td>Yes, I <b>do</b>. / No, I <b>don't</b>.</td></tr>
+   <tr><td><b>Does</b> she play tennis? ${spk("Does she play tennis?")}</td><td>Yes, she <b>does</b>. / No, she <b>doesn't</b>.</td></tr>
+   <tr><td><b>Do</b> they live here?</td><td>Yes, they <b>do</b>. / No, they <b>don't</b>.</td></tr></tbody></table></div>
+  <h3>Soru kelimeleriyle</h3>
+  <p>Soru kelimesi + <b>do / does</b> + özne + fiil: <b>What do</b> you have for breakfast? ${spk("What do you have for breakfast?")} · <b>Where does</b> she work? · <b>When do</b> you get up? · <b>How often do</b> you go swimming?</p>
+  <p><mark>Dikkat:</mark> to be cümleleri (She is a teacher) do / does almaz: <i>Is she a teacher?</i> Diğer fiillerle do / does gerekir: <i>Does she teach?</i></p>
+  <h2>3. Sıklık zarfları</h2>
+  <div class="tbl"><table><thead><tr><th>Zarf</th><th>Türkçe</th><th>Sıklık</th></tr></thead><tbody>
+   <tr><td><b>always</b></td><td>her zaman</td><td>%100</td></tr><tr><td><b>usually</b></td><td>genellikle</td><td>%80</td></tr>
+   <tr><td><b>often</b></td><td>sık sık</td><td>%60</td></tr><tr><td><b>sometimes</b></td><td>bazen</td><td>%40</td></tr>
+   <tr><td><b>never</b></td><td>hiçbir zaman</td><td>%0</td></tr></tbody></table></div>
+  <ul><li>Ana fiilin <b>önüne</b>: I <b>always</b> drink tea. He <b>never</b> eats meat.</li>
+  <li>to be'nin <b>arkasına</b>: She is <b>never</b> late. They are <b>usually</b> happy.</li>
+  <li>never zaten olumsuzdur: <span class="x">✗ I don't never…</span> → <span class="v">✓ I never…</span></li></ul>
+  <h2>4. like / love / hate + -ing</h2>
+  <p>I <b>like</b> read<b>ing</b>. She <b>loves</b> cook<b>ing</b>. He <b>hates</b> swimm<b>ing</b>. Yazım: dance → danc<b>ing</b> (e düşer), swim → swi<b>mm</b>ing (son harf ikilenir).</p>
+  <h2>5. Türk öğrencilerin sık hataları</h2><ul class="err">
+   <li><span class="x">✗ She don't like fish.</span> → <span class="v">✓ She doesn't like fish.</span></li>
+   <li><span class="x">✗ He doesn't plays football.</span> → <span class="v">✓ He doesn't play football.</span></li>
+   <li><span class="x">✗ Are you like tea?</span> → <span class="v">✓ Do you like tea?</span></li>
+   <li><span class="x">✗ I drink always tea.</span> → <span class="v">✓ I always drink tea.</span></li>
+   <li><span class="x">✗ I like swim.</span> → <span class="v">✓ I like swimming.</span></li></ul>`;
+}
+function pageGrammarEx(){ return `${idBanner()}<p class="eyebrow">Dilbilgisi alıştırmaları</p><h1>Pratik zamanı</h1><p class="lead">Kısa biçimler (doesn't) ve tam biçimler (does not) ikisi de kabul edilir.</p>${["fA","fB","fC","fD","fE","fF"].map(exerciseHTML).join("")}${openHTML("fT")}`; }
+function pageVocab(){
+  const food=[["bread","ekmek"],["cheese","peynir"],["eggs","yumurta"],["olives","zeytin"],["tomatoes","domates"],["rice","pirinç, pilav"],["chicken","tavuk"],["meat","et"],["fish","balık"],["soup","çorba"],["salad","salata"],["fruit","meyve"],["apple","elma"],["cake","pasta, kek"]];
+  const drink=[["tea","çay"],["coffee","kahve"],["water","su"],["milk","süt"],["juice","meyve suyu"],["ayran","ayran"]];
+  const sport=[["play football / tennis / basketball","futbol / tenis / basketbol oynamak"],["go swimming / running / cycling","yüzmeye / koşmaya / bisiklete gitmek"],["do yoga / karate","yoga / karate yapmak"],["read books","kitap okumak"],["listen to music","müzik dinlemek"],["play the guitar","gitar çalmak"],["go to the cinema","sinemaya gitmek"],["meet friends","arkadaşlarla buluşmak"]];
+  const row=g=>`<tr><td>${spk(g[0])}<b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`;
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Kelime</p><h1>Yiyecek, içecek, spor ve hobiler</h1>
+  <h2>1. Yiyecekler</h2><div class="tbl"><table><tbody>${food.map(row).join("")}</tbody></table></div>
+  <h2>2. İçecekler</h2><div class="tbl"><table><tbody>${drink.map(row).join("")}</tbody></table></div>
+  <p>Öğünler: <b>breakfast</b> (kahvaltı), <b>lunch</b> (öğle yemeği), <b>dinner</b> (akşam yemeği). <i>For breakfast I have eggs and cheese.</i></p>
+  <h2>3. Spor ve hobiler</h2><div class="tbl"><table><tbody>${sport.map(row).join("")}</tbody></table></div>
+  <p><mark>Kural:</mark> Top oyunları <b>play</b>, -ing'li sporlar <b>go</b>, diğerleri <b>do</b>. Müzik aleti çalmak: play <b>the</b> guitar.</p>
+  ${["fG","fH","fI"].map(exerciseHTML).join("")}`;
+}
+function pageReading(){
+  const text=["Murat is thirty-five and he's a bus driver. At the weekend he always gets up late. He usually has a big Turkish breakfast with eggs, cheese, olives and tea. He doesn't like coffee.","On Saturday afternoon he often plays football with his friends. He never watches TV at the weekend.","Leyla is twenty-eight. She's a lawyer. She doesn't get up late; she goes running at seven every Saturday. She loves cooking. She sometimes cooks fish for her family. She doesn't eat meat.","On Sunday evening she reads books or watches a film."];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>Weekend Habits</h1>
+  <p class="lead">Murat ve Leyla hafta sonlarını nasıl geçiriyor? Sıklık zarflarının altını çizerek oku.</p>
+  ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
+  <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
+  <p class="note">Yeni kelimeler: <b>habit</b> (alışkanlık), <b>late</b> (geç), <b>big</b> (büyük, bol), <b>with his friends</b> (arkadaşlarıyla), <b>or</b> (veya).</p>
+  ${["fJ","fK"].map(exerciseHTML).join("")}`;
+}
+function pageListening(){
+  return `${idBanner()}${soundNote()}<p class="eyebrow">Dinleme</p><h1>Dinle ve bul</h1>
+  <p class="lead">Her sorudaki <b>Dinle</b> butonuna bas. İstediğin kadar tekrar dinleyebilirsin.</p>
+  ${["fL","fM","fN"].map(exerciseHTML).join("")}`;
+}
+function pageProduce(){
+  const model="At the weekend I usually get up at nine. I always have a big breakfast with eggs, cheese and tea. I don't drink coffee. On Saturday I often go swimming. My brother doesn't like swimming; he plays football. On Sunday I sometimes meet my friends. I never work at the weekend.";
+  return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Boş zamanını anlat</h1>
+  <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
+  <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
+  ${openHTML("fw1")}${openHTML("fw2")}
+  <section class="card"><h3>Kontrol listesi</h3><ul><li>he / she ile doesn't, diğerleriyle don't kullandım mı?</li><li>doesn't / does'tan sonra fiili yalın bıraktım mı?</li><li>Sıklık zarflarını fiilin önüne (to be'nin arkasına) koydum mu?</li><li>like / love'dan sonra -ing kullandım mı?</li></ul></section>`;
+}
+const GROUPS={Dilbilgisi:["fA","fB","fC","fD","fE","fF"],Kelime:["fG","fH","fI"],Okuma:["fJ","fK"],Dinleme:["fL","fM","fN"]};
+return {LEVEL:"A1",TITLE:"Free Time & Food",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY,GROUPS,READ_LABEL:"12–15. sorular",diag:diag6,
+  pages:{genel:pageGenel,dilbilgisi:pageGrammar,alistirma:pageGrammarEx,kelime:pageVocab,okuma:pageReading,dinleme:pageListening,uretim:pageProduce}};
+};
 /* ======================= WEEK SELECTION ======================= */
 const LS_WEEK="hia1-week";
 const AVAILABLE=Object.keys(WEEKS).map(Number).sort((a,b)=>a-b);
