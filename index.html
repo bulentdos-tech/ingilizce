@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>English for Social Studies</title>
+<title>Hızlı İngilizce A1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -70,7 +70,7 @@ ul,ol{padding-left:1.3em;margin:8px 0}li{margin:4px 0}
 .items{list-style:none;padding:0;margin:14px 0 0;counter-reset:q}
 .items>li{counter-increment:q;padding:10px 0 10px 2.2em;position:relative;border-top:1px solid var(--line);margin:0}
 .items>li::before{content:counter(q) ".";position:absolute;left:0;top:10px;font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
-input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+input[type=text],input[type=email],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 input[type=text]{width:9.5em;max-width:100%}
 input.wide{width:100%;margin-top:6px}select{max-width:100%}
 textarea{width:100%;min-height:160px;padding:10px;line-height:1.55;resize:vertical}
@@ -119,7 +119,7 @@ details summary{cursor:pointer}
 <body>
 <header><div class="wrap">
   <div class="top">
-    <div class="brand"><small id="brandSub">Sosyal Bilgiler Öğretmenliği</small>English for Social Studies</div>
+    <div class="brand"><small id="brandSub">A1 · Sıfırdan İngilizce</small>Hızlı İngilizce</div>
     <div class="who" id="who"></div>
   </div>
   <div class="weeks" id="weeks" aria-label="Haftalar"></div>
@@ -146,9 +146,9 @@ const EX = {
   {q:"Ali →",a:"he"},{q:"Ayşe →",a:"she"},{q:"Ali and I →",a:"we"},{q:"the book →",a:"it"},
   {q:"my friends →",a:"they"},{q:"Mr Brown →",a:"he"},{q:"Gaziantep →",a:"it"},{q:"you and Can →",a:"you"}]},
  gB:{sec:"alistirma",title:"B · am, is ya da are?",hint:"Boşluğa am, is ya da are yaz.",type:"gap",items:[
-  {q:"I {} a student.",a:[["am"]]},{q:"She {} from Nizip.",a:[["is"]]},{q:"We {} in the classroom.",a:[["are"]]},
+  {q:"I {} a student.",a:[["am"]]},{q:"She {} from Bursa.",a:[["is"]]},{q:"We {} in the classroom.",a:[["are"]]},
   {q:"It {} a map.",a:[["is"]]},{q:"They {} in Gaziantep.",a:[["are"]]},{q:"You {} my friend.",a:[["are"]]},
-  {q:"He {} Turkish.",a:[["is"]]},{q:"I {} twenty.",a:[["am"]]},{q:"Zeugma {} in Gaziantep.",a:[["is"]]},{q:"Ali and Elif {} students.",a:[["are"]]}]},
+  {q:"He {} Turkish.",a:[["is"]]},{q:"I {} twenty.",a:[["am"]]},{q:"Istanbul {} a big city.",a:[["is"]]},{q:"Ali and Elif {} students.",a:[["are"]]}]},
  gC:{sec:"alistirma",title:"C · Kısa biçimleri yaz",hint:"Konuşmada kısa biçim kullanılır: I am → I'm",type:"gap",raw:true,items:[
   {q:"I am → {}",a:[["I'm","Im"]]},{q:"you are → {}",a:[["you're","youre"]]},{q:"he is → {}",a:[["he's","hes"]]},
   {q:"she is → {}",a:[["she's","shes"]]},{q:"it is → {}",a:[["it's"]]},{q:"we are → {}",a:[["we're"]]},{q:"they are → {}",a:[["they're","theyre"]]}]},
@@ -161,7 +161,7 @@ const EX = {
   {q:"They is my friends.",a:["They are my friends.","They're my friends."]}]},
  gE:{sec:"alistirma",title:"E · Kelimeleri sıraya koy",hint:"Doğru cümleyi yaz.",type:"rewrite",items:[
   {q:"name / my / is / Ali",a:["My name is Ali."]},
-  {q:"from / I / am / Nizip",a:["I am from Nizip.","I'm from Nizip."]},
+  {q:"from / I / am / Bursa",a:["I am from Bursa.","I'm from Bursa."]},
   {q:"is / she / a / teacher",a:["She is a teacher."]},
   {q:"nice / to / you / meet",a:["Nice to meet you."]},
   {q:"are / we / students",a:["We are students."]},
@@ -187,14 +187,14 @@ const EX = {
   {q:"Elif is twenty.",a:"True"},{q:"Ahmet is Elif's friend.",a:"True"},{q:"Ahmet is from Spain.",a:"False"}]},
  rJ:{sec:"okuma",title:"J · Bilgi kartını doldur",hint:"Diyalogdan bilgileri bul (tek kelime ya da sayı).",type:"gap",items:[
   {q:"Mark's country: {}",a:[["England"]]},{q:"Mark's age: {}",a:[["nineteen","19"]]},
-  {q:"Elif's city: {}",a:[["Nizip"]]},{q:"Elif's age: {}",a:[["twenty","20"]]},{q:"Ahmet's city: {}",a:[["Gaziantep"]]}]},
+  {q:"Elif's city: {}",a:[["Bursa"]]},{q:"Elif's age: {}",a:[["twenty","20"]]},{q:"Ahmet's city: {}",a:[["Gaziantep"]]}]},
  lK:{sec:"dinleme",title:"K · Adı heceliyorlar",hint:"Dinle ve hecelenen adı yaz.",type:"gap",items:[
   {au:"My name is Kerem. K, E, R, E, M.",q:"{}",a:[["Kerem"]]},
   {au:"My name is Zeynep. Z, E, Y, N, E, P.",q:"{}",a:[["Zeynep"]]},
   {au:"My surname is Brown. B, R, O, W, N.",q:"{}",a:[["Brown"]]},
   {au:"My name is Yusuf. Y, U, S, U, F.",q:"{}",a:[["Yusuf"]]},
   {au:"My surname is Smith. S, M, I, T, H.",q:"{}",a:[["Smith"]]},
-  {au:"The city is Nizip. N, I, Z, I, P.",q:"{}",a:[["Nizip"]]}]},
+  {au:"The city is Bursa. B, U, R, S, A.",q:"{}",a:[["Bursa"]]}]},
  lL:{sec:"dinleme",title:"L · Sayıları dinle",hint:"Duyduğun sayıyı rakamla yaz.",type:"gap",items:[
   {au:"seven",q:"{}",a:[["7"]]},{au:"twelve",q:"{}",a:[["12"]]},{au:"fifteen",q:"{}",a:[["15"]]},
   {au:"nineteen",q:"{}",a:[["19"]]},{au:"eleven",q:"{}",a:[["11"]]},{au:"twenty",q:"{}",a:[["20"]]},
@@ -205,18 +205,18 @@ const EX = {
   {au:"Good morning. I'm Yuki. I'm from Tokyo, in Japan.",q:"Yuki is from…",a:"Japan"},
   {au:"Hi! I'm Lucas. I'm Brazilian.",q:"Lucas is from…",a:"Brazil"},
   {au:"Hello, I'm Emma. I'm a student from London, in England.",q:"Emma is from…",a:"England"},
-  {au:"Merhaba! Sorry, hello! I'm Mehmet. I'm Turkish. I'm from Nizip.",q:"Mehmet is from…",a:"Turkey"}]}
+  {au:"Merhaba! Sorry, hello! I'm Mehmet. I'm Turkish. I'm from Antalya.",q:"Mehmet is from…",a:"Turkey"}]}
 };
 const OPEN = {
  wT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:20,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
-   list:["Ben bir öğrenciyim.","O (kız) Nizipli.","Biz sosyal bilgiler öğretmenliği öğrencileriyiz.","O (erkek) benim arkadaşım.","Onlar Gaziantep'te.","Tanıştığıma memnun oldum."]},
+   list:["Ben bir öğrenciyim.","O (kız) Bursalı.","Biz İngilizce öğrencileriyiz.","O (erkek) benim arkadaşım.","Onlar Gaziantep'te.","Tanıştığıma memnun oldum."]},
  w1:{sec:"uretim",title:"Yazma 1 · Kişisel bilgi formu",min:15,prompt:"Aşağıdaki bilgileri İngilizce yaz (her satıra bir bilgi).",
-   list:["First name: …","Surname: …","Age: …","City: …","Country: …","Nationality: …","University: …","Department: Social Studies Teaching"]},
+   list:["First name: …","Surname: …","Age: …","City: …","Country: …","Nationality: …","Job: … (öğrenciysen: Student)","Phone number: …"]},
  w2:{sec:"uretim",title:"Yazma 2 · Kendini tanıt (40–60 kelime)",min:40,max:60,prompt:"Kendini tanıtan kısa bir paragraf yaz. Örnek modeli kullanabilirsin.",
-   list:["Adın ve yaşın (My name is… I'm…)","Nerelisin (I'm from…)","Uyruğun (I'm Turkish.)","Üniversiten ve bölümün (I'm a student at… My department is…)","Bir arkadaşını tanıt (This is my friend… He/She is…)"]}
+   list:["Adın ve yaşın (My name is… I'm…)","Nerelisin (I'm from…)","Uyruğun (I'm Turkish.)","İşin ya da okulun (I'm a nurse. / I'm a student.)","Bir arkadaşını tanıt (This is my friend… He/She is…)"]}
 };
 const SPEAK = [
- {id:"s1",title:"Konuşma 1 · Kendini tanıt (30 saniye)",text:"Hello! My name is… I'm… years old. I'm from… I'm a student at Nizip Faculty of Education. Nice to meet you! Konuşmanı telefonuna kaydet ve dinle."},
+ {id:"s1",title:"Konuşma 1 · Kendini tanıt (30 saniye)",text:"Hello! My name is… I'm… years old. I'm from… I'm a student. / I'm a teacher. Nice to meet you! Konuşmanı telefonuna kaydet ve dinle."},
  {id:"s2",title:"Konuşma 2 · Tanışma rol oyunu (eşli)",text:"A: Hello! I'm… What's your name? B: Hi! My name is… A: Nice to meet you. Where are you from? B: I'm from… And you? Sonra roller değişir."},
  {id:"s3",title:"Konuşma 3 · Adını hecele",text:"Arkadaşın sorar: “How do you spell your name?” Sen adını ve soyadını harf harf İngilizce söylersin. Arkadaşın kağıda yazar ve kontrol edersiniz."},
  {id:"s4",title:"Konuşma 4 · Sayı oyunu",text:"Bir kişi 0–20 arasında bir sayı söyler, diğerleri rakamla yazar. Sonra telefon numarası dikte edin: “My number is 0 5 3 2…”"}
@@ -256,18 +256,18 @@ const TEST_WHY = ["“My mother” tek bir kişi (= she) → <b>is</b>.", "we il
 
 const WHY = {
  gA:["Ali bir erkek; erkekler için <b>he</b> kullanılır.","Ayşe bir kadın; kadınlar için <b>she</b> kullanılır.","“Ali ve ben” = biz. İçinde I olan çoğul özne her zaman <b>we</b> olur.","Kitap bir eşya; eşya, hayvan ve yerler için <b>it</b> kullanılır.","“Arkadaşlarım” çoğul ve içinde “ben” yok → <b>they</b>.","Mr erkekler için kullanılan unvandır (Bay) → <b>he</b>.","Şehir bir yerdir; yerler için <b>it</b> kullanılır. He / she yalnızca insanlar içindir.","“Sen ve Can” = siz. İngilizcede “sen” ve “siz” aynı kelimedir: <b>you</b>."],
- gB:["Özne <b>I</b> ise fiil her zaman <b>am</b> olur.","<b>she / he / it</b> ile <b>is</b> kullanılır.","<b>we / you / they</b> ile <b>are</b> kullanılır.","<b>it</b> ile <b>is</b> kullanılır.","<b>they</b> ile <b>are</b> kullanılır.","<b>you</b> tekil de olsa çoğul da olsa <b>are</b> alır.","<b>he</b> ile <b>is</b> kullanılır.","Özne <b>I</b> → <b>am</b>. Yaş söylerken de to be kullanılır: I am twenty.","Zeugma tek bir yerdir (= it) → <b>is</b>.","“and” ile bağlanan iki kişi çoğuldur (= they) → <b>are</b>."],
+ gB:["Özne <b>I</b> ise fiil her zaman <b>am</b> olur.","<b>she / he / it</b> ile <b>is</b> kullanılır.","<b>we / you / they</b> ile <b>are</b> kullanılır.","<b>it</b> ile <b>is</b> kullanılır.","<b>they</b> ile <b>are</b> kullanılır.","<b>you</b> tekil de olsa çoğul da olsa <b>are</b> alır.","<b>he</b> ile <b>is</b> kullanılır.","Özne <b>I</b> → <b>am</b>. Yaş söylerken de to be kullanılır: I am twenty.","Istanbul tek bir şehirdir (= it) → <b>is</b>.","“and” ile bağlanan iki kişi çoğuldur (= they) → <b>are</b>."],
  gC:["I am → <b>I'm</b>: “a” düşer, yerine kesme işareti gelir.","you are → <b>you're</b>: “a” düşer, yerine kesme işareti gelir.","he is → <b>he's</b>: “i” düşer, yerine kesme işareti gelir.","she is → <b>she's</b>.","it is → <b>it's</b>. Dikkat: kesmesiz “its” başka bir kelimedir (onun).","we are → <b>we're</b>. Dikkat: “were” başka bir kelimedir (geçmiş zaman).","they are → <b>they're</b>."],
  gD:["“Öğrenciyim” demek için <b>am</b> gerekir; tekil meslekten önce de <b>a</b> gelir: I am a student.","<b>he</b> ile <b>is</b> kullanılır, are değil.","Meslek söylerken tekil isimden önce <b>a / an</b> gelir: She is a teacher.","<b>we</b> ile <b>are</b> kullanılır, is değil.","“from”dan sonra <b>ülke</b> gelir (Turkey). Turkish bir uyruk / dil adıdır. Doğrusu: I am from Turkey. ya da I am Turkish.","<b>they</b> ile <b>are</b> kullanılır, is değil."],
  gE:["Sıra: özne (My name) + fiil (is) + devamı (Ali).","Sıra: özne (I) + fiil (am) + from + yer.","Sıra: özne (She) + is + a + meslek.","Bu kalıp bir ifadedir, ezberlenir: Nice to meet you. (Tanıştığıma memnun oldum.)","Sıra: özne (We) + are + çoğul isim. Çoğul isimden önce a kullanılmaz.","Soru cümlesinde soru kelimesi başa, fiil öznenin önüne gelir: What + is + your name?"],
  vF:["Öğleye kadar karşılaşınca <b>Good morning</b> denir.","Öğleden sonra (yaklaşık 12–18 arası) <b>Good afternoon</b> denir.","Akşam karşılaşınca <b>Good evening</b> denir. Good night karşılaşırken değil, ayrılırken söylenir.","İlk kez tanışınca <b>Nice to meet you</b> denir.","Ayrılırken <b>Goodbye / Bye</b> denir.","“How are you?” sorusunun cevabı: <b>I'm fine, thanks.</b>","Gece ayrılırken ya da yatmadan önce <b>Good night</b> denir."],
  vG:["Turkey → <b>Turkish</b> (-ish eki).","Germany → <b>German</b>.","England → <b>English</b> (-ish eki).","Spain → <b>Spanish</b> (-ish eki).","Japan → <b>Japanese</b> (-ese eki).","the USA → <b>American</b> (-an eki).","France → <b>French</b> (kurala uymaz, ezberlenir).","Italy → <b>Italian</b> (-ian eki).","Brazil → <b>Brazilian</b> (-ian eki).","China → <b>Chinese</b> (-ese eki)."],
  vH:["3 = <b>three</b> (th sesi: dil dişlerin arasında).","7 = <b>seven</b>.","11 = <b>eleven</b> (11 ve 12 kurala uymaz, ezberlenir).","12 = <b>twelve</b> (kurala uymaz).","13 = <b>thirteen</b>: “threeteen” değil, “thir-” + teen.","15 = <b>fifteen</b>: “fiveteen” değil, “fif-” + teen.","18 = <b>eighteen</b>: tek t ile yazılır (eight + een).","20 = <b>twenty</b>: onlar -ty ile biter."],
- rI:["Mark: “I'm from England.” → True.","Elif: “I'm from Nizip.” Ankara değil → False.","Mark: “I'm an Erasmus student.” Öğretmen değil → False.","Elif: “I'm twenty.” → True.","Elif: “This is my friend Ahmet.” → True.","Elif: “He's from Gaziantep.” İspanya değil → False."],
- rJ:["Mark: “I'm from England.”","Mark: “I'm nineteen.” (19)","Elif: “I'm from Nizip.”","Elif: “I'm twenty.” (20)","Elif: “He's from Gaziantep.”"],
- lK:["Duyduğun: “K, E, R, E, M.” İngilizcede E harfi “i” diye okunur.","Duyduğun: “Z, E, Y, N, E, P.” Y “way”, E “i” diye okunur.","Duyduğun: “B, R, O, W, N.” W harfi “dabılyu” diye okunur.","Duyduğun: “Y, U, S, U, F.” U “yu”, Y “way” diye okunur.","Duyduğun: “S, M, I, T, H.” I “ay”, H “eyç” diye okunur.","Duyduğun: “N, I, Z, I, P.” I “ay” diye okunur; i harfini “ay” duyunca i yaz."],
+ rI:["Mark: “I'm from England.” → True.","Elif: “I'm from Bursa.” Ankara değil → False.","Mark: “I'm a new student here.” Öğretmen değil → False.","Elif: “I'm twenty.” → True.","Elif: “This is my friend Ahmet.” → True.","Elif: “He's from Gaziantep.” İspanya değil → False."],
+ rJ:["Mark: “I'm from England.”","Mark: “I'm nineteen.” (19)","Elif: “I'm from Bursa.”","Elif: “I'm twenty.” (20)","Elif: “He's from Gaziantep.”"],
+ lK:["Duyduğun: “K, E, R, E, M.” İngilizcede E harfi “i” diye okunur.","Duyduğun: “Z, E, Y, N, E, P.” Y “way”, E “i” diye okunur.","Duyduğun: “B, R, O, W, N.” W harfi “dabılyu” diye okunur.","Duyduğun: “Y, U, S, U, F.” U “yu”, Y “way” diye okunur.","Duyduğun: “S, M, I, T, H.” I “ay”, H “eyç” diye okunur.","Duyduğun: “B, U, R, S, A.” U “yu”, A “ey”, R “ar” diye okunur."],
  lL:["Duyduğun: “seven” = 7.","Duyduğun: “twelve” = 12.","Duyduğun: “fifteen” = 15. -teen'de vurgu sondadır (fif<b>TEEN</b>); fifty (50) ise baştan vurgulanır (<b>FIF</b>ty).","Duyduğun: “nineteen” = 19.","Duyduğun: “eleven” = 11.","Duyduğun: “twenty” = 20.","Duyduğun: “zero, five, three, two” = 0532. Telefon numaraları rakam rakam söylenir; 0 için “zero” (ya da “oh”) denir."],
- lM:["Duyduğun: “I'm from Spain. I'm Spanish.”","Duyduğun: “I'm German. I'm from Berlin.” Berlin Almanya'nın başkentidir.","Duyduğun: “I'm from Tokyo, in Japan.”","Duyduğun: “I'm Brazilian.” Brazilian = Brezilyalı → Brazil.","Duyduğun: “I'm a student from London, in England.”","Duyduğun: “I'm Turkish. I'm from Nizip.” → Turkey."]
+ lM:["Duyduğun: “I'm from Spain. I'm Spanish.”","Duyduğun: “I'm German. I'm from Berlin.” Berlin Almanya'nın başkentidir.","Duyduğun: “I'm from Tokyo, in Japan.”","Duyduğun: “I'm Brazilian.” Brazilian = Brezilyalı → Brazil.","Duyduğun: “I'm a student from London, in England.”","Duyduğun: “I'm Turkish. I'm from Antalya.” → Turkey."]
 };
 
 function pageGenel(){
@@ -279,16 +279,17 @@ function pageGenel(){
    <li><i>to be</i> fiilinin olumlu biçimini (am / is / are) kullanmak</li><li>Selamlaşma ve tanışma ifadelerini kullanmak</li>
    <li>Ülke ve uyruk adlarını, 0–20 arası sayıları öğrenmek</li><li>Kısa bir kişisel bilgi formu doldurmak ve kendini tanıtmak</li></ol>
   <h2>Haftalık plan</h2>
-  <div class="tbl"><table><thead><tr><th>Ne zaman</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
-   <tr><td>Ders 1</td><td>Alfabe, zamirler, am / is / are</td><td class="num">1 saat</td></tr>
-   <tr><td>Ders 2</td><td>Selamlaşma, ülkeler, sayılar; okuma diyaloğu</td><td class="num">1 saat</td></tr>
-   <tr><td>Ders 3</td><td>Dinleme ve konuşma görevleri</td><td class="num">1 saat</td></tr>
-   <tr><td>Ders 4</td><td>Yazma ve öz değerlendirme</td><td class="num">1 saat</td></tr>
-   <tr><td>Bireysel çalışma</td><td>Tüm alıştırmalar, yazma ödevleri, tekrar</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>Alfabe, zamirler, am / is / are</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>Selamlaşma, ülkeler, sayılar; okuma diyaloğu</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Dinleme ve konuşma görevleri</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Yazma ve öz değerlendirme</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma ödevleri, tekrar</td><td class="num">6 saat</td></tr></tbody></table></div>
   <h2>Sistem nasıl çalışır?</h2><ul>
-   <li><b>Kontrol et</b>'e basınca sonucun hemen görünür ve öğretmenine gönderilir. Tekrar deneyebilirsin; en iyi puanın saklanır.</li>
+   <li><b>Kontrol et</b>'e basınca sonucun hemen görünür ve kaydedilir. Yanlışlarının altında neden yanlış olduğunu anlatan bir açıklama çıkar. Tekrar deneyebilirsin; en iyi puanın saklanır.</li>
    <li>Hoparlör simgeli butonlar İngilizce sesi çalar.</li>
-   <li>Çeviri ve yazma görevlerini <b>Öğretmene gönder</b> ile gönderirsin; öğretmenin geri bildirimi aynı kartta görünür.</li>
+   <li>Çeviri ve yazma görevlerini <b>Gönder</b> ile gönderirsin; değerlendirildiğinde geri bildirim aynı kartta görünür.</li>
+   <li>Her bölümün sonundaki <b>Sonraki</b> düğmesiyle bir sonraki bölüme geç.</li>
    <li>Hafta sonunda <b>Öz değerlendirme</b> bölümünü doldur.</li></ul>`;
 }
 function pageGrammar(){
@@ -301,17 +302,17 @@ function pageGrammar(){
   <div class="tbl"><table><thead><tr><th>İngilizce</th><th>Türkçe</th><th>Örnek</th></tr></thead><tbody>
    <tr><td><b>I</b> (her zaman büyük harf)</td><td>ben</td><td>I am a student.</td></tr>
    <tr><td><b>you</b></td><td>sen / siz</td><td>You are my friend.</td></tr>
-   <tr><td><b>he</b></td><td>o (erkek)</td><td>He is from Nizip.</td></tr>
+   <tr><td><b>he</b></td><td>o (erkek)</td><td>He is from Bursa.</td></tr>
    <tr><td><b>she</b></td><td>o (kadın)</td><td>She is a teacher.</td></tr>
    <tr><td><b>it</b></td><td>o (eşya, hayvan, yer)</td><td>It is a map.</td></tr>
    <tr><td><b>we</b></td><td>biz</td><td>We are students.</td></tr>
    <tr><td><b>they</b></td><td>onlar</td><td>They are in Gaziantep.</td></tr></tbody></table></div>
   <p>Türkçedeki “o”nun İngilizcede üç karşılığı vardır: erkek için <b>he</b>, kadın için <b>she</b>, eşya, hayvan ve yerler için <b>it</b>.</p>
   <h2>3. <i>to be</i> fiili: am, is, are</h2>
-  <p>Türkçede “öğrenci<b>yim</b>, Nizipli<b>sin</b>” derken kullandığımız ekler İngilizcede ayrı bir fiille söylenir: <b>am, is, are</b>.</p>
+  <p>Türkçede “öğrenci<b>yim</b>, Bursalı<b>sın</b>” derken kullandığımız ekler İngilizcede ayrı bir fiille söylenir: <b>am, is, are</b>.</p>
   <div class="tbl"><table><thead><tr><th>Zamir</th><th>Tam biçim</th><th>Kısa biçim</th><th>Örnek</th></tr></thead><tbody>
    <tr><td>I</td><td>I <b>am</b></td><td>I'm</td><td>I'm a student. (Öğrenciyim.)</td></tr>
-   <tr><td>you</td><td>you <b>are</b></td><td>you're</td><td>You're from Nizip. (Niziplisin.)</td></tr>
+   <tr><td>you</td><td>you <b>are</b></td><td>you're</td><td>You're from Bursa. (Bursalısın.)</td></tr>
    <tr><td>he / she / it</td><td>he <b>is</b></td><td>he's / she's / it's</td><td>She's Turkish. (O Türk.)</td></tr>
    <tr><td>we / you / they</td><td>we <b>are</b></td><td>we're / they're</td><td>We're in class. (Sınıftayız.)</td></tr></tbody></table></div>
   <p>Kısa biçimler konuşmada ve günlük yazıda, tam biçimler resmi yazıda kullanılır.</p>
@@ -319,7 +320,7 @@ function pageGrammar(){
   <h2>4. Tanışma kalıpları</h2>
   <div class="tbl"><table><thead><tr><th>Soru</th><th>Cevap</th></tr></thead><tbody>
    <tr><td>What's your name? ${spk("What's your name?")}</td><td>My name is Elif. / I'm Elif.</td></tr>
-   <tr><td>Where are you from? ${spk("Where are you from?")}</td><td>I'm from Nizip. / I'm from Turkey.</td></tr>
+   <tr><td>Where are you from? ${spk("Where are you from?")}</td><td>I'm from Bursa. / I'm from Turkey.</td></tr>
    <tr><td>How old are you? ${spk("How old are you?")}</td><td>I'm twenty. (I'm twenty years old.)</td></tr>
    <tr><td>How are you? ${spk("How are you?")}</td><td>I'm fine, thanks. And you?</td></tr></tbody></table></div>
   <h2>5. Türk öğrencilerin sık hataları</h2><ul class="err">
@@ -347,12 +348,12 @@ function pageVocab(){
   ${["vF","vG","vH"].map(exerciseHTML).join("")}`;
 }
 function pageReading(){
-  const lines=[["Elif","Hello! I'm Elif. What's your name?"],["Mark","Hi, Elif. My name is Mark. Nice to meet you."],["Elif","Nice to meet you, too. Where are you from, Mark?"],["Mark","I'm from England. I'm an Erasmus student here. And you?"],["Elif","I'm from Nizip. It's a small city in Gaziantep. I'm a student at Nizip Faculty of Education."],["Mark","Great! How old are you?"],["Elif","I'm twenty. And you?"],["Mark","I'm nineteen."],["Elif","Oh, look! This is my friend Ahmet. He's from Gaziantep. He's a student, too."],["Ahmet","Hi, Mark! Welcome to Nizip!"],["Mark","Thank you! Goodbye for now. See you in class!"]];
-  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>First Day at University</h1>
-  <p class="lead">Erasmus öğrencisi Mark, Nizip Eğitim Fakültesi'ndeki ilk gününde Elif ve Ahmet'le tanışıyor. Diyaloğu önce oku, sonra dinleyerek tekrar oku.</p>
+  const lines=[["Elif","Hello! I'm Elif. What's your name?"],["Mark","Hi, Elif. My name is Mark. Nice to meet you."],["Elif","Nice to meet you, too. Where are you from, Mark?"],["Mark","I'm from England. I'm a new student here. And you?"],["Elif","I'm from Bursa. It's a big city in Turkey. I'm a student here, too."],["Mark","Great! How old are you?"],["Elif","I'm twenty. And you?"],["Mark","I'm nineteen."],["Elif","Oh, look! This is my friend Ahmet. He's from Gaziantep. He's a student, too."],["Ahmet","Hi, Mark! Welcome to Turkey!"],["Mark","Thank you! Goodbye for now. See you in class!"]];
+  return `${idBanner()}<p class="eyebrow">Okuma</p><h1>First Day at the Language Course</h1>
+  <p class="lead">İngiltereli Mark, bir İngilizce kursundaki ilk gününde Elif ve Ahmet'le tanışıyor. Diyaloğu önce oku, sonra dinleyerek tekrar oku.</p>
   ${canSpeak()?`<div class="row">${spk(lines.map(l=>l[1]).join(" "),"Diyaloğun tamamını dinle")}</div>`:""}
   <section class="card dialog">${lines.map(l=>`<p>${spk(l[1])}<b>${l[0]}:</b> ${esc(l[1])}</p>`).join("")}</section>
-  <p class="note">Yeni kelimeler: <b>Erasmus student</b> (değişim öğrencisi), <b>small</b> (küçük), <b>too</b> (de/da), <b>welcome to…</b> (…'e hoş geldin), <b>see you in class</b> (derste görüşürüz).</p>
+  <p class="note">Yeni kelimeler: <b>new</b> (yeni), <b>big</b> (büyük), <b>here</b> (burada), <b>too</b> (de/da), <b>welcome to…</b> (…'e hoş geldin), <b>see you in class</b> (derste görüşürüz).</p>
   ${["rI","rJ"].map(exerciseHTML).join("")}`;
 }
 function pageListening(){
@@ -362,7 +363,7 @@ function pageListening(){
   <p class="note">Ek dinleme: <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish</a>.</p>`;
 }
 function pageProduce(){
-  const model="Hello! My name is Elif Yılmaz. I'm twenty years old. I'm from Nizip, in Gaziantep. I'm Turkish. I'm a student at Nizip Faculty of Education. My department is Social Studies Teaching. This is my friend Ahmet. He's from Gaziantep. He's a student, too. Nice to meet you!";
+  const model="Hello! My name is Elif Yılmaz. I'm twenty years old. I'm from Bursa, in Turkey. I'm Turkish. I'm a student. This is my friend Ahmet. He's from Gaziantep. He's a student, too. Nice to meet you!";
   return `${idBanner()}<p class="eyebrow">Konuşma ve yazma</p><h1>Kendini tanıt</h1>
   <h2>Model metin</h2><section class="card">${spk(model,"Dinle")}<p>${esc(model)}</p></section>
   <section class="card"><h3>Konuşma görevleri</h3>${SPEAK.map(s=>`<div class="check"><input type="checkbox" id="chk-${s.id}" data-done="${s.id}" ${me.done[s.id]?"checked":""}><label for="chk-${s.id}"><b>${esc(s.title)}</b><br><span class="note">${esc(s.text)}</span></label></div>`).join("")}</section>
@@ -382,7 +383,7 @@ const EX = {
   {q:"I have a sister. ___ name is Ayşe. (benim kız kardeşimin adı)",a:"my"},
   {q:"This is Mehmet. ___ father is a farmer.",a:"his"},
   {q:"This is Elif. ___ mother is a nurse.",a:"her"},
-  {q:"We are from Nizip. ___ city is small.",a:"our"},
+  {q:"We are from Bursa. ___ city is big.",a:"our"},
   {q:"Ali and Can are brothers. ___ grandmother is seventy.",a:"their"},
   {q:"Excuse me, what's ___ name? (karşındaki kişiye soruyorsun)",a:"your"},
   {q:"Look at the map. ___ colours are nice. (haritanın renkleri)",a:"its"},
@@ -392,7 +393,7 @@ const EX = {
   {q:"She {} a doctor. She's a nurse.",a:[["isn't","is not"]]},
   {q:"My parents {} from Ankara.",a:[["aren't","are not"]]},
   {q:"He {} my brother. He's my cousin.",a:[["isn't","is not"]]},
-  {q:"We {} in Gaziantep. We're in Nizip.",a:[["aren't","are not"]]},
+  {q:"We {} in Ankara. We're in Bursa.",a:[["aren't","are not"]]},
   {q:"It {} a big city.",a:[["isn't","is not"]]},
   {q:"You {} late. Come in!",a:[["aren't","are not"]]},
   {q:"My grandfather {} a farmer. He's retired.",a:[["isn't","is not"]]}]},
@@ -400,7 +401,7 @@ const EX = {
   {q:"She is a nurse.",a:["Is she a nurse?"]},
   {q:"You are a student.",a:["Are you a student?"]},
   {q:"Your father is a teacher.",a:["Is your father a teacher?"]},
-  {q:"They are from Nizip.",a:["Are they from Nizip?"]},
+  {q:"They are from Antalya.",a:["Are they from Antalya?"]},
   {q:"He is your uncle.",a:["Is he your uncle?"]},
   {q:"Ali and Elif are cousins.",a:["Are Ali and Elif cousins?"]}]},
  bD:{sec:"alistirma",title:"D · Kısa cevap",hint:"Soruya uygun kısa cevabı seç. Parantezdeki bilgiye dikkat et.",type:"select",
@@ -424,7 +425,7 @@ const EX = {
   {q:"I not a teacher.",a:["I am not a teacher.","I'm not a teacher."]},
   {q:"Is she nurse?",a:["Is she a nurse?"]},
   {q:"My mother name is Fatma.",a:["My mother's name is Fatma."]},
-  {q:"They isn't from Nizip.",a:["They aren't from Nizip.","They are not from Nizip.","They're not from Nizip."]}]},
+  {q:"They isn't from Antalya.",a:["They aren't from Antalya.","They are not from Antalya.","They're not from Antalya."]}]},
  bG:{sec:"kelime",title:"G · Aile kelimeleri",hint:"Eşini ya da tanımını yaz.",type:"gap",items:[
   {q:"mother ↔ {}",a:[["father"]]},{q:"brother ↔ {}",a:[["sister"]]},{q:"son ↔ {}",a:[["daughter"]]},
   {q:"husband ↔ {}",a:[["wife"]]},{q:"grandmother ↔ {}",a:[["grandfather"]]},{q:"uncle ↔ {}",a:[["aunt"]]},
@@ -433,12 +434,12 @@ const EX = {
  bH:{sec:"kelime",title:"H · Hangi meslek?",hint:"Tanıma uygun mesleği seç.",type:"select",opts:JOBS,items:[
   {q:"Hastanede hastalara bakar, doktora yardım eder.",a:"nurse"},
   {q:"Okulda ders verir.",a:"teacher"},
-  {q:"Tarlada çalışır; Nizip'te fıstık yetiştirir.",a:"farmer"},
+  {q:"Tarlada çalışır; buğday ve sebze yetiştirir.",a:"farmer"},
   {q:"Mahkemede insanları savunur.",a:"lawyer"},
   {q:"Köprü, yol ve bina tasarlar.",a:"engineer"},
   {q:"Hastaları muayene eder, ilaç yazar.",a:"doctor"},
   {q:"Sokakta güvenliği sağlar, trafiği kontrol eder.",a:"police officer"},
-  {q:"Sosyal bilgiler öğretmenliği öğrencisi mezun olunca ne olur? A…",a:"teacher"}]},
+  {q:"Bir okulda İngilizce dersi verir. An English…",a:"teacher"}]},
  bI:{sec:"kelime",title:"I · Sayıları yazıyla yaz (20–100)",hint:"Rakamı İngilizce kelimeyle yaz. 21–99 arası tire ile yazılır: twenty-one.",type:"gap",items:[
   {q:"30 → {}",a:[["thirty"]]},{q:"40 → {}",a:[["forty"]]},{q:"45 → {}",a:[["forty-five"]]},{q:"50 → {}",a:[["fifty"]]},
   {q:"68 → {}",a:[["sixty-eight"]]},{q:"72 → {}",a:[["seventy-two"]]},{q:"90 → {}",a:[["ninety"]]},{q:"100 → {}",a:[["a hundred","one hundred","hundred"]]}]},
@@ -446,7 +447,7 @@ const EX = {
   {q:"Zeynep is a student.",a:"True"},{q:"Zeynep's father is a teacher.",a:"False"},{q:"Her mother is a nurse.",a:"True"},
   {q:"Emre is Zeynep's cousin.",a:"False"},{q:"Selin is Emre's wife.",a:"True"},{q:"Zeynep's grandparents are retired.",a:"True"}]},
  bK:{sec:"okuma",title:"K · Aile kartını doldur",hint:"Metinden bilgileri bul (tek kelime ya da sayı).",type:"gap",items:[
-  {q:"Zeynep's father's job: {}",a:[["farmer","a farmer","pistachio farmer","a pistachio farmer"]]},
+  {q:"Zeynep's father's job: {}",a:[["farmer","a farmer","olive farmer","an olive farmer"]]},
   {q:"Zeynep's mother's age: {}",a:[["48","forty-eight"]]},
   {q:"Emre's job: {}",a:[["engineer","an engineer"]]},
   {q:"Selin's job: {}",a:[["teacher","a teacher"]]},
@@ -465,24 +466,24 @@ const EX = {
  bN:{sec:"dinleme",title:"N · Kim ne iş yapıyor?",hint:"Dinle ve mesleği seç.",type:"select",opts:JOBS,items:[
   {au:"Hi, I'm Tom. I'm a doctor. I'm at the hospital every day.",q:"Tom is a…",a:"doctor"},
   {au:"My sister isn't a teacher. She's a lawyer.",q:"The sister is a…",a:"lawyer"},
-  {au:"This is my uncle Hasan. He's a farmer in Nizip.",q:"Hasan is a…",a:"farmer"},
+  {au:"This is my uncle Hasan. He's a farmer in Konya.",q:"Hasan is a…",a:"farmer"},
   {au:"Is your mother a nurse? Yes, she is.",q:"The mother is a…",a:"nurse"},
   {au:"My cousin Ayşe is an engineer in Gaziantep.",q:"Ayşe is an…",a:"engineer"},
   {au:"Is he a doctor? No, he isn't. He's a police officer.",q:"He is a…",a:"police officer"}]}
 };
 const OPEN = {
  bT:{sec:"alistirma",title:"Çeviri · Türkçeden İngilizceye",min:25,prompt:"Altı cümleyi numaralayarak İngilizceye çevir.",
-   list:["Ben öğretmen değilim; öğrenciyim.","Annen hemşire mi? — Evet, öyle. (Yes, she is.)","Onun (erkek) adı Mehmet.","Ali'nin kız kardeşi doktor.","Onlar Nizipli değil.","Babam çiftçi değil; o bir mühendis."]},
+   list:["Ben öğretmen değilim; öğrenciyim.","Annen hemşire mi? — Evet, öyle. (Yes, she is.)","Onun (erkek) adı Mehmet.","Ali'nin kız kardeşi doktor.","Onlar Antalyalı değil.","Babam çiftçi değil; o bir mühendis."]},
  bw1:{sec:"uretim",title:"Yazma 1 · Ailemi tanıtıyorum (en az 6 cümle)",min:35,prompt:"Aileni tanıtan en az 6 cümle yaz. Her kişi için adını, yaşını ve mesleğini söyle.",
    list:["My father's name is… He's … years old.","He's a… / He isn't a…","My mother's name is… She's a…","I have a brother / sister. His / Her name is…","My grandparents are… They're retired.","Bir olumsuz cümle kullan (isn't / aren't)."]},
  bw2:{sec:"uretim",title:"Yazma 2 · Arkadaşımın ailesi (soru–cevap)",min:30,prompt:"Bir arkadaşına ailesi hakkında 5 soru sor ve cevaplarını yaz (soru + kısa cevap + bilgi).",
-   list:["Örnek: Is your father a teacher? — No, he isn't. He's an engineer.","Are your grandparents from Nizip? — Yes, they are.","What's your mother's name? — Her name is…","How old is your brother? — He's…","Soruların en az ikisi Is / Are ile başlasın."]}
+   list:["Örnek: Is your father a teacher? — No, he isn't. He's an engineer.","Are your grandparents from Ankara? — Yes, they are.","What's your mother's name? — Her name is…","How old is your brother? — He's…","Soruların en az ikisi Is / Are ile başlasın."]}
 };
 const SPEAK = [
  {id:"bs1",title:"Konuşma 1 · Aile fotoğrafını anlat (45 saniye)",text:"Telefonundan bir aile fotoğrafı seç ve anlat: “This is my family. This is my father. His name is… He's… He's a… This is my mother. Her name is…” Kendini kaydet ve dinle."},
  {id:"bs2",title:"Konuşma 2 · Who's this? (eşli)",text:"Arkadaşına fotoğrafı göster. O sorar: “Who's this?” Sen cevap verirsin: “This is my aunt. Her name is…” Sonra o sorar: “Is she a teacher?” Sen: “No, she isn't. She's a…” Roller değişir."},
  {id:"bs3",title:"Konuşma 3 · Meslek tahmin oyunu",text:"Bir kişi aklından bir meslek tutar. Diğerleri sadece Is / Are sorularıyla tahmin eder: “Is he a farmer?” – “No, he isn't.” – “Is he a doctor?” – “Yes, he is!”"},
- {id:"bs4",title:"Konuşma 4 · Sayı tombalası (20–100)",text:"Herkes 20–100 arası 6 sayı yazar. Öğretmen ya da bir arkadaş İngilizce sayıları okur (forty-five, seventy-two…). Altı sayısını ilk işaretleyen “Bingo!” der ve sayılarını İngilizce okur."}
+ {id:"bs4",title:"Konuşma 4 · Sayı tombalası (20–100)",text:"Herkes 20–100 arası 6 sayı yazar. Bir arkadaşın ya da ailenden biri İngilizce sayıları okur (forty-five, seventy-two…). Altı sayısını ilk işaretleyen “Bingo!” der ve sayılarını İngilizce okur."}
 ];
 const CANDO = [
  {id:"bc1",t:"Aile üyelerimi İngilizce adlandırabilirim (mother, uncle, cousin…)."},
@@ -492,7 +493,7 @@ const CANDO = [
  {id:"bc5",t:"my, your, his, her, our, their ve 's'yi doğru kullanabilirim."},
  {id:"bc6",t:"20–100 arası sayıları anlayıp söyleyebilirim."}
 ];
-const TEST_READING = "Hello! I'm Mehmet. I'm twenty-one and I'm from Nizip. My father's name is Ahmet. He's fifty-five. He isn't a farmer; he's a police officer. My mother is a teacher. Her name is Ayten. I have one sister. Her name is Esra. She's a doctor in Ankara. My parents' house is near the Euphrates River.";
+const TEST_READING = "Hello! I'm Mehmet. I'm twenty-one and I'm from Bursa. My father's name is Ahmet. He's fifty-five. He isn't a farmer; he's a police officer. My mother is a teacher. Her name is Ayten. I have one sister. Her name is Esra. She's a doctor in Ankara. My parents' house is near the sea.";
 const TEST = [
  {sk:"Dilbilgisi",q:"My brother ___ a teacher. He's a lawyer.",opts:["isn't","aren't","not"],a:"isn't"},
  {sk:"Dilbilgisi",q:"___ your parents from Gaziantep?",opts:["Is","Are","Am"],a:"Are"},
@@ -540,18 +541,18 @@ const TEST_WHY = [
 const WHY = {
  bA:["Konuşan kişi “I” → kendi kız kardeşi: <b>my</b>.","Mehmet erkek → onun (erkek) babası: <b>his</b>.","Elif kadın → onun (kadın) annesi: <b>her</b>.","we (biz) → bizim: <b>our</b>.","Ali and Can = they → onların: <b>their</b>.","Karşındaki kişi you → senin: <b>your</b>.","Harita bir eşya (it) → onun: <b>its</b>. Kesme işareti yok; it's = it is.","Mr Brown erkek → onun (erkek) karısı: <b>his</b> wife."],
  bB:["I ile olumsuz: <b>am not</b> (kısası I'm not). “amn't” diye bir biçim yoktur.","she ile olumsuz: <b>isn't</b> (is not).","My parents = they → <b>aren't</b> (are not).","he ile olumsuz: <b>isn't</b>.","we ile olumsuz: <b>aren't</b>.","it ile olumsuz: <b>isn't</b>.","you ile olumsuz: <b>aren't</b>.","My grandfather = he → <b>isn't</b>."],
- bC:["Soru yaparken <b>is</b> öznenin önüne geçer: Is she a nurse?","<b>Are</b> öznenin önüne geçer: Are you a student?","Özne “your father” iki kelime ama tek kişi; <b>Is</b> onun önüne geçer: Is your father a teacher?","Are they from Nizip? Cümlenin geri kalanı değişmez.","Is he your uncle? Fiil başa, özne ikinci sıraya.","Özne “Ali and Elif” (= they) bütün halde kalır; <b>Are</b> en başa gelir."],
+ bC:["Soru yaparken <b>is</b> öznenin önüne geçer: Is she a nurse?","<b>Are</b> öznenin önüne geçer: Are you a student?","Özne “your father” iki kelime ama tek kişi; <b>Is</b> onun önüne geçer: Is your father a teacher?","Are they from Antalya? Cümlenin geri kalanı değişmez.","Is he your uncle? Fiil başa, özne ikinci sıraya.","Özne “Ali and Elif” (= they) bütün halde kalır; <b>Are</b> en başa gelir."],
  bD:["Are you…? sorusuna “ben” olarak cevap verilir: <b>Yes, I am.</b> Olumlu kısa cevapta kısaltma yok: “Yes, I'm.” yanlış.","Mother = she; hayır → <b>No, she isn't.</b>","Ahmet = he; evet → <b>Yes, he is.</b>","Grandparents = they; evet → <b>Yes, they are.</b>","Are you…? hayır → <b>No, I'm not.</b>","Father = he; hayır → <b>No, he isn't.</b>"],
  bE:["Sahip olan (Ali) + 's + sahip olunan (mother): <b>Ali's mother</b>.","my father + 's + car: <b>my father's car</b>.","the teacher + 's + name: <b>the teacher's name</b>.","Elif + 's + brother: <b>Elif's brother</b>.","parents zaten -s ile biten çoğul bir kelime; sadece kesme işareti eklenir: <b>my parents' house</b>.","my uncle + 's + son: <b>my uncle's son</b>."],
  bF:["“Onun (erkek) adı” → <b>His</b> name. He zamirdir (o), his iyelik sıfatıdır (onun).","Zeynep kadın → <b>Her</b> name. His sadece erkekler için.","Olumsuzda to be fiili gerekir: I <b>am not</b> (I'm not).","Meslekten önce <b>a / an</b> gerekir: Is she <b>a</b> nurse?","“Annemin adı” → my mother<b>'s</b> name. 's unutulmamalı.","they ile <b>aren't</b> kullanılır, isn't değil."],
  bG:["mother (anne) ↔ <b>father</b> (baba).","brother (erkek kardeş) ↔ <b>sister</b> (kız kardeş).","son (oğul) ↔ <b>daughter</b> (kız evlat).","husband (koca, eş) ↔ <b>wife</b> (karı, eş).","grandmother ↔ <b>grandfather</b>.","uncle (amca / dayı) ↔ <b>aunt</b> (hala / teyze).","Annenin ya da babanın annesi → <b>grandmother</b>.","Amca, dayı, hala ya da teyze çocuğu → <b>cousin</b> (kız ya da erkek fark etmez).","Hala da teyze de İngilizcede <b>aunt</b>.","Dayı da amca da İngilizcede <b>uncle</b>."],
- bH:["Hemşire = <b>nurse</b>.","Öğretmen = <b>teacher</b>.","Çiftçi = <b>farmer</b>.","Avukat = <b>lawyer</b>.","Mühendis = <b>engineer</b>. Ünlüyle başladığı için <b>an</b> engineer.","Doktor = <b>doctor</b>.","Polis memuru = <b>police officer</b> (iki kelime).","Sosyal bilgiler öğretmeni = a social studies <b>teacher</b>."],
+ bH:["Hemşire = <b>nurse</b>.","Öğretmen = <b>teacher</b>.","Çiftçi = <b>farmer</b>.","Avukat = <b>lawyer</b>.","Mühendis = <b>engineer</b>. Ünlüyle başladığı için <b>an</b> engineer.","Doktor = <b>doctor</b>.","Polis memuru = <b>police officer</b> (iki kelime).","İngilizce öğretmeni = an English <b>teacher</b>."],
  bI:["30 = <b>thirty</b> (thir- + ty).","40 = <b>forty</b>: four'daki u düşer. fourty yanlış.","45 = <b>forty-five</b>: onlar + tire + birler.","50 = <b>fifty</b>: five değil fif- + ty.","68 = <b>sixty-eight</b>.","72 = <b>seventy-two</b>.","90 = <b>ninety</b>: nine'daki e kalır.","100 = <b>a hundred</b> ya da one hundred."],
- bJ:["Metin: “I'm a student at Nizip Faculty of Education.” → True.","Metin: “He isn't a teacher; he's a farmer.” → False.","Metin: “She's a nurse at Nizip State Hospital.” → True.","Metin: “My brother Emre…” Emre kuzeni değil, ağabeyi → False.","Metin: “His wife's name is Selin.” His = Emre'nin → True.","Metin: “They're retired.” → True."],
- bK:["Metin: “he's a pistachio farmer.”","Metin: “My mother… She's forty-eight.” = 48.","Metin: “He's an engineer in Gaziantep.”","Metin: “His wife's name is Selin. She's a teacher.”","Metin: “Their daughter… She's two.” = 2."],
+ bJ:["Metin: “I'm a university student.” → True.","Metin: “He isn't a teacher; he's a farmer.” → False.","Metin: “She's a nurse at a big hospital.” → True.","Metin: “My brother Emre…” Emre kuzeni değil, ağabeyi → False.","Metin: “His wife's name is Selin.” His = Emre'nin → True.","Metin: “They're retired.” → True."],
+ bK:["Metin: “he's an olive farmer.”","Metin: “My mother… She's forty-eight.” = 48.","Metin: “He's an engineer in Gaziantep.”","Metin: “His wife's name is Selin. She's a teacher.”","Metin: “Their daughter… She's two.” = 2."],
  bL:["Duyduğun: “Can's father is Murat. M, U, R, A, T.”","Duyduğun: “His mother is Leyla. L, E, Y, L, A.” E harfi “i”, Y “way” diye okunur.","Duyduğun: “Can's sister is Deniz. D, E, N, I, Z.” I harfi “ay”, Z “zed” diye okunur.","Duyduğun: “His grandfather is Osman.”","Duyduğun: “His aunt is Oya. She's his father's sister.”","Duyduğun: “Oya's son is Burak. He's Can's cousin.”"],
  bM:["Duyduğun: “thirty” = 30. 13 = thirteen (vurgu sonda: thir<b>TEEN</b>), 30 = <b>THIR</b>ty (vurgu başta).","Duyduğun: “forty-five” = 45.","Duyduğun: “sixty-two” = 62.","Duyduğun: “seventy” = 70. -ty → onlar; seventeen = 17.","Duyduğun: “eighty-eight” = 88.","Duyduğun: “a hundred” = 100.","Duyduğun: “ninety-one” = 91."],
- bN:["Duyduğun: “I'm a doctor.”","Duyduğun: “She isn't a teacher. She's a lawyer.” Olumsuz cümle mesleği değil, olmadığı şeyi söyler.","Duyduğun: “He's a farmer in Nizip.”","Duyduğun: “Is your mother a nurse? Yes, she is.”","Duyduğun: “My cousin Ayşe is an engineer.”","Duyduğun: “No, he isn't. He's a police officer.”"]
+ bN:["Duyduğun: “I'm a doctor.”","Duyduğun: “She isn't a teacher. She's a lawyer.” Olumsuz cümle mesleği değil, olmadığı şeyi söyler.","Duyduğun: “He's a farmer in Konya.”","Duyduğun: “Is your mother a nurse? Yes, she is.”","Duyduğun: “My cousin Ayşe is an engineer.”","Duyduğun: “No, he isn't. He's a police officer.”"]
 };
 /* mistake-specific feedback for week 2 */
 function diag2(id,i,a,n,it){
@@ -601,12 +602,12 @@ function pageGenel(){
    <li>İyelik sıfatları: my, your, his, her, its, our, their</li><li>İyelik 's: Ali's mother, my parents' house</li>
    <li>Aile ve meslek kelimeleri, 20–100 arası sayılar</li><li>Aileni 6 cümlede tanıtmak ve bir aile fotoğrafını anlatmak</li></ol>
   <h2>Haftalık plan</h2>
-  <div class="tbl"><table><thead><tr><th>Ne zaman</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
-   <tr><td>Ders 1</td><td>Olumsuz ve soru, kısa cevaplar</td><td class="num">1 saat</td></tr>
-   <tr><td>Ders 2</td><td>İyelik sıfatları ve 's; aile kelimeleri</td><td class="num">1 saat</td></tr>
-   <tr><td>Ders 3</td><td>Okuma, dinleme (aile ağacı), meslekler, sayılar</td><td class="num">1 saat</td></tr>
-   <tr><td>Ders 4</td><td>Konuşma (aile fotoğrafı) ve yazma</td><td class="num">1 saat</td></tr>
-   <tr><td>Bireysel çalışma</td><td>Tüm alıştırmalar, yazma ödevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Gün</th><th>Ne yapacaksın</th><th class="num">Süre</th></tr></thead><tbody>
+   <tr><td>1. gün</td><td>Olumsuz ve soru, kısa cevaplar</td><td class="num">1 saat</td></tr>
+   <tr><td>2. gün</td><td>İyelik sıfatları ve 's; aile kelimeleri</td><td class="num">1 saat</td></tr>
+   <tr><td>3. gün</td><td>Okuma, dinleme (aile ağacı), meslekler, sayılar</td><td class="num">1 saat</td></tr>
+   <tr><td>4. gün</td><td>Konuşma (aile fotoğrafı) ve yazma</td><td class="num">1 saat</td></tr>
+   <tr><td>5. gün ve tekrar</td><td>Tüm alıştırmalar, yazma ödevleri, başarı testi</td><td class="num">6 saat</td></tr></tbody></table></div>
   <h2>Hatırlatma</h2><ul>
    <li>1. haftayı bitirmediysen önce onu tamamla: üstteki <b>Hafta</b> düğmelerinden <a href="${weekHref(1)}">1. hafta</a>ya dönebilirsin.</li>
    <li>Yanlış cevaplarının altında neden yanlış olduğunu anlatan bir açıklama çıkar. Okuyup tekrar dene.</li>
@@ -637,7 +638,7 @@ function pageGrammar(){
    <tr><td>you</td><td><b>your</b></td><td>senin / sizin</td><td>your mother</td></tr>
    <tr><td>he</td><td><b>his</b></td><td>onun (erkek)</td><td>Ali and <b>his</b> sister</td></tr>
    <tr><td>she</td><td><b>her</b></td><td>onun (kadın)</td><td>Elif and <b>her</b> brother</td></tr>
-   <tr><td>it</td><td><b>its</b></td><td>onun (eşya, yer)</td><td>Nizip and its history</td></tr>
+   <tr><td>it</td><td><b>its</b></td><td>onun (eşya, yer)</td><td>Istanbul and its history</td></tr>
    <tr><td>we</td><td><b>our</b></td><td>bizim</td><td>our family</td></tr>
    <tr><td>they</td><td><b>their</b></td><td>onların</td><td>their house</td></tr></tbody></table></div>
   <p>Türkçede “onun” tek kelimedir ama İngilizcede sahip olan kişiye göre değişir: erkekse <b>his</b>, kadınsa <b>her</b>. <i>Elif and his brother</i> yanlıştır; Elif kadın olduğu için <b>her</b> brother.</p>
@@ -670,12 +671,12 @@ function pageVocab(){
   ${["bG","bH","bI"].map(exerciseHTML).join("")}`;
 }
 function pageReading(){
-  const text=["Hello! My name is Zeynep Kaya. I'm nineteen and I'm a student at Nizip Faculty of Education. This is my family.","My father's name is Hasan. He's fifty-two. He isn't a teacher; he's a pistachio farmer. Our pistachio trees are near Nizip.","My mother's name is Fatma. She's forty-eight. She's a nurse at Nizip State Hospital.","My brother Emre is twenty-four. He's an engineer in Gaziantep. He's married. His wife's name is Selin. She's a teacher. Their daughter is Ela. She's two.","My grandparents are seventy and seventy-five. They're retired. Their house is near the Euphrates River. We're a big, happy family!"];
+  const text=["Hello! My name is Zeynep Kaya. I'm nineteen and I'm a university student. This is my family.","My father's name is Hasan. He's fifty-two. He isn't a teacher; he's an olive farmer. Our olive trees are near the sea.","My mother's name is Fatma. She's forty-eight. She's a nurse at a big hospital.","My brother Emre is twenty-four. He's an engineer in Gaziantep. He's married. His wife's name is Selin. She's a teacher. Their daughter is Ela. She's two.","My grandparents are seventy and seventy-five. They're retired. Their house is in a small village. We're a big, happy family!"];
   return `${idBanner()}<p class="eyebrow">Okuma</p><h1>Zeynep's Family</h1>
-  <p class="lead">Nizip Eğitim Fakültesi öğrencisi Zeynep ailesini tanıtıyor. Metni önce oku, sonra dinleyerek tekrar oku. Aile ağacını kağıda çizmek anlamana yardım eder.</p>
+  <p class="lead">Üniversite öğrencisi Zeynep ailesini tanıtıyor. Metni önce oku, sonra dinleyerek tekrar oku. Aile ağacını kağıda çizmek anlamana yardım eder.</p>
   ${canSpeak()?`<div class="row">${spk(text.join(" "),"Metnin tamamını dinle")}</div>`:""}
   <section class="card">${text.map(t=>`<p>${spk(t)}${esc(t)}</p>`).join("")}</section>
-  <p class="note">Yeni kelimeler: <b>pistachio</b> (fıstık), <b>tree</b> (ağaç), <b>near</b> (yakınında), <b>married</b> (evli), <b>retired</b> (emekli), <b>the Euphrates River</b> (Fırat Nehri), <b>big</b> (büyük), <b>happy</b> (mutlu).</p>
+  <p class="note">Yeni kelimeler: <b>olive</b> (zeytin), <b>tree</b> (ağaç), <b>near</b> (yakınında), <b>the sea</b> (deniz), <b>married</b> (evli), <b>retired</b> (emekli), <b>village</b> (köy), <b>big</b> (büyük), <b>happy</b> (mutlu).</p>
   ${["bJ","bK"].map(exerciseHTML).join("")}`;
 }
 function pageListening(){
@@ -698,7 +699,7 @@ return {LEVEL:"A1",TITLE:"My Family",EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_
 };
 
 /* ======================= WEEK SELECTION ======================= */
-const LS_WEEK="sbe-week", LS_NAME="sbe-last-name";
+const LS_WEEK="hia1-week";
 const AVAILABLE=Object.keys(WEEKS).map(Number).sort((a,b)=>a-b);
 const WEEK=(function(){ let q=+(new URLSearchParams(location.search).get("hafta")||0);
   if(!AVAILABLE.includes(q)){ try{ q=+(localStorage.getItem(LS_WEEK)||0); }catch(e){ q=0; } }
@@ -710,7 +711,7 @@ const {EX,OPEN,SPEAK,CANDO,TEST,TEST_READING,TEST_WHY,WHY}=W;
 function weekHref(n){ return "?hafta="+n+"#genel"; }
 
 /* ======================= STATE (saved in this browser) ======================= */
-const LS_LAST="sbe-last-student", LS_QUEUE="sbe-queue";
+const LS_LAST="hia1-last-email", LS_QUEUE="hia1-queue";
 let me = blank();
 let feedback = {};          // from the teacher's sheet
 let syncState = "";         // "", "ok", "fail", "local"
@@ -720,13 +721,14 @@ const esc = s=>String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">
 function blank(){ return {name:"",no:"",exercises:{},done:{},cando:{},writing:{},test:null,testStart:null,testAns:{}}; }
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-function keyFor(no){ return "sbe-w"+WEEK+"-"+no; }
-function hasId(){ return !!(me.name && me.no); }
+function keyFor(no){ return "hia1-w"+WEEK+"-"+no; }
+function hasId(){ return isEmail(me.no); }
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||"")); }
 function saveLocal(){ if(hasId()) lsSet(keyFor(me.no), JSON.stringify(me)); }
 function loadStudent(no){ try{ const d=JSON.parse(lsGet(keyFor(no))||"null"); if(d) return Object.assign(blank(),d); }catch(e){} return null; }
 
 /* ======================= TEACHER SHEET (Google Apps Script) ======================= */
-/* Öğretmenin Apps Script web uygulaması adresi (Dağıt > Web uygulaması linki, /exec ile biter). */
+/* Kayıt sisteminin (Apps Script web uygulaması) adresi (Dağıt > Web uygulaması linki, /exec ile biter). */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx7i9ejsd9REKPB9IxUZ575KeDC32LGqLptAM9lb87NLas25v8vtrsvUIoHgy-eZrUk-Q/exec";
 /* Page served by Apps Script itself → google.script.run; page hosted elsewhere (GitHub Pages) → fetch to SCRIPT_URL.
    fetch sends no Google cookies, so it also works in browsers signed in to several Google accounts. */
@@ -740,7 +742,7 @@ function server(){
     withFailureHandler(f){ fail=f; return api; },
     kaydet(ev){ fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(ev)})
       .then(()=>ok&&ok({ok:true})).catch(err=>fail&&fail(err)); },
-    geriBildirim(no){ fetch(SCRIPT_URL+"?action=feedback&no="+encodeURIComponent(no))
+    geriBildirim(no){ fetch(SCRIPT_URL+"?action=feedback&email="+encodeURIComponent(no))
       .then(r=>r.json()).then(list=>ok&&ok(list)).catch(err=>fail&&fail(err)); }
   };
   return api;
@@ -759,10 +761,10 @@ function checkServer(){
 function send(ev){
   if(!hasId()) return Promise.resolve(false);
   if(serverOk===false){
-    ev = Object.assign({no:me.no, name:me.name, week:WEEK, at:new Date().toISOString(), summary:summaryRow()}, ev);
+    ev = Object.assign({email:me.no, week:WEEK, at:new Date().toISOString(), summary:summaryRow()}, ev);
     queue(ev); syncState="fail"; renderWho(); return Promise.resolve(false);
   }
-  ev = Object.assign({no:me.no, name:me.name, week:WEEK, at:new Date().toISOString(), summary:summaryRow()}, ev);
+  ev = Object.assign({email:me.no, week:WEEK, at:new Date().toISOString(), summary:summaryRow()}, ev);
   const run=server();
   if(!run){ syncState="local"; renderWho(); return Promise.resolve(false); }
   return new Promise(res=>{
@@ -854,6 +856,7 @@ function diag(id,i,raw){
     const exp=it.a[0][0], ne=norm(exp,ex.raw), nn=norm(a,ex.raw);
     out.push(`Yazdığın: <b>${esc(a)}</b> · Doğrusu: <b>${esc(exp)}</b>.`);
     out.push(...extra);
+    if(ne.split(" ").length===1 && nn.split(" ").length>=3) out.push("Kutuya tam cümle değil, sadece <b>tek kelime ya da sayı</b> yaz: "+esc(exp)+".");
     if(id==="gB" && ["am","is","are"].indexOf(nn)<0) out.push("Bu boşluğa yalnızca <b>am</b>, <b>is</b> ya da <b>are</b> gelir.");
     if(id==="gC"){ if(nn==="its") out.push("“its” (kesmesiz) “onun” demektir. it is'in kısası <b>it's</b>."); else if(nn==="were") out.push("“were” geçmiş zaman fiilidir. we are'nin kısası <b>we're</b>."); else if(!/'/.test(a)) out.push("Kısa biçimde kesme işareti (') unutulmamalı: "+esc(exp)+"."); }
     if(id==="vG"){ const country=it.q.split("→")[0].trim(); if(norm(country)===nn) out.push("Ülke adını yazdın; burada <b>uyruk</b> (Türk, Alman gibi) isteniyor."); }
@@ -871,17 +874,17 @@ function whyHTML(id,i,raw){
 
 /* ======================= NAV / HEADER ======================= */
 function current(){ const h=(location.hash||"").slice(1); return SECTIONS.some(s=>s.id===h)?h:"genel"; }
-function renderWeeks(){ const el=$("#weeks"); if(el) el.innerHTML=`<span>Hafta:</span>`+AVAILABLE.map(n=>`<a href="${weekHref(n)}" ${n===WEEK?'aria-current="page"':""}>${n}. hafta</a>`).join(""); const b=$("#brandSub"); if(b) b.textContent=`Sosyal Bilgiler Öğretmenliği · Hafta ${WEEK} · ${W.LEVEL}`; document.title=`Hafta ${WEEK} · English for Social Studies`; }
+function renderWeeks(){ const el=$("#weeks"); if(el) el.innerHTML=`<span>Hafta:</span>`+AVAILABLE.map(n=>`<a href="${weekHref(n)}" ${n===WEEK?'aria-current="page"':""}>${n}. hafta</a>`).join(""); const b=$("#brandSub"); if(b) b.textContent=`${W.LEVEL} · Hafta ${WEEK}`; document.title=`Hafta ${WEEK} · Hızlı İngilizce A1`; }
 function renderNav(){ const cur=current(); $("#nav").innerHTML=SECTIONS.map(s=>`<a href="#${s.id}" ${s.id===cur?'aria-current="page"':""}>${esc(s.label)}</a>`).join(""); }
 function renderWho(){
   const el=$("#who");
-  if(!hasId()){ el.innerHTML=`<a href="#genel">Adını ve numaranı gir</a>`; return; }
+  if(!hasId()){ el.innerHTML=`<a href="#genel">E-postanla giriş yap</a>`; return; }
   if(serverOk===false) syncState="fail";
-  const st = syncState==="ok"?`<span class="sync ok">Öğretmene kaydedildi</span>` : syncState==="fail"?`<span class="sync fail">Kaydedilemedi, tekrar denenecek</span>` : syncState==="local"?`<span class="sync">Sadece bu cihazda</span>` : "";
-  el.innerHTML=`<b>${esc(me.name)}</b> · ${esc(me.no)}<br>${st}`;
+  const st = syncState==="ok"?`<span class="sync ok">Kaydedildi</span>` : syncState==="fail"?`<span class="sync fail">Kaydedilemedi, tekrar denenecek</span>` : syncState==="local"?`<span class="sync">Sadece bu cihazda</span>` : "";
+  el.innerHTML=`<b>${esc(me.no)}</b><br>${st}`;
 }
-function serverBanner(){ return serverOk===false?`<p class="status warn">Öğretmeninin kayıt sistemine şu anda ulaşılamıyor. Çalışmaya devam edebilirsin; sonuçların bu cihazda saklanır ve sistem düzelince otomatik gönderilir. Lütfen öğretmenine haber ver.</p>`:""; }
-function idBanner(){ return serverBanner()+(hasId()?"":`<p class="status warn">Sonuçlarının öğretmenine ulaşması için önce <a href="#genel">Giriş</a> sayfasında adını ve öğrenci numaranı yaz.</p>`); }
+function serverBanner(){ return serverOk===false?`<p class="status warn">Kayıt sistemine şu anda ulaşılamıyor. Çalışmaya devam edebilirsin; sonuçların bu cihazda saklanır ve bağlantı düzelince otomatik gönderilir.</p>`:""; }
+function idBanner(){ return serverBanner()+(hasId()?"":`<p class="status warn">İlerlemenin kaydedilmesi için önce <a href="#genel">Giriş</a> sayfasında e-posta adresini yaz.</p>`); }
 
 /* ======================= RENDER HELPERS ======================= */
 function pct(r,t){ return t?Math.round(100*r/t):0; }
@@ -916,25 +919,25 @@ function exerciseHTML(id){
    <div class="row"><button data-check="${id}">Kontrol et</button><button class="ghost" data-reset="${id}">Temizle</button>${att}</div></section>`;
 }
 function wordCount(t){ return (String(t||"").trim().match(/\S+/g)||[]).length; }
-function fbHTML(f){ return f?`<div class="fb"><b>Öğretmen geri bildirimi${f.score!==""&&f.score!=null?` · Puan: ${esc(f.score)}`:""}</b>\n${esc(f.comment||"")}</div>`:""; }
+function fbHTML(f){ return f?`<div class="fb"><b>Geri bildirim${f.score!==""&&f.score!=null?` · Puan: ${esc(f.score)}`:""}</b>\n${esc(f.comment||"")}</div>`:""; }
 function openHTML(id){
   const o=OPEN[id], sub=me.writing[id], fb=feedback[id]; const draft=drafts[id]??(sub?sub.text:""); const range=o.max?`${o.min}–${o.max} kelime`:`en az ${o.min} kelime`;
   const stat=fb?`<span class="pill good">Değerlendirildi</span>`:sub?`<span class="pill wait">Gönderildi</span>`:`<span class="pill">Gönderilmedi</span>`;
   return `<section class="card" id="card-${id}"><div class="ex-head"><div><h3>${esc(o.title)}</h3><p>${esc(o.prompt)}</p></div>${stat}</div>
    ${o.list.length?`<ol>${o.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
    <label class="note" for="ta-${id}">Cevabın (${range})</label><textarea id="ta-${id}" data-open="${id}">${esc(draft)}</textarea>
-   <div class="row"><button data-submit="${id}" ${hasId()?"":"disabled"}>${sub?"Güncelle ve tekrar gönder":"Öğretmene gönder"}</button><span class="note" id="wc-${id}">${wordCount(draft)} kelime</span>
+   <div class="row"><button data-submit="${id}" ${hasId()?"":"disabled"}>${sub?"Güncelle ve tekrar gönder":"Gönder"}</button><span class="note" id="wc-${id}">${wordCount(draft)} kelime</span>
    ${sub?`<span class="note">Son gönderim: ${new Date(sub.at).toLocaleString("tr-TR")}</span>`:""}</div>${fbHTML(fb)}</section>`;
 }
 
 /* ======================= PAGES ======================= */
 function idCard(){
-  return `<section class="card"><h3>${hasId()?"Hoş geldin, "+esc(me.name)+"!":"Önce kendini tanıt"}</h3>
-   <p class="note">Sonuçların öğretmenine bu ad ve numarayla gider. Her girişte aynı numarayı yaz; böylece ilerlemen bu cihazda da saklanır.</p>
-   <div class="idform"><label>Adın ve soyadın<input type="text" id="idName" value="${esc(me.name)}" maxlength="60" autocomplete="name"></label>
-   <label>Öğrenci numaran<input type="text" id="idNo" value="${esc(me.no)}" maxlength="20" inputmode="numeric"></label>
+  return `<section class="card"><h3>${hasId()?"Hoş geldin!":"E-postanla başla"}</h3>
+   <p class="note">İlerlemen e-posta adresinle kaydedilir. Başka bir cihazdan devam ederken aynı adresi yaz. Ad, numara ya da şifre gerekmez.</p>
+   <div class="idform"><label>E-posta adresin<input type="email" id="idEmail" value="${esc(me.no)}" maxlength="120" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ornek@gmail.com"></label>
    <button id="idSave">${hasId()?"Güncelle":"Başla"}</button></div>
-   ${hasId()?`<p class="note">Başka bir öğrenci aynı cihazı kullanacaksa önce <button class="ghost" id="idOut" style="padding:2px 8px">çıkış yap</button>.</p>`:""}</section>`;
+   <p class="note">E-posta adresin yalnızca ilerlemeni takip etmek ve sonuçlarını göstermek için kullanılır; reklam ya da başka bir amaçla kullanılmaz ve kimseyle paylaşılmaz.</p>
+   ${hasId()?`<p class="note">Bu cihazı başka biri kullanacaksa önce <button class="ghost" id="idOut" style="padding:2px 8px">çıkış yap</button>.</p>`:""}</section>`;
 }
 function pageCando(){
   return `${idBanner()}<p class="eyebrow">Öz değerlendirme</p><h1>Bu hafta neler yapabiliyorum?</h1>
@@ -964,8 +967,8 @@ function pageTest(){
       <li>Süre: <b>${TEST_MIN} dakika</b>. Süre bitince test otomatik olarak gönderilir.</li>
       <li><b>Tek deneme</b> hakkın var. Cevapları test bitince görürsün.</li>
       <li>Dinleme sorularında <b>Dinle</b> butonuna istediğin kadar basabilirsin.</li>
-      <li>Sonucun öğretmenine gönderilir.</li></ul>
-    <div class="row"><button id="testStart" ${hasId()?"":"disabled"}>Teste başla</button>${hasId()?"":`<span class="note">Önce Giriş sayfasında adını ve numaranı yaz.</span>`}</div></section>`;
+      <li>Sonucun e-posta adresinle kaydedilir.</li></ul>
+    <div class="row"><button id="testStart" ${hasId()?"":"disabled"}>Teste başla</button>${hasId()?"":`<span class="note">Önce Giriş sayfasında e-posta adresini yaz.</span>`}</div></section>`;
   }
   const left=testLeft();
   return `${idBanner()}${soundNote()}<p class="eyebrow">Başarı testi · Hafta ${WEEK}</p><h1>Haftanın başarı testi</h1>
@@ -1007,7 +1010,7 @@ function pageProgress(){
   <h2>Becerilere göre</h2><div class="tbl"><table><tbody>${skillScores(me).map(([k,v])=>`<tr><td>${k}</td><td class="num">%${v}</td><td style="width:50%"><div class="bar"><i style="width:${v}%"></i></div></td></tr>`).join("")}</tbody></table></div>
   <h2>Alıştırmalar</h2><div class="tbl"><table><thead><tr><th>Alıştırma</th><th class="num">En iyi</th><th class="num">Deneme</th></tr></thead><tbody>
   ${ALL_AUTO.map(id=>{ const e=me.exercises[id]; return `<tr><td><a href="#${EX[id].sec}">${esc(EX[id].title)}</a></td><td class="num">${e?`%${pct(e.best,e.total)}`:"–"}</td><td class="num">${e?e.attempts:0}</td></tr>`; }).join("")}</tbody></table></div>
-  <h2>Yazılı görevler</h2>${ALL_OPEN.map(id=>{ const sub=me.writing[id], fb=feedback[id]; return `<section class="card"><div class="ex-head"><h3>${esc(OPEN[id].title)}</h3>${fb?'<span class="pill good">Değerlendirildi</span>':sub?'<span class="pill wait">Bekliyor</span>':'<span class="pill">Gönderilmedi</span>'}</div>${fb?fbHTML(fb):`<p class="note">${sub?"Öğretmeninin değerlendirmesi bekleniyor.":`<a href="#${OPEN[id].sec}">Göreve git →</a>`}</p>`}</section>`; }).join("")}
+  <h2>Yazılı görevler</h2>${ALL_OPEN.map(id=>{ const sub=me.writing[id], fb=feedback[id]; return `<section class="card"><div class="ex-head"><h3>${esc(OPEN[id].title)}</h3>${fb?'<span class="pill good">Değerlendirildi</span>':sub?'<span class="pill wait">Bekliyor</span>':'<span class="pill">Gönderilmedi</span>'}</div>${fb?fbHTML(fb):`<p class="note">${sub?"Değerlendirme bekleniyor.":`<a href="#${OPEN[id].sec}">Göreve git →</a>`}</p>`}</section>`; }).join("")}
   ${hasId()&&server()?`<div class="row"><button class="ghost" id="fbRefresh">Geri bildirimleri yenile</button></div>`:""}`;
 }
 
@@ -1017,7 +1020,7 @@ let lastPage=null;
 function pager(cur){
   const k=SECTIONS.findIndex(s=>s.id===cur), prev=SECTIONS[k-1], next=SECTIONS[k+1];
   if(cur==="genel"&&!hasId()) return "";
-  return `<div class="pager">${prev?`<a class="pg prev" href="#${prev.id}">← ${esc(prev.label)}</a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}">Sonraki: ${esc(next.label)} →</a>`:(AVAILABLE.includes(WEEK+1)?`<a class="pg next" href="${weekHref(WEEK+1)}">${WEEK}. hafta bitti. ${WEEK+1}. haftaya geç →</a>`:`<span class="pg done">${WEEK}. haftanın sonu. ${WEEK+1}. hafta açılınca öğretmenin haber verecek.</span>`)}</div>
+  return `<div class="pager">${prev?`<a class="pg prev" href="#${prev.id}">← ${esc(prev.label)}</a>`:"<span></span>"}${next?`<a class="pg next" href="#${next.id}">Sonraki: ${esc(next.label)} →</a>`:(AVAILABLE.includes(WEEK+1)?`<a class="pg next" href="${weekHref(WEEK+1)}">${WEEK}. hafta bitti. ${WEEK+1}. haftaya geç →</a>`:`<span class="pg done">${WEEK}. haftanın sonu. ${WEEK+1}. hafta yakında açılacak.</span>`)}</div>
   <p class="stepinfo">Bölüm ${k+1} / ${SECTIONS.length}</p>`;
 }
 function render(){
@@ -1046,16 +1049,15 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.say!==undefined){ say(b.dataset.say); return; }
   if(b.id==="idSave"){
-    const name=($("#idName").value||"").trim().slice(0,60), no=($("#idNo").value||"").trim().replace(/\s+/g,"").slice(0,20);
-    if(!name||!no){ b.textContent="Ad ve numara gerekli"; setTimeout(render,1400); return; }
-    const old=loadStudent(no);
-    if(old) me=old;                              // returning student on this device
-    else if(hasId() && me.no!==no) me=blank();   // a different student: start clean
-    /* otherwise: first sign-in, keep what was already solved before entering the name */
-    me.name=name; me.no=no; lsSet(LS_LAST,no); lsSet(LS_NAME,name); saveLocal();
+    const email=($("#idEmail").value||"").trim().toLowerCase().slice(0,120);
+    if(!isEmail(email)){ b.textContent="Geçerli bir e-posta yaz"; setTimeout(render,1600); return; }
+    const old=loadStudent(email);
+    if(old) me=old;                                 // returning user on this device
+    else if(hasId() && me.no!==email) me=blank();   // a different person: start clean
+    me.name=""; me.no=email; lsSet(LS_LAST,email); saveLocal();
     send({type:"giris"}); loadFeedback(); renderNav(); renderWho(); render(); return;
   }
-  if(b.id==="idOut"){ me=blank(); feedback={}; lsSet(LS_LAST,""); lsSet(LS_NAME,""); syncState=""; renderWho(); render(); return; }
+  if(b.id==="idOut"){ me=blank(); feedback={}; lsSet(LS_LAST,""); syncState=""; renderWho(); render(); return; }
   if(b.id==="testStart"){ if(!hasId()||me.testStart) return; me.testStart=Date.now(); me.testAns={}; saveLocal(); render(); return; }
   if(b.id==="testSubmit"){ const n=Object.keys(me.testAns||{}).length;
     if(n<TEST.length && b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent=`${TEST.length-n} boş soru var. Yine de gönder`; return; }
@@ -1066,7 +1068,7 @@ document.addEventListener("click",e=>{
     const ans=drafts[id]||[]; const g=grade(ex,ans); const prev=me.exercises[id];
     me.exercises[id]={answers:JSON.parse(JSON.stringify(ans)),right:g.right,total:g.total,best:Math.max(g.right,prev?prev.best:0),attempts:(prev?prev.attempts:0)+1,at:new Date().toISOString()};
     drafts[id+"__graded"]=g; delete drafts[id]; saveLocal(); render();
-    send({type:"alistirma", task:id, title:ex.title, right:g.right, total:g.total, attempts:me.exercises[id].attempts});
+    send({type:"alistirma", task:id, title:ex.title, right:g.right, total:g.total, attempts:me.exercises[id].attempts, answers:ex.items.map((it,i)=>{ const a=ans[i]; return Array.isArray(a)?a.filter(x=>x!=null).join(" / "):(a||""); })});
     const card=document.getElementById("card-"+id); if(card) card.scrollIntoView({block:"nearest"}); return; }
   if(b.dataset.reset){ const id=b.dataset.reset; drafts[id]=[]; delete drafts[id+"__graded"]; render(); return; }
   if(b.dataset.submit){ const id=b.dataset.submit; const ta=document.getElementById("ta-"+id); const text=(ta?ta.value:"").trim();
@@ -1083,10 +1085,7 @@ window.addEventListener("hashchange",()=>{ renderNav(); render(); const a=docume
 /* ======================= START ======================= */
 (function start(){
   const last=lsGet(LS_LAST);
-  if(last){ const d=loadStudent(last);
-    if(d) me=d;
-    else { let nm=lsGet(LS_NAME)||""; if(!nm) AVAILABLE.forEach(n=>{ try{ const o=JSON.parse(lsGet("sbe-w"+n+"-"+last)||"null"); if(o&&o.name) nm=o.name; }catch(e){} });
-      if(nm){ me.name=nm; me.no=last; saveLocal(); } } }
+  if(isEmail(last)){ const d=loadStudent(last); if(d) me=d; else { me.no=last; saveLocal(); } }
   renderWeeks(); renderNav(); renderWho(); render();
   checkServer(); loadFeedback();
   if(me.testStart && !me.test && testLeft()<=0) finishTest(true);
